@@ -1,15 +1,15 @@
 {
-  "tag_name": "v1.3.0",
+  "tag_name": "v1.4.0",
   "draft": false,
   "prerelease": false,
-  "published_at": "2026-11-16T09:05:58.000Z",
-  "body": "## 中文\n\n橙子日程 1.3.0 新增自然月日历与单个跨天任务。\n\n- 「月」视图显示完整自然月，左右箭头按月翻页；保留四周、周和清单，并记住上次选择的视图。\n- 新建或编辑计划时，可设置结束日期，也可直接输入持续天数，两个字段自动换算，包含首尾两天。例如 11 月 16 日至 30 日为 15 天。\n- 跨天计划始终是一项任务，在覆盖的每个日期中显示；勾选完成一次即完成整个任务，提醒按开始日期与时间触发。\n- 正在持续的计划显示在「今天」和日 / 周桌面便签中；结束日期过后仍未完成才视为逾期。周时间表上方单独显示跨天项目，拖动改期保留原持续天数。\n- 「预计投入时间」与持续天数分开；原有每天、工作日与每周重复仍创建独立事项。\n- 中文和英文界面同步支持，已有单日计划及备份保持兼容。\n\nWindows 10 / 11 x64。下载 `OrangeSchedule-Setup-1.3.0.exe`，保存编辑内容，从托盘退出旧版，再安装到原位置。\n\nSHA-256：`0f8d48ece3138f0e5601f006fa0e368e5e63ddfafcce5a20967c20187c97d0ec`\n\n## English\n\nOrange Schedule 1.3.0 adds a natural-month calendar and single tasks spanning multiple days.\n\n- **Month** shows a complete calendar month with previous/next-month navigation. Four-week, weekly and list views remain available; your selected view is remembered.\n- Set an **End date (inclusive)** or enter the **Number of days**. Both fields stay synchronized. November 16–30 is 15 days.\n- A multi-day project remains one task displayed on every covered date. Completing it once completes the whole task; reminders use its start date and time.\n- Active projects appear in Today and daily/weekly desktop widgets. They become overdue after their end date. The weekly timetable shows a separate multi-day section, and dragging preserves the task's length.\n- **Estimated effort** is separate from the calendar span. Daily, weekday and weekly repetitions still create separate occurrences.\n- Available in English and Chinese; existing single-day tasks and backups remain compatible.\n\nFor Windows 10 / 11 x64. Download `OrangeSchedule-Setup-1.3.0.exe`, save your edits, quit the old app from the tray, and install to the same location.\n\nSHA-256: `0f8d48ece3138f0e5601f006fa0e368e5e63ddfafcce5a20967c20187c97d0ec`",
+  "published_at": "2026-12-07T09:03:11.000Z",
+  "body": "## 中文\n\n橙子日程 1.4.0 新增「项目」和「知识记录本」。\n\n- 先建一个空项目，之后再加入已有计划和笔记。打开项目即可查看计划进度、相关经验和学习笔记。一篇笔记可以加入多个项目。\n- 在「今天」的计划下点击「记一条」，选择是否复制任务备注。再次点击笔记标题即可阅读。也可以从「知识记录本」独立写笔记，按标题、正文或标签搜索。\n- 从学习笔记点「安排复习」，从项目经验点「创建跟进计划」。保存后会生成带原文链接的日历计划，按选定时间提醒。\n- 支持中英文界面。旧版计划可继续使用，新版 JSON 备份包含项目、笔记及关联。导入有冲突的笔记或项目时可以选择保留的版本。\n\n适用于 Windows 10 / 11 x64。下载 `OrangeSchedule-Setup-1.4.0.exe`。升级时，请先保存正在编辑的内容，从托盘退出旧版，再安装到原位置。\n\n## English\n\nOrange Schedule 1.4.0 adds Projects and a Knowledge notebook.\n\n- Create a project first and add existing tasks and notes later. A project brings its task progress, project insights and study notes together. One note can belong to several projects.\n- In Today, select **Add a note** under a task. You can copy its task notes into the new entry or start with a blank page. Select a linked title to read it. The notebook also supports standalone notes and search across titles, text and tags.\n- Schedule a review from a study note or a follow-up from a project insight. The saved task appears in the calendar with a link to the original note and uses the reminder time you choose.\n- Both languages are supported. Existing tasks remain compatible. JSON backups include projects, notes and links. When imported notes or projects conflict with local edits, choose which version to keep.\n\nFor Windows 10 / 11 x64. Download `OrangeSchedule-Setup-1.4.0.exe`. To upgrade, save any open edits, quit the old version from the tray and install to the same location.\n\nSHA-256 · `c45ebc468372ea1b48c92b2b57475d75a742007db47a98531f7c14b2b768ec00`",
   "assets": [
     {
-      "name": "OrangeSchedule-Setup-1.3.0.exe",
+      "name": "OrangeSchedule-Setup-1.4.0.exe",
       "state": "uploaded",
-      "size": 111888146,
-      "browser_download_url": "https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.3.0/OrangeSchedule-Setup-1.3.0.exe"
+      "size": 111901219,
+      "browser_download_url": "https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.4.0/OrangeSchedule-Setup-1.4.0.exe"
     }
   ]
 }
