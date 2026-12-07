@@ -38,6 +38,10 @@ async function launch() {
     await new Promise(resolve => setTimeout(resolve, 40));
   }
   assert(page, 'Main window must exist');
+  const mainWindow = await app.browserWindow(page);
+  // Playwright checks element stability across animation frames. Electron can
+  // suspend these frames after a window is hidden following a screen capture.
+  await mainWindow.evaluate(window => window.showInactive());
   page.on('pageerror', error => errors.push(error.message));
   await page.waitForSelector('#calendar > *', { state: 'attached' });
   assert.equal(path.resolve((await readState()).dataDir), dataDir);
@@ -81,21 +85,16 @@ async function setSize(width, height) {
 }
 async function capture(target, name) {
   const window = await app.browserWindow(target);
-  // A hidden packaged window can return an old compositor frame. Show without
-  // activation and wait for painting before the native capture, then hide again.
-  await window.evaluate(window => window.showInactive());
-  try {
-    await target.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve, 100)))));
-    const png = await window.evaluate(async window => {
-      const image = await Promise.race([
-        window.capturePage(undefined, { stayHidden: true, stayAwake: true }),
-        new Promise((_, reject) => setTimeout(() => reject(new Error('Native capture timed out')), 10000))
-      ]);
-      if (image.isEmpty()) throw new Error('Native capture returned an empty image');
-      return image.toPNG().toString('base64');
-    });
-    await fs.writeFile(path.join(output, name + '-' + version + suffix + '.png'), Buffer.from(png, 'base64'));
-  } finally { await window.evaluate(window => window.hide()); }
+  await target.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve, 100)))));
+  const png = await window.evaluate(async window => {
+    const image = await Promise.race([
+      window.capturePage(undefined, { stayHidden: true, stayAwake: true }),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('Native capture timed out')), 10000))
+    ]);
+    if (image.isEmpty()) throw new Error('Native capture returned an empty image');
+    return image.toPNG().toString('base64');
+  });
+  await fs.writeFile(path.join(output, name + '-' + version + suffix + '.png'), Buffer.from(png, 'base64'));
 }
 async function snapshot(name) {
   await page.evaluate(() => document.querySelector('#toast').classList.remove('visible'));
@@ -240,7 +239,7 @@ async function cleanup() {
     widget.on('pageerror', error => errors.push(error.message));
     await widget.waitForSelector('#pending-list [data-edit="' + project.id + '"]');
     const widgetWindow = await app.browserWindow(widget);
-    await widgetWindow.evaluate(window => { window.hide(); window.setSize(340, 380); });
+    await widgetWindow.evaluate(window => { window.setSize(340, 380); window.showInactive(); });
     assert.equal(await widget.locator('[data-edit="' + project.id + '"]').count(), 1);
     assert.equal(await widget.locator('[data-edit="' + project.id + '"] .task-span').innerText(), 'Nov 16 — Nov 30 · 15 days total');
     await widget.locator('[data-mode=week]').click();

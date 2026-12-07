@@ -1,8 +1,10 @@
 const {app,BrowserWindow,ipcMain,Tray,Menu,nativeImage,Notification,dialog,shell,powerMonitor,net}=require('electron');
 const fs=require('node:fs');const path=require('node:path');const crypto=require('node:crypto');
-const {cleanTask,dueTasks,makeSeries,validateState,at}=require('./core.cjs');
+const {isDeepStrictEqual}=require('node:util');
+const {cleanTask,dueTasks,makeSeries,validateState,at,serializeState,MAX_BACKUP_BYTES,mergeBackup}=require('./core.cjs');
+const {saveNote,saveProject,setItemProjects,linkSavedTasks,pruneTaskLinks,deleteNote,deleteProject,knowledgeConflicts}=require('./knowledge-model.cjs');
 const {shiftTaskDates}=require('./task-dates.js');
-const {validateSeriesTasks,previewTaskAction,applyTaskAction}=require('./task-series.cjs');
+const {previewTaskAction,applyTaskAction}=require('./task-series.cjs');
 const {createWidgetController}=require('./widget-controller.cjs');
 const {normalizePrefs}=require('./widget-model.cjs');
 const {messages,normalizeRotation,getCurrentMessage,advanceMessage}=require('./reminder-copy.cjs');
@@ -21,7 +23,7 @@ const dataDir=resolveDataPath(app.getPath('userData'),process.env.WEEKLIGHT_DATA
 fs.mkdirSync(dataDir,{recursive:true});app.setPath('userData',dataDir);
 app.setAppUserModelId(resolveAppId(app));
 const dataFile=path.join(dataDir,'plans.json');
-let state={version:1,tasks:[],settings:{language:'zh-CN',sound:true,popup:true,checkUpdates:true,widget:normalizePrefs(),reminderRotation:normalizeRotation()},history:[]};
+let state={version:1,tasks:[],notes:[],projects:[],settings:{language:'zh-CN',sound:true,popup:true,checkUpdates:true,widget:normalizePrefs(),reminderRotation:normalizeRotation()},history:[]};
 let savedLanguage;const hasExistingData=fs.existsSync(dataFile);
 let startupError='',startupPreferenceError='';let win,tray,popup,widgetController,quitting=false;const notifications=new Set();
 const updateController=createUpdateController({currentVersion:app.getVersion(),fetchImpl:(url,options)=>net.fetch(url,options),onChange:()=>broadcast()});
@@ -29,7 +31,7 @@ try{if(hasExistingData){const raw=JSON.parse(fs.readFileSync(dataFile,'utf8'));s
 catch(e){startupError=e.message;fs.copyFileSync(dataFile,path.join(dataDir,'plans-recovery-'+Date.now()+'.json'));}
 const t=(key,values)=>i18n.t(key,values,state.settings.language);
 const errorText=error=>i18n.translateError(error,state.settings.language);
-function persist(next){const temp=dataFile+'.tmp';fs.writeFileSync(temp,JSON.stringify(next,null,2),'utf8');if(fs.existsSync(dataFile))fs.copyFileSync(dataFile,dataFile+'.bak');fs.renameSync(temp,dataFile);state=next;}
+function persist(next){const temp=dataFile+'.tmp';fs.writeFileSync(temp,serializeState(next),'utf8');if(fs.existsSync(dataFile))fs.copyFileSync(dataFile,dataFile+'.bak');fs.renameSync(temp,dataFile);state=next;}
 function startupStatus(){try{return {autostart:loginSettings.getOpenAtLogin(),autostartError:''};}catch(e){return {autostart:false,autostartError:t('无法读取 Windows 开机启动状态：{error}',{error:errorText(e)})};}}
 function updateSnapshot(){const update=updateController.snapshot();return {...update,error:update.error?errorText(update.error):update.error};}
 function snapshot(){return {...state,update:updateSnapshot(),dataDir,startupError:startupError?t('计划文件无法读取，已保留原文件。请从设置导入备份。{error}',{error:errorText(startupError)}):startupPreferenceError?t('语言设置暂未保存：{error}',{error:errorText(startupPreferenceError)}):'',...startupStatus(),packaged:app.isPackaged,reminderMessage:getCurrentMessage(state.settings.reminderRotation,state.settings.language),reminderMessageCount:messages.length};}
@@ -81,9 +83,11 @@ function tick(){
   showReminder();
  }catch(e){win?.webContents.send('app-error',t('提醒状态保存失败：{error}',{error:errorText(e)}));}
 }
-function handle(name,fn){ipcMain.handle(name,async(e,...args)=>{
+function handle(name,fn,{mainOnly=false}={}){ipcMain.handle(name,async(e,...args)=>{
  try{
-  if(![win,popup,widgetController?.getWindow()].some(w=>w&&!w.isDestroyed()&&w.webContents===e.sender))throw new Error('未知窗口');
+  const primary=typeof mainOnly==='function'?mainOnly(args):mainOnly;
+  const windows=primary?[win]:[win,popup,widgetController?.getWindow()];
+  if(!windows.some(w=>w&&!w.isDestroyed()&&w.webContents===e.sender)||!e.senderFrame||e.senderFrame.parent)throw new Error('未知窗口');
   return await fn(...args);
  }catch(error){throw new Error(errorText(error));}
 });}
@@ -100,11 +104,29 @@ app.whenReady().then(()=>{
  refreshShellLanguage();
  tray.on('double-click',showMain);tray.on('click',showMain);
  handle('get',()=>snapshot());
- handle('save-task',(input,repeat=1)=>{const old=state.tasks.find(t=>t.id===input.id);if(input.id&&!old)throw new Error('计划已被删除，无法保存旧编辑内容');const t=cleanTask({...input,done:old?old.done:input.done},old);const created=old?[]:makeSeries(t,typeof repeat==='object'?repeat:Number(repeat));if(state.tasks.length+created.length>10000)throw new Error('计划总数不能超过 10000 项，请缩短重复范围或先导出归档');return change(s=>{if(old){s.tasks=s.tasks.map(x=>x.id===t.id?t:x);if(t.done)s.history.forEach(h=>{if(h.taskId===t.id)h.dismissed=true;});}else s.tasks.push(...created);});});
+ handle('save-task',(input,repeat=1,options)=>{
+  const old=state.tasks.find(t=>t.id===input.id);
+  if(input.id&&!old)throw new Error('计划已被删除，无法保存旧编辑内容');
+  const task=cleanTask({...input,done:old?old.done:input.done},old);
+  const created=old?[]:makeSeries(task,typeof repeat==='object'?repeat:Number(repeat));
+  if(state.tasks.length+created.length>10000)throw new Error('计划总数不能超过 10000 项，请缩短重复范围或先导出归档');
+  return change(s=>{
+   if(old){
+    s.tasks=s.tasks.map(item=>item.id===task.id?task:item);
+    if(task.done)s.history.forEach(h=>{if(h.taskId===task.id)h.dismissed=true;});
+   }else s.tasks.push(...created);
+   linkSavedTasks(s,old?[task]:created,options);
+  });
+ },{mainOnly:args=>args[2]!==undefined});
+ handle('save-note',(note,projectIds)=>change(s=>saveNote(s,note,projectIds)),{mainOnly:true});
+ handle('save-project',project=>change(s=>saveProject(s,project)),{mainOnly:true});
+ handle('set-item-projects',(kind,id,projectIds)=>change(s=>setItemProjects(s,kind,id,projectIds)),{mainOnly:true});
+ handle('delete-note',id=>change(s=>deleteNote(s,id)),{mainOnly:true});
+ handle('delete-project',id=>change(s=>deleteProject(s,id)),{mainOnly:true});
  handle('preview-task-action',(id,action)=>previewTaskAction(state.tasks,id,action));
- handle('apply-task-action',request=>change(s=>applyTaskAction(s,request)));
+ handle('apply-task-action',request=>change(s=>{applyTaskAction(s,request);if(request.action==='delete')pruneTaskLinks(s);}));
  handle('toggle-task',id=>change(s=>{const t=s.tasks.find(x=>x.id===id);if(!t)throw new Error('计划不存在');t.done=!t.done;if(t.done){t.snoozeUntil=null;s.history.forEach(h=>{if(h.taskId===id)h.dismissed=true;});}}));
- handle('delete-task',id=>change(s=>{s.tasks=s.tasks.filter(t=>t.id!==id);s.history=s.history.filter(h=>h.taskId!==id);}));
+ handle('delete-task',id=>change(s=>{s.tasks=s.tasks.filter(t=>t.id!==id);s.history=s.history.filter(h=>h.taskId!==id);pruneTaskLinks(s);}));
  handle('move-task',(id,date,time)=>{const old=state.tasks.find(x=>x.id===id);if(!old)throw new Error('计划不存在');const t=cleanTask({...old,...shiftTaskDates(old,date),time:time||old.time},old);return change(s=>{s.tasks=s.tasks.map(x=>x.id===id?t:x);s.history.forEach(h=>{if(h.taskId===id)h.dismissed=true;});});});
  handle('reminder-action',(id,action)=>change(s=>{const t=s.tasks.find(x=>x.id===id);if(!t)return;if(action==='snooze'){t.snoozeUntil=Date.now()+600000;}else if(action==='done'){t.done=true;t.snoozeUntil=null;}else if(action!=='dismiss')throw new Error('操作无效');s.history.forEach(h=>{if(h.taskId===id)h.dismissed=true;});}));
  handle('settings',settings=>{if('language' in settings&&!['zh-CN','en'].includes(settings.language))throw new Error('不支持的界面语言');if(typeof settings.autostart==='boolean')loginSettings.setOpenAtLogin(settings.autostart);const result=change(s=>{if(settings.language)s.settings.language=settings.language;if(typeof settings.sound==='boolean')s.settings.sound=settings.sound;if(typeof settings.popup==='boolean')s.settings.popup=settings.popup;if(typeof settings.checkUpdates==='boolean')s.settings.checkUpdates=settings.checkUpdates;});if(settings.language)refreshShellLanguage();return result;});
@@ -114,8 +136,38 @@ app.whenReady().then(()=>{
  handle('download-update',async()=>{const release=updateController.snapshot().release;if(!release)throw new Error('请先检查是否有可用更新');await shell.openExternal(release.url);return true;});
  handle('test-reminder',()=>{change(nextReminderMessage);notify(t('橙子日程提醒已准备好'),t('这是一条测试通知。')+'\n'+notificationEncouragement());showReminder();return true;});
  handle('next-reminder-message',()=>change(nextReminderMessage));
- handle('export',async()=>{const r=await dialog.showSaveDialog(win,{title:t('导出橙子日程备份'),defaultPath:path.join(dataDir,t('橙子日程备份')+'-'+new Date().toISOString().slice(0,10)+'.json'),filters:[{name:t('JSON 备份'),extensions:['json']}]});if(!r.canceled){fs.writeFileSync(r.filePath,JSON.stringify(state,null,2),'utf8');return r.filePath;}return null;});
- handle('import',async()=>{const r=await dialog.showOpenDialog(win,{title:t('导入橙子日程备份'),properties:['openFile'],filters:[{name:t('JSON 备份'),extensions:['json']}]});if(r.canceled)return null;if(fs.statSync(r.filePaths[0]).size>20*1024*1024)throw new Error('备份文件超过 20 MB');const incoming=validateState(JSON.parse(fs.readFileSync(r.filePaths[0],'utf8').replace(/^\uFEFF/,'')));const confirm=await dialog.showMessageBox(win,{type:'question',buttons:[t('取消'),t('导入并合并')],defaultId:0,cancelId:0,message:t('导入 {count} 项计划？',{count:incoming.tasks.length}),detail:t('相同 ID 的计划将使用备份中的内容，其余现有计划保留。导入前会自动保存完整备份。')});if(confirm.response!==1)return null;fs.writeFileSync(path.join(dataDir,'before-import-'+Date.now()+'.json'),JSON.stringify(state,null,2),'utf8');return change(s=>{const map=new Map(s.tasks.map(task=>[task.id,task]));incoming.tasks.forEach(task=>{const old=map.get(task.id);if(old?.seriesId&&task.seriesId===undefined)task={...task,seriesId:old.seriesId,seriesIndex:old.seriesIndex};map.set(task.id,task);});validateSeriesTasks([...map.values()]);if(map.size>10000)throw new Error('合并后超过 10000 项上限');s.tasks=[...map.values()];});});
+ handle('export',async()=>{const r=await dialog.showSaveDialog(win,{title:t('导出橙子日程备份'),defaultPath:path.join(dataDir,t('橙子日程备份')+'-'+new Date().toISOString().slice(0,10)+'.json'),filters:[{name:t('JSON 备份'),extensions:['json']}]});if(!r.canceled){fs.writeFileSync(r.filePath,serializeState(state),'utf8');return r.filePath;}return null;},{mainOnly:true});
+ handle('import',async()=>{
+  const r=await dialog.showOpenDialog(win,{title:t('导入橙子日程备份'),properties:['openFile'],filters:[{name:t('JSON 备份'),extensions:['json']}]});
+  if(r.canceled)return null;
+  if(fs.statSync(r.filePaths[0]).size>MAX_BACKUP_BYTES)throw new Error('数据或备份超过 256 MiB 上限');
+  const incoming=validateState(JSON.parse(fs.readFileSync(r.filePaths[0],'utf8').replace(/^\uFEFF/,'')));
+  const message=incoming.notes.length||incoming.projects.length
+   ?t('导入 {tasks} 项计划、{notes} 篇笔记和 {projects} 个项目？',{tasks:incoming.tasks.length,notes:incoming.notes.length,projects:incoming.projects.length})
+   :t('导入 {count} 项计划？',{count:incoming.tasks.length});
+  const confirm=await dialog.showMessageBox(win,{type:'question',buttons:[t('取消'),t('导入并合并')],defaultId:0,cancelId:0,message,
+   detail:t('相同 ID 的计划将使用备份中的内容，其余现有计划保留。导入前会自动保存完整备份。')});
+  if(confirm.response!==1)return null;
+  const conflicts=knowledgeConflicts(state,incoming);
+  let choice;
+  if(conflicts.length){
+   const examples=conflicts.slice(0,5).map(({local,incoming:item})=>{
+    const title=local.title??local.name, other=item.title??item.name;
+    return title===other?title:title+' / '+other;
+   });
+   const resolution=await dialog.showMessageBox(win,{type:'question',buttons:[t('取消'),t('保留本机版本'),t('使用备份版本')],cancelId:0,defaultId:0,
+    message:t('有 {count} 篇笔记或项目的内容与本机冲突',{count:conflicts.length}),
+    detail:examples.join('\n')+'\n\n'+t('请选择所有冲突项采用的版本。其余笔记和项目将合并保留。')});
+   if(![1,2].includes(resolution.response))return null;
+   choice=resolution.response===1?'local':'backup';
+   if(!isDeepStrictEqual(conflicts,knowledgeConflicts(state,incoming)))throw new Error('确认期间数据已更改，请重新导入');
+  }
+  const merged=mergeBackup(state,incoming,choice);
+  fs.writeFileSync(path.join(dataDir,'before-import-'+Date.now()+'.json'),serializeState(state),'utf8');
+  persist(merged);
+  broadcast();
+  return snapshot();
+ },{mainOnly:true});
  handle('open-data',()=>shell.openPath(dataDir));
  handle('show-main',()=>showMain());
  handle('open-widget',()=>{widgetController.open();return snapshot();});

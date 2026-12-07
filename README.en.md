@@ -6,7 +6,7 @@
 
 Orange Schedule (橙子日程) is a **free, open-source Windows calendar planner and to-do list app**, with an EXE installer for **Windows 10 / 11 x64**. Organize work and study with a full-month calendar, daily or weekly desktop sticky notes, four-week planning and a weekly timetable. Set an end date or a number of days for projects that span several days. Scheduled reminders help you follow up on each task.
 
-Built with Electron, the app includes everything needed in its Windows installer; users do not need to install Node.js or a browser separately. Plans and settings stay in the current Windows user's data directory. Everyday planning works offline without an account. The source code is licensed under MIT.
+Built with Electron, the app includes everything needed in its Windows installer; users do not need to install Node.js or a browser separately. Plans and settings stay in the current Windows user's data directory. Tasks, project notes and study notes work offline without an account. The source code is licensed under MIT.
 
 The app supports **English and Simplified Chinese**. Choose a language during installation, or change it anytime under **Settings & backup → App language**. The calendar, desktop notes, reminders and tray menus follow the selected language.
 
@@ -38,6 +38,14 @@ The current version is **1.3.0**. The installer does not yet use a commercial co
 - **System tray and startup with Windows:** reminders continue in the background after the main window closes. The installed app can be set to start with Windows.
 - **Sticky note appearance and position:** choose from three color themes, control whether completed tasks are shown, move or resize the window, and retain its position, size and view settings.
 - **Local storage and JSON backups:** plan offline, export backups and merge imported data. Saving uses temporary-file replacement and retains the previous saved copy.
+
+## Organize Tasks and Notes by Project
+
+Open **Projects** in the sidebar and create a project. For example, you can create an “English exam” project now and add existing tasks and study notes later. Open the project to see them together. A note can belong to several projects.
+
+In **Today**, select **Add a note** under a task to record what you learned. Select a linked note title to read it. You can also write directly in **Knowledge notebook** and link the note to an existing task or project afterwards.
+
+To revisit a note, schedule a review or a follow-up task from its detail pane. Choose a date, time and reminder, then save. The new task appears in the calendar and links back to the note. JSON backups include projects, notes and their links.
 
 ## Use Cases
 
@@ -195,6 +203,7 @@ npm run test:updates
 npm run test:branding
 npm run test:language
 npm run test:month
+npm run test:knowledge
 ```
 
 Desktop tests require an interactive Windows desktop and use isolated test data. Build artifacts are written to `outputs/weeklight-1.3.0/`: `OrangeSchedule-Setup-1.3.0.exe` is the installer, and `win-unpacked/橙子日程.exe` can run directly if the entire `win-unpacked` folder is retained.

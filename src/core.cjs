@@ -4,6 +4,8 @@ const {normalizeRotation}=require('./reminder-copy.cjs');
 const {validateSeriesTasks}=require('./task-series.cjs');
 const {normalizeLanguage}=require('./i18n.js');
 const {isDateKey,shiftTaskDates}=require('./task-dates.js');
+const {readKnowledge,mergeKnowledge}=require('./knowledge-model.cjs');
+const MAX_BACKUP_BYTES=256*1024*1024;
 const CATEGORIES = ['work','study','life'];
 function dateKey(d) { return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-'); }
 function at(task) { return new Date(task.date+'T'+task.time+':00').getTime(); }
@@ -71,10 +73,29 @@ function validateState(raw) {
     if(typeof t.id!=='string'||!/^[a-zA-Z0-9_-]{1,80}$/.test(t.id)||ids.has(t.id)) throw new Error('备份包含无效或重复的计划 ID');
     ids.add(t.id);
     const c=cleanTask(t,t);
+    if(Number.isFinite(t.updatedAt)&&t.updatedAt>=0)c.updatedAt=t.updatedAt;
     for(const key of ['notifiedAt','snoozeUntil']) if(t[key]!=null&&(!Number.isFinite(t[key])||t[key]<0)) throw new Error('备份中的提醒状态无效');
     return c;
   });
   validateSeriesTasks(tasks);
-  return {version:1,tasks,settings:{language:normalizeLanguage(raw.settings?.language),sound:raw.settings?.sound!==false,popup:raw.settings?.popup!==false,checkUpdates:raw.settings?.checkUpdates!==false,widget:normalizePrefs(raw.settings?.widget),reminderRotation:normalizeRotation(raw.settings?.reminderRotation)},history:Array.isArray(raw.history)?raw.history.filter(e=>e&&typeof e.id==='string'&&typeof e.taskId==='string'&&Number.isFinite(e.at)).slice(-300):[]};
+  return {version:1,tasks,...readKnowledge(raw,tasks),settings:{language:normalizeLanguage(raw.settings?.language),sound:raw.settings?.sound!==false,popup:raw.settings?.popup!==false,checkUpdates:raw.settings?.checkUpdates!==false,widget:normalizePrefs(raw.settings?.widget),reminderRotation:normalizeRotation(raw.settings?.reminderRotation)},history:Array.isArray(raw.history)?raw.history.filter(e=>e&&typeof e.id==='string'&&typeof e.taskId==='string'&&Number.isFinite(e.at)).slice(-300):[]};
 }
-module.exports={dateKey,at,cleanTask,dueTasks,makeSeries,validateState};
+function serializeState(state) {
+  const json=JSON.stringify(state,null,2);
+  if(Buffer.byteLength(json,'utf8')>MAX_BACKUP_BYTES)throw new Error('数据或备份超过 256 MiB 上限');
+  return json;
+}
+function mergeBackup(state,incoming,choice) {
+  const tasksById=new Map(state.tasks.map(task=>[task.id,task]));
+  for(let task of incoming.tasks){
+    const old=tasksById.get(task.id);
+    if(old?.seriesId&&task.seriesId===undefined)task={...task,seriesId:old.seriesId,seriesIndex:old.seriesIndex};
+    tasksById.set(task.id,task);
+  }
+  if(tasksById.size>10000)throw new Error('合并后超过 10000 项上限');
+  const tasks=[...tasksById.values()];
+  validateSeriesTasks(tasks);
+  const knowledge=mergeKnowledge(state,incoming,choice);
+  return {...state,tasks,...knowledge};
+}
+module.exports={dateKey,at,cleanTask,dueTasks,makeSeries,validateState,MAX_BACKUP_BYTES,serializeState,mergeBackup};

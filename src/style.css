@@ -311,3 +311,14 @@ html[lang="en"] .form-hint,html[lang="en"] .notice{line-height:1.6}
 }
 
 html[lang="en"] .reminder-quote h1{font-size:18px;line-height:1.45}
+
+.today-group .task-row.with-relations{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:start;column-gap:12px;row-gap:5px}
+.task-relations{grid-column:2;display:flex;gap:6px;flex-wrap:wrap}
+.relation-button{color:#396954;background:#edf4ef;border:1px solid #dce8df;border-radius:6px;padding:2px 7px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;line-height:1.55}
+.relation-button:hover,.relation-button:focus-visible{background:#dfede4;color:#234e3c}
+.task-projects{border:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 14px}
+.task-projects legend,.task-editor-links>span{font-size:13px;color:#626970;margin-bottom:6px}
+.task-projects label{display:inline-flex;gap:5px;align-items:center;font-size:13px;overflow-wrap:anywhere}
+.task-editor-links{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 8px;margin-bottom:12px;font-size:13px;overflow-wrap:anywhere}
+.relation-button svg{width:13px;height:13px;vertical-align:-2px;margin-right:4px}
+.task-projects{max-height:126px;overflow-y:auto}

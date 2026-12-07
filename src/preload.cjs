@@ -1,6 +1,10 @@
 const {contextBridge,ipcRenderer}=require('electron');
 contextBridge.exposeInMainWorld('weeklight',{
- get:()=>ipcRenderer.invoke('get'),saveTask:(task,repeat)=>ipcRenderer.invoke('save-task',task,repeat),
+ get:()=>ipcRenderer.invoke('get'),saveTask:(task,repeat,options)=>ipcRenderer.invoke('save-task',task,repeat,options),
+ saveNote:(note,projectIds)=>ipcRenderer.invoke('save-note',note,projectIds),
+ saveProject:project=>ipcRenderer.invoke('save-project',project),
+ setItemProjects:(kind,id,projectIds)=>ipcRenderer.invoke('set-item-projects',kind,id,projectIds),
+ deleteNote:id=>ipcRenderer.invoke('delete-note',id),deleteProject:id=>ipcRenderer.invoke('delete-project',id),
  previewTaskAction:(id,action)=>ipcRenderer.invoke('preview-task-action',id,action),applyTaskAction:request=>ipcRenderer.invoke('apply-task-action',request),
  toggleTask:id=>ipcRenderer.invoke('toggle-task',id),deleteTask:id=>ipcRenderer.invoke('delete-task',id),
  moveTask:(id,date,time)=>ipcRenderer.invoke('move-task',id,date,time),

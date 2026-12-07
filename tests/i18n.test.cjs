@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const i18n=require('../src/i18n.js');
 const {validateState}=require('../src/core.cjs');
-const dictionaries=['core','main','aux'].map(name=>require('../src/locale-'+name+'.js'));
+const dictionaries=['core','main','aux','knowledge'].map(name=>require('../src/locale-'+name+'.js'));
 for(const dictionary of dictionaries)i18n.register(dictionary);
 const all=Object.assign({},...dictionaries);
 
