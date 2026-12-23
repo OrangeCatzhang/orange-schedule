@@ -14,15 +14,15 @@
 
 ## 下载与安装
 
-**[下载 Windows 安装包（1.8.0，x64）](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.8.0/OrangeSchedule-Setup-1.8.0.exe)** · [全部版本与校验文件](https://github.com/OrangeCatzhang/orange-schedule/releases)
+**[下载 Windows 安装包（1.9.0，x64）](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.9.0/OrangeSchedule-Setup-1.9.0.exe)** · [全部版本与校验文件](https://github.com/OrangeCatzhang/orange-schedule/releases)
 
 源码托管在 GitHub，安装 EXE 通过 GitHub Releases 公开分发，不进入源码仓库。
 
 下载安装包后直接运行，先选择「简体中文」或「English」，再按提示选择安装位置。终端用户无需安装 Node.js 或编译工具。安装版可创建桌面与开始菜单快捷方式，并可在设置中启用开机启动。
 
-当前稳定版为 **1.8.0**。安装包未签名，Windows 可能显示“未知发布者”。请核对下载来源和[安装包的 SHA-256](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.8.0/SHA256SUMS.txt)。
+当前稳定版为 **1.9.0**。安装包未签名，Windows 可能显示“未知发布者”。请核对下载来源和[安装包的 SHA-256](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.9.0/SHA256SUMS.txt)。
 
-## 1.9.0 源码版新增功能
+## 1.9.0 新增功能
 
 在「每周回顾 → AI 总结」中，你可以让模型结合具体计划给出建议。例如，勾选计划名称与用时，问「哪些任务比预计更费时？下周该给它们留出多久？」也可以补充备注、项目名和笔记，发送前逐条查看并移除不想分享的明细。[查看周报示例和发送范围](docs/planning.md#让-ai-结合具体计划给出建议)
 
@@ -121,7 +121,7 @@
 
 从 1.1.11 起，检查优先读取仓库的公开版本文件，读取失败时才尝试一次 GitHub Releases API，减少对匿名 API 共享配额的依赖。公开文件仍可能受网络或访问限制影响；如果两个来源都失败，设置页会显示原因，并始终保留「打开官方下载页」入口。计划与提醒继续工作，检查失败不会改动本地计划。
 
-**1.1.8 及更早版本没有升级检查功能，需要手动安装当前版本。1.1.9 / 1.1.10 若提示 GitHub 检查次数受限，也请从本页下载并手动升级至 1.8.0 一次，新版才会使用公开版本文件。**
+**1.1.8 及更早版本没有升级检查功能，需要手动安装当前版本。1.1.9 / 1.1.10 若提示 GitHub 检查次数受限，也请从本页下载并手动升级至 1.9.0 一次，新版才会使用公开版本文件。**
 
 ### 名言警句与诗词提醒
 
@@ -177,7 +177,7 @@ GitHub 提供匿名访问，但其 REST API 通常按公网 IP 共享每小时 6
 
 ### 下载的 EXE 是安装包还是单文件程序
 
-运行 `OrangeSchedule-Setup-1.8.0.exe` 完成安装后，即可从桌面或开始菜单启动橙子日程，无需额外安装 Node.js。从源码构建免安装版时，请保留整个 `win-unpacked` 文件夹，单独复制其中的 EXE 无法运行。
+运行 `OrangeSchedule-Setup-1.9.0.exe` 完成安装后，即可从桌面或开始菜单启动橙子日程，无需额外安装 Node.js。从源码构建免安装版时，请保留整个 `win-unpacked` 文件夹，单独复制其中的 EXE 无法运行。
 
 ## 数据与隐私
 

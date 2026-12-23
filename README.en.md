@@ -14,15 +14,15 @@ The app supports **English and Simplified Chinese**. Choose a language during in
 
 ## Download and Install
 
-**[Download the Windows installer (1.8.0, x64)](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.8.0/OrangeSchedule-Setup-1.8.0.exe)** · [All releases and checksums](https://github.com/OrangeCatzhang/orange-schedule/releases)
+**[Download the Windows installer (1.9.0, x64)](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.9.0/OrangeSchedule-Setup-1.9.0.exe)** · [All releases and checksums](https://github.com/OrangeCatzhang/orange-schedule/releases)
 
 The source code is hosted on GitHub. Windows installers are distributed publicly through GitHub Releases and are not stored in the source repository.
 
 Run the downloaded installer, choose **English** or **简体中文**, then choose an installation location when prompted. End users do not need Node.js or build tools. The installer can create desktop and Start menu shortcuts, and the installed app can be configured to start with Windows.
 
-The current stable version is **1.8.0**. This installer is unsigned. Windows may show an unknown publisher warning. Check the source and [SHA-256 checksum](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.8.0/SHA256SUMS.txt).
+The current stable version is **1.9.0**. This installer is unsigned. Windows may show an unknown publisher warning. Check the source and [SHA-256 checksum](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.9.0/SHA256SUMS.txt).
 
-## New in the 1.9.0 source build
+## New in 1.9.0
 
 Open **Weekly review → AI summary** to ask for advice based on specific tasks. Include task titles and time records, then ask “Which tasks took longer than I expected? How much time should I set aside for them next week?” You can also include task descriptions, project names and notes. Preview the entries and remove individual items before sending. [See an example and what gets shared](docs/planning.en.md#get-advice-on-specific-tasks).
 
@@ -121,7 +121,7 @@ The app displays release notes. **Download installer** opens the Windows EXE for
 
 Since 1.1.11, update checks first read a public version file in the repository and make one fallback attempt through the GitHub Releases API only if that fails. This reduces reliance on the shared anonymous API quota. The public file is still subject to network and access restrictions. If both sources fail, Settings shows the reason and keeps **Open official downloads** available. Plans and reminders continue to work, and failed checks do not modify local plans.
 
-**Versions 1.1.8 and earlier do not have update checks and require a manual installation of the current version. If 1.1.9 or 1.1.10 reports a GitHub rate limit, download from this page and manually upgrade to 1.8.0 once to use the public version file.**
+**Versions 1.1.8 and earlier do not have update checks and require a manual installation of the current version. If 1.1.9 or 1.1.10 reports a GitHub rate limit, download from this page and manually upgrade to 1.9.0 once to use the public version file.**
 
 ### Classical Quotations in Reminders
 
@@ -175,7 +175,7 @@ Version 1.1.12 uses consistent window and taskbar icons and separates developmen
 
 ### Is the downloaded EXE an installer or a standalone program?
 
-Run `OrangeSchedule-Setup-1.8.0.exe` to install Orange Schedule, then launch it from the desktop or Start menu. No separate Node.js installation is needed. If you build the unpacked version from source, keep the entire `win-unpacked` folder together. The executable depends on the other files in that folder.
+Run `OrangeSchedule-Setup-1.9.0.exe` to install Orange Schedule, then launch it from the desktop or Start menu. No separate Node.js installation is needed. If you build the unpacked version from source, keep the entire `win-unpacked` folder together. The executable depends on the other files in that folder.
 
 ## Data and Privacy
 
