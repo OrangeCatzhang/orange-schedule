@@ -1,6 +1,6 @@
 const {contextBridge,ipcRenderer}=require('electron');
 contextBridge.exposeInMainWorld('weeklight',{
- weeklyAI:(week,live)=>ipcRenderer.invoke('weekly-ai',week,live),
+ weeklyAI:(week,live,consent)=>ipcRenderer.invoke('weekly-ai',week,live,consent),
  exportReview:(week,text)=>ipcRenderer.invoke('export-review',week,text),
  aiStatus:()=>ipcRenderer.invoke('ai-status'),saveAI:config=>ipcRenderer.invoke('ai-save',config),
  clearAI:()=>ipcRenderer.invoke('ai-clear'),testAI:config=>ipcRenderer.invoke('ai-test',config),

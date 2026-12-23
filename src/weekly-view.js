@@ -10,7 +10,7 @@
   const category = {work:'工作 / 项目',study:'学习 / 成长',life:'生活 / 日常'};
   const readKey = 'orange.lastReadReview';
   let app, selected = null, live = false, tab = 'pending', filter = '', limit = 8;
-  let summary = null, pending = false, saving = false, lastWeek, consent;
+  let summary = null, pending = false, saving = false, lastWeek;
   function el(tag,className = '',text = '') {
     const node = document.createElement(tag);
     node.className = className;
@@ -59,9 +59,12 @@
     const tasks = new Map(state.tasks.map(task => [task.id,task]));
     const sortTasks = ids => ids.map(id=>tasks.get(id)).filter(Boolean)
       .sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
-    const signature = JSON.stringify(model.forModel(report));
-    const text = summary?.signature === signature && summary.language === i18n.getLanguage() ? summary.text : report.aiText;
-    return { report, total, metrics:report.metrics, text, signature,
+    const active = summary?.week === selected && summary.live === live && summary.language === i18n.getLanguage();
+    if (active && summary.expected !== JSON.stringify(window.WeeklightReviewContext.build(state,report,today(),summary.options).payload)) {
+      summary=null;
+    }
+    const result=active && summary;
+    return { report, total, metrics:report.metrics, text:result ? result.text : report.aiText, detailed:!!result?.detailed,
       projects:model.projects(state,report),
       done:sortTasks(report.doneIds), pending:sortTasks(report.pendingIds),
       saved:state.notes.find(note=>note.reviewWeek===selected),
@@ -121,7 +124,7 @@
     root.append(panel);
     if (text) {
       const aiCard = el('section','review-card review-model');
-      aiCard.append(el('h3','',tr('AI 总结')),el('p','',text),el('small','',tr('由模型生成，请核对后使用。')));
+      aiCard.append(el('h3','',tr(info.detailed?'AI 总结与行动建议':'AI 总结')),el('p','',text),el('small','',tr('由模型生成，请核对后使用。')));
       root.append(aiCard);
     }
   }
@@ -228,8 +231,9 @@
       lines.push('- '+tr(category[key])+' · '+tr('完成 {done} / {total}',{done:group.done,total:group.due})+' · '+
         tr('预计 {plan} · 实际 {real}',{plan:duration(group.planned),real:group.recorded ? duration(group.actual) : tr('未记录')}));
     }
-    if (info.text) lines.push('','## '+tr('AI 总结'),info.text,tr('由模型生成，请核对后使用。'));
     const safe = value => value.replace(/[\r\n]/g,' ').replace(/([\\*_<>#\[\]])/g,'\\$1');
+    if (info.text) lines.push('','## '+tr(info.detailed?'AI 总结与行动建议':'AI 总结'),
+      info.text.split(/\r?\n/).map(safe).join('\n'),tr('由模型生成，请核对后使用。'));
     for (const key of ['pending','done']) {
       if (!info[key].length) continue;
       lines.push('','## '+tr(key==='pending'?'未完成':'已完成'));
@@ -302,31 +306,27 @@
     try { if (await api.exportReview(selected,markdown(data()))) app.notify('周报已导出'); }
     catch(error) { status(i18n.translateError(error)); }
   };
-  $('#review-ai').onclick=async()=>{
-    try {
-      const config=await api.aiStatus();
-      consent={ week:selected, live, enabled:config.enabled };
-      $('#review-ai-explain').textContent=config.enabled ?
-        tr('使用 {host} 的 {model} 总结这一周。',{host:new URL(config.endpoint).host,model:config.model}) :
-        tr('尚未启用 AI。你可以先配置模型，也可以继续使用本地周报。');
-      $('#generate-review').textContent=tr(config.enabled?'发送统计并生成':'模型设置');
-      $('#review-consent').showModal();
-    } catch(error) { status(i18n.translateError(error)); }
-  };
-  $('#generate-review').onclick=async()=>{
-    $('#review-consent').close();
-    if (!consent.enabled) { window.WeeklightAssistant.openSettings(); return; }
-    if (pending || selected!==consent.week || live!==consent.live) return;
-    const signature=data().signature, language=i18n.getLanguage();
-    const requested=selected;
+  async function sendReview(week,mode,consent,detailed) {
+    if (pending) return;
+    if (selected!==week || live!==mode) { status(tr('周报内容已变化，请重新确认预览')); return; }
     pending=true;
     status('');
     render();
     try {
-      const text=await api.weeklyAI(requested,live);
-      summary={signature,text,language};
-    } catch(error) { if (selected===requested) status(i18n.translateError(error)); }
+      const text=await api.weeklyAI(week,mode,consent);
+      const {language,options,expected}=consent;
+      summary={week,live:mode,text,language,options,expected,detailed};
+    } catch(error) { if (selected===week) status(i18n.translateError(error)); }
     finally { pending=false;if (!$('#weekly-content').hidden) render(); }
+  }
+  $('#review-ai').onclick=async()=>{
+    if (pending) return;
+    try {
+      const config=await api.aiStatus();
+      const state=app.getState(),day=today();
+      const report=model.forWeek(state,selected,day,live);
+      if (!$('#review-consent').open) window.WeeklightReviewSharing.open({config,state,report,today:day,live,onSend:sendReview});
+    } catch(error) { status(i18n.translateError(error)); }
   };
   window.WeeklightReview=Object.freeze({init:context=>{app=context;},badge,render,search:()=>$('.review-search')?.focus()});
 })();

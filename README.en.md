@@ -22,7 +22,13 @@ Run the downloaded installer, choose **English** or **简体中文**, then choos
 
 The current stable version is **1.8.0**. This installer is unsigned. Windows may show an unknown publisher warning. Check the source and [SHA-256 checksum](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.8.0/SHA256SUMS.txt).
 
-## New in 1.8.0
+## New in the 1.9.0 source build
+
+Open **Weekly review → AI summary** to ask for advice based on specific tasks. Include task titles and time records, then ask “Which tasks took longer than I expected? How much time should I set aside for them next week?” You can also include task descriptions, project names and notes. Preview the entries and remove individual items before sending. [See an example and what gets shared](docs/planning.en.md#get-advice-on-specific-tasks).
+
+Each review starts with just the week’s dates and totals. Your selections and question apply only to that request. Automatic reviews still send only dates and totals.
+
+## Upgrading and getting started
 
 Check for updates under **Settings & backup**. Before upgrading, save your edits, quit from the tray and install in the same location.
 
@@ -173,7 +179,9 @@ Run `OrangeSchedule-Setup-1.8.0.exe` to install Orange Schedule, then launch it 
 
 ## Data and Privacy
 
-AI is off by default. After setup in **Settings & backup → Model settings**, the assistant sends your current message and local date only when you select **Use AI for this message**. AI reviews send only week boundaries and aggregate statistics by category. Automatic weekly summaries require separate consent. Choose a trusted provider as it may retain the content you send. The app saves model settings in `model-settings.json` with an OS-encrypted key. The file and key are excluded from JSON backups.
+AI is off by default. After setup in **Settings & backup → Model settings**, the assistant sends your current message and local date only when you select **Use AI for this message**. Manual AI reviews start with the week’s dates and totals by category. From 1.9.0 onward, you can add details and a question before confirming. Automatic weekly summaries require a separate opt-in and send only dates and totals.
+
+Your provider may retain what you send. Check the preview carefully, especially task descriptions and note text. The app saves model settings in `model-settings.json` with an OS-encrypted key. JSON backups exclude this file and the key.
 
 The app was renamed from 周光 Weeklight to 橙子日程 (Orange Schedule) in 1.1.3. Public releases retain the original `weeklight` data directory, installation identity and JSON backup format. Upgrading from 1.1.2 in the same installation location preserves access to existing plans. The GitHub repository is now `orange-schedule`, and the old repository URL redirects automatically. Historical releases and backups under the old name remain available.
 
@@ -221,7 +229,7 @@ npm run test:review
 npm run test:ui
 ```
 
-Routine Windows UI tests use isolated profiles, keep the main window, widget and alerts hidden, and check for unexpected window displays or focus changes. The current source builds to `outputs/weeklight-1.8.0/`. Run `OrangeSchedule-Setup-1.8.0.exe` to install the app or start `win-unpacked/橙子日程.exe` directly with the entire `win-unpacked` folder in place.
+Routine Windows UI tests use isolated profiles, keep the main window, widget and alerts hidden, and check for unexpected window displays or focus changes. The current source builds to `outputs/weeklight-1.9.0/`. Run `OrangeSchedule-Setup-1.9.0.exe` to install the app or start `win-unpacked/橙子日程.exe` directly with the entire `win-unpacked` folder in place.
 
 Native window layering, taskbar branding and startup tests require an interactive Windows desktop and may show windows. To opt in, set `$env:WEEKLIGHT_VISIBLE_TESTS='1'` in a separate PowerShell session and run `npm run test:layer`, `npm run test:branding` or `npm run test:startup`. Close that session to restore the default.
 

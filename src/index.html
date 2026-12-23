@@ -64,9 +64,34 @@
 </dialog>
 <dialog id="review-consent" aria-labelledby="review-ai-heading">
  <div class="modal-head"><h2 id="review-ai-heading" data-i18n="生成 AI 周报"></h2><button type="button" class="icon-button close-dialog" data-i18n-aria-label="关闭">×</button></div>
- <p id="review-ai-explain"></p>
- <p class="ai-explain" data-i18n="只发送周次和汇总数字，不发送计划名称、备注、项目名和笔记正文。"></p>
- <div class="modal-footer"><button type="button" class="secondary close-dialog" data-i18n="取消"></button><button id="generate-review" type="button" class="primary" data-i18n="发送统计并生成"></button></div>
+ <p id="review-ai-explain" class="ai-explain"></p>
+ <div id="review-share" hidden>
+  <div class="review-choices">
+   <h3 data-i18n="本次可附加"></h3>
+   <div id="review-share-fields"></div>
+   <p class="review-hint" data-i18n="笔记含标题和正文。已保存的周报不参与。"></p>
+   <label for="review-focus" data-i18n="希望 AI 重点分析什么？"></label>
+   <textarea id="review-focus" maxlength="400" rows="3" data-i18n-placeholder="选填，例如下周先做哪两件事？每件事从哪一步开始？"></textarea>
+   <div id="review-prompts"></div>
+  </div>
+  <section id="review-preview" aria-labelledby="review-preview-title">
+   <div class="review-preview-head">
+    <h3 id="review-preview-title" data-i18n="发送预览"></h3>
+    <button type="button" id="review-raw" class="text-button" aria-pressed="false" data-i18n="查看原文"></button>
+   </div>
+   <div id="review-preview-count" aria-live="polite"></div>
+   <div id="review-snippet-warning" hidden></div>
+   <div id="review-preview-scroll" tabindex="0">
+    <div id="review-records"></div>
+    <pre id="review-payload" hidden></pre>
+   </div>
+   <button type="button" id="review-restore" class="text-button" hidden></button>
+  </section>
+ </div>
+ <div class="modal-footer">
+  <p id="review-once" class="review-hint" data-i18n="选择仅本次有效。自动周报只发送汇总统计。"></p>
+  <button type="button" class="secondary close-dialog" data-i18n="取消"></button><button id="generate-review" type="button" class="primary"></button>
+ </div>
 </dialog>
 <dialog id="ai-dialog" aria-labelledby="ai-heading">
  <form id="ai-form" autocomplete="off">
@@ -86,7 +111,7 @@
   </div>
   <div class="ai-weekly">
    <label class="checkbox-label"><input type="checkbox" name="weekly"><span data-i18n="每周自动生成 AI 总结"></span></label>
-   <p class="ai-explain" data-i18n="从下周起，每周首次运行时仅发送上周的日期范围和汇总数字。计划名称、项目名、备注和笔记正文都留在本机。"></p>
+   <p class="ai-explain" data-i18n="从下周起，每周首次运行时只发送上周日期范围和汇总数字。手动周报的选择不会用于自动周报。"></p>
   </div>
   <div id="ai-result" role="status"></div>
   <div class="modal-footer"><button type="button" class="danger-button" id="ai-clear" data-i18n="清除配置"></button><div class="spacer"></div><button type="button" class="secondary" id="ai-test" data-i18n="保存并测试"></button><button type="submit" class="primary" data-i18n="保存设置"></button></div>
@@ -94,4 +119,4 @@
 </dialog>
 <div id="toast" role="status"></div><script src="i18n.js"></script><script src="locale-core.js"></script><script src="locale-main.js"></script><script src="locale-aux.js"></script><script src="task-actions.js"></script><script src="task-dates.js"></script><script src="locale-knowledge.js"></script><script src="knowledge.js"></script><script src="locale-dates.js"></script><script src="important-dates.js"></script><script src="date-view.js"></script><script src="locale-assistant.js"></script>
 <script src="ai-providers.js"></script><script src="model-settings.js"></script><script src="assistant-view.js"></script>
-<script src="locale-weekly.js"></script><script src="weekly-review.js"></script><script src="weekly-view.js"></script><script src="renderer.js"></script><script src="updates.js"></script></body></html>
+<script src="locale-weekly.js"></script><script src="weekly-review.js"></script><script src="weekly-context.js"></script><script src="review-sharing.js"></script><script src="weekly-view.js"></script><script src="renderer.js"></script><script src="updates.js"></script></body></html>

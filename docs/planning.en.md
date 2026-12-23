@@ -1,6 +1,6 @@
 [Project home](../README.en.md) · [简体中文](planning.md)
 
-# Orange Schedule 1.8.0 guide
+# Orange Schedule 1.9.0 guide
 
 Use **Important dates** for countdowns and recurring dates. **Weekly review** brings task progress and logged time together. **Assistant** opens from the top right or with **Ctrl+J**. All three features work offline.
 
@@ -62,6 +62,26 @@ Weeks run Monday through Sunday. On Monday or the next launch, the app archives 
 - **Recalculate with current status** leaves the original archive intact. The archive keeps totals and task IDs. Deleted tasks appear only in totals. Project progress uses current project links.
 - **Save to notebook** creates one linked work note for that week. Selecting it again opens the saved note so your edits are preserved. **Export review** saves the current report as Markdown.
 
+### Get advice on specific tasks
+
+From 1.9.0 onward, choose a week in **Weekly review** and select **AI summary**. If AI is off, [set up a model](#choose-an-ai-model) first. Each preview starts with the week’s dates and totals. Add details that help answer your question.
+
+| Topic | Details to include | Example question |
+| --- | --- | --- |
+| Time estimates | Task titles and time | Which two tasks ran furthest over their estimates? How much time should I allow for each next time? |
+| Priorities | Task titles and time, descriptions and project names | I have 90 minutes on Monday. Which two unfinished tasks should I tackle first, why, and what is the first step for each? |
+| Study and revision | Linked notes or notes created that week | Which ideas in my notes still need checking? Suggest a 20-minute review exercise. |
+
+![Selecting details, asking a question and previewing a weekly review](images/review-sharing-en.png)
+
+Task details come from tasks due in the selected week. For an archived week, completion status comes from that week’s report. Titles, descriptions, project links and note text reflect the current records. Log actual time on the tasks you want to compare with your estimates.
+
+Both note options include titles and text. **Linked notes** are directly linked to the selected week’s tasks, even if written in another week. Sharing a project alone does not qualify a note. **Notes created that week** can include notes with no linked tasks. A note matching both options is included only once. Saved weekly reviews are excluded.
+
+Check the destination, model, question and entries before confirming. Long text may be shortened and some entries may be omitted when the request is full. Removing an entry from the preview leaves your records and weekly totals unchanged. If a note still qualifies on its own, remove it separately. Names mentioned in a question, description or note are part of the text you share.
+
+Previewing or cancelling sends no report. The model suggests next steps without changing your calendar. Your selections and question reset each time you open the dialog. Automatic reviews send only the week’s dates and totals.
+
 ## Choose an AI model
 
 Everyday scheduling, search and weekly statistics work offline. To use a model such as GPT for a more complex request, follow these steps.
@@ -73,6 +93,8 @@ Everyday scheduling, search and weekly statistics work offline. To use a model s
 5. Press **Ctrl+J**, type “Schedule English class tomorrow at 3 pm”, select **Use AI for this message**, and send. Review the draft before saving. For a weekly summary, go to **Weekly review → AI summary**.
 
 ![Provider, model and API key settings](images/model-settings-en.png)
+
+If the only value you can copy in the OpenAI list is a `Track ID`, it cannot authenticate an API request. If you no longer have the full key, open [API Keys](https://platform.openai.com/api-keys), select **Create new secret key**, then copy the full key in the dialog and store it securely. [OpenAI’s guide to API keys](https://help.openai.com/en/articles/9186755-managing-projects-in-the-api-platform)
 
 | Provider | Default model | Official guide |
 | --- | --- | --- |
@@ -91,9 +113,9 @@ Everyday scheduling, search and weekly statistics work offline. To use a model s
 | Explicitly selected feature | What is sent |
 | --- | --- |
 | Use AI for this message | Your current message, local date and the expected instruction format. The next message defaults to offline mode |
-| AI summary | Dates, category totals, completion statistics and time totals for the selected week |
-| Generate an AI summary each week | A separate opt-in. Starting next week, one attempt per week for the most recently closed week. Older reports are not uploaded |
+| AI summary | Dates, category totals, completion statistics and time totals for the selected week, plus any question and details included in this request’s preview |
+| Generate an AI summary each week | A separate opt-in. Starting next week, the app tries once a week to send dates and totals for the previous week only. It sends no question, individual entries or older reports |
 
-Weekly requests omit titles, project names, task descriptions and note text. The app matches tasks, validates proposed changes and saves them locally. If the provider fails, offline features remain available.
+Your provider may retain text you send. Remove sensitive details before confirming. The app matches tasks, validates proposed changes and saves them locally. If the provider fails, offline features remain available.
 
 Model settings are stored in `model-settings.json` with an OS-encrypted key. Changing the endpoint clears the old key. JSON backups exclude provider settings and credentials. They include important dates, task history, weekly archives and saved notes. Review their contents before sharing.

@@ -152,7 +152,7 @@ app.whenReady().then(()=>{
  };
  refreshWeekly();
  setInterval(()=>refreshWeekly(),60000).unref();
- handle('weekly-ai',(week,live)=>weekly.summarize(week,live),{mainOnly:true});
+ handle('weekly-ai',(week,live,consent)=>weekly.summarize(week,live,consent),{mainOnly:true});
  handle('export-review',async(week,content)=>{
   if(!validWeek(week)||typeof content!=='string'||!content.trim()||content.length>3000000)throw Error('周报内容无效');
   const target=await dialog.showSaveDialog(win,{title:t('导出周报'),defaultPath:t('周报')+'-'+week+'.md',filters:[{name:'Markdown',extensions:['md']}]});
