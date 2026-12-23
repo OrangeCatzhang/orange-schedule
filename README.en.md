@@ -14,17 +14,17 @@ The app supports **English and Simplified Chinese**. Choose a language during in
 
 ## Download and Install
 
-**[Download the Windows installer (1.4.0, x64)](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.4.0/OrangeSchedule-Setup-1.4.0.exe)** · [All releases and checksums](https://github.com/OrangeCatzhang/orange-schedule/releases)
+**[Download the Windows installer (1.8.0, x64)](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.8.0/OrangeSchedule-Setup-1.8.0.exe)** · [All releases and checksums](https://github.com/OrangeCatzhang/orange-schedule/releases)
 
 The source code is hosted on GitHub. Windows installers are distributed publicly through GitHub Releases and are not stored in the source repository.
 
 Run the downloaded installer, choose **English** or **简体中文**, then choose an installation location when prompted. End users do not need Node.js or build tools. The installer can create desktop and Start menu shortcuts, and the installed app can be configured to start with Windows.
 
-The public download is **1.4.0**. The installer does not yet use a commercial code-signing certificate, so Windows may show an unknown publisher warning. Check the download source and the SHA-256 checksum provided on the release page.
+The current stable version is **1.8.0**. This installer is unsigned. Windows may show an unknown publisher warning. Check the source and [SHA-256 checksum](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.8.0/SHA256SUMS.txt).
 
-## New in the 1.8.0 source build
+## New in 1.8.0
 
-The following features are available in version 1.8.0. For older installations, check for updates under **Settings & backup**.
+Check for updates under **Settings & backup**. Before upgrading, save your edits, quit from the tray and install in the same location.
 
 - **Important dates and desktop countdowns** help you track deadlines, milestones, birthdays and anniversaries. Choose multiple reminder days. The widget follows the system date unless you pin a date.
 - **Assistant** opens with **Ctrl+J**. Try “Schedule English class tomorrow at 3 pm”, then “Move it to 4 pm”. Review the draft before saving. Search across tasks and notes, reschedule, or explicitly select and confirm a batch of tasks to complete or delete.
@@ -115,13 +115,13 @@ The app displays release notes. **Download installer** opens the Windows EXE for
 
 Since 1.1.11, update checks first read a public version file in the repository and make one fallback attempt through the GitHub Releases API only if that fails. This reduces reliance on the shared anonymous API quota. The public file is still subject to network and access restrictions. If both sources fail, Settings shows the reason and keeps **Open official downloads** available. Plans and reminders continue to work, and failed checks do not modify local plans.
 
-**Versions 1.1.8 and earlier do not have update checks and require a manual installation of the current version. If 1.1.9 or 1.1.10 reports a GitHub rate limit, download from this page and manually upgrade to 1.4.0 once to use the public version file.**
+**Versions 1.1.8 and earlier do not have update checks and require a manual installation of the current version. If 1.1.9 or 1.1.10 reports a GitHub rate limit, download from this page and manually upgrade to 1.8.0 once to use the public version file.**
 
 ### Classical Quotations in Reminders
 
 Open **Reminders** to read a quotation even when there are no pending tasks. **Another quote** advances the selection without sending a notification, opening another window or changing a task. When a task is due, its Windows notification and reminder window share the same quotation.
 
-The 1.8.0 source build includes 366 selections, including the original 120. Each cycle uses every entry once, and the first entry of a new cycle differs from the last one shown. The rotation survives restarts. Changing language keeps the same selection. The [Chinese catalog](src/reminder-classics.json) links to the source texts. The [English catalog](src/reminder-classics.en.json) contains original English renderings prepared for this app.
+The collection includes 366 selections, including the original 120. Each cycle uses every entry once, and the first entry of a new cycle differs from the last one shown. The rotation survives restarts. Changing language keeps the same selection. The [Chinese catalog](src/reminder-classics.json) links to the source texts. The [English catalog](src/reminder-classics.en.json) contains original English renderings prepared for this app.
 
 To preview a scheduled alert, enable **Reminder window** in **Settings & backup** and choose **Send a test reminder**. You can also read the [complete English selection and original source links](docs/reminder-copy.en.md).
 
@@ -169,11 +169,11 @@ Version 1.1.12 uses consistent window and taskbar icons and separates developmen
 
 ### Is the downloaded EXE an installer or a standalone program?
 
-`OrangeSchedule-Setup-1.4.0.exe` is an installer. After installation, launch Orange Schedule from the desktop or Start menu; no separate Node.js installation is needed. It is not a single-file portable app. If you build from source and use the unpacked version, keep the entire `win-unpacked` folder together.
+Run `OrangeSchedule-Setup-1.8.0.exe` to install Orange Schedule, then launch it from the desktop or Start menu. No separate Node.js installation is needed. If you build the unpacked version from source, keep the entire `win-unpacked` folder together. The executable depends on the other files in that folder.
 
 ## Data and Privacy
 
-AI is off by default in the 1.8.0 source build. After setup in **Settings & backup → Model settings**, the assistant sends your current message and local date only when you select **Use AI for this message**. AI reviews send only week boundaries and aggregate statistics by category. Automatic weekly summaries require separate consent. Choose a trusted provider as it may retain the content you send. The app saves model settings in `model-settings.json` with an OS-encrypted key. The file and key are excluded from JSON backups.
+AI is off by default. After setup in **Settings & backup → Model settings**, the assistant sends your current message and local date only when you select **Use AI for this message**. AI reviews send only week boundaries and aggregate statistics by category. Automatic weekly summaries require separate consent. Choose a trusted provider as it may retain the content you send. The app saves model settings in `model-settings.json` with an OS-encrypted key. The file and key are excluded from JSON backups.
 
 The app was renamed from 周光 Weeklight to 橙子日程 (Orange Schedule) in 1.1.3. Public releases retain the original `weeklight` data directory, installation identity and JSON backup format. Upgrading from 1.1.2 in the same installation location preserves access to existing plans. The GitHub repository is now `orange-schedule`, and the old repository URL redirects automatically. Historical releases and backups under the old name remain available.
 
