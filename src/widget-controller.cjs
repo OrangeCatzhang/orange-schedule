@@ -3,7 +3,7 @@ const {createWindowBranding}=require('./window-branding.cjs');
 const {sendToBottom}=require('./window-layer.cjs');
 const path=require('node:path');const {normalizePrefs}=require('./widget-model.cjs');
 const i18n=require('./i18n.js');i18n.register(require('./locale-core.js'));
-function createWidgetController({getState,change,isQuitting}){
+function createWidgetController({getState,change,isQuitting,backgroundTest=false}){
  const t=(key,values)=>i18n.t(key,values,getState().settings.language);
  const errorText=error=>i18n.translateError(error,getState().settings.language);
  const windowBranding=createWindowBranding({app});
@@ -14,7 +14,7 @@ function createWidgetController({getState,change,isQuitting}){
   layerUpdate=layerUpdate.catch(()=>{}).then(async()=>{
    const target=window;if(!target||target.isDestroyed())return;
    target.setAlwaysOnTop(preferences().onTop);
-   if(!preferences().onTop)await sendToBottom(target);
+   if(!backgroundTest&&!preferences().onTop)await sendToBottom(target);
    if(!target.isDestroyed()&&preferences().onTop)target.setAlwaysOnTop(true);
   });
   return layerUpdate;
@@ -31,10 +31,10 @@ function createWidgetController({getState,change,isQuitting}){
  function debounce(){clearTimeout(timer);timer=setTimeout(()=>{try{saveBounds();}catch(e){window?.webContents.send('app-error',t('便签位置未保存：{error}',{error:errorText(e)}));}},400);}
  function open(){
   if(!preferences().enabled)change(s=>{s.settings.widget=normalizePrefs({...s.settings.widget,enabled:true});});
-  if(window&&!window.isDestroyed()){if(window.isMinimized())window.restore();window.showInactive();settleLayer();return;}
+  if(window&&!window.isDestroyed()){if(!backgroundTest){if(window.isMinimized())window.restore();window.showInactive();}settleLayer();return;}
   window=new BrowserWindow({...bounds(),minWidth:340,minHeight:380,maxWidth:680,maxHeight:1000,frame:false,transparent:true,backgroundColor:'#00000000',resizable:true,maximizable:false,fullscreenable:false,skipTaskbar:true,alwaysOnTop:preferences().onTop,hasShadow:true,show:false,title:t('橙子日程 · 桌面便签'),icon:windowBranding.iconPath,webPreferences:{preload:path.join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,backgroundThrottling:false}});
   windowBranding.apply(window,t('橙子日程'));
-  window.loadFile(path.join(__dirname,'widget.html'));window.once('ready-to-show',()=>{window?.showInactive();settleLayer();});
+  window.loadFile(path.join(__dirname,'widget.html'));window.once('ready-to-show',()=>{if(!backgroundTest)window?.showInactive();settleLayer();});
   window.on('blur',()=>{if(!preferences().onTop)settleLayer();});
   window.on('move',debounce);window.on('resize',debounce);
   window.on('close',e=>{if(!isQuitting()){e.preventDefault();close();}});
@@ -45,6 +45,7 @@ function createWidgetController({getState,change,isQuitting}){
  async function settings(patch){
   if(!patch||typeof patch!=='object')throw new Error('便签设置格式无效');
   const allowed=Object.fromEntries(Object.entries(patch).filter(([k])=>['mode','anchor','category','onTop','theme','showCompleted'].includes(k)));
+  if(Object.hasOwn(allowed,'anchor'))allowed.datePinned=!!allowed.anchor;
   const result=change(s=>{s.settings.widget=normalizePrefs({...s.settings.widget,...allowed});});
   if(Object.hasOwn(allowed,'onTop'))await updateLayer();
   return result;

@@ -1,4 +1,4 @@
-const {_electron:electron}=require('playwright');
+const {_electron:electron}=require('./electron.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path');
 const {messages}=require('../src/reminder-copy.cjs');
 const root=path.resolve(__dirname,'..'),data=path.join(root,'_work','reminder-ui-'+Date.now()),output=path.join(root,'outputs/verification');
@@ -8,9 +8,31 @@ const checks=[],errors=[];
 const state=page=>page.evaluate(()=>window.weeklight.get());
 async function captureNotifications(app){await app.evaluate(({Notification})=>{globalThis.__reminderNotifications=[];Notification.isSupported=()=>true;Notification.prototype.show=function(){globalThis.__reminderNotifications.push({title:this.title,body:this.body});};});}
 async function popupPage(app){const end=Date.now()+12000;while(Date.now()<end){const p=app.windows().find(w=>w.url().endsWith('/reminder.html'));if(p){p.on('pageerror',e=>errors.push(e.message));await p.waitForSelector('#quote-text[data-id]');return p;}await new Promise(r=>setTimeout(r,50));}throw new Error('Reminder popup missing');}
-async function matchesQuote(p,s){await p.waitForFunction(id=>document.querySelector('#quote-text').dataset.id===id,s.reminderMessage.id);assert.equal(await p.locator('#quote-text').innerText(),s.reminderMessage.text);assert.equal(await p.locator('#quote-count').innerText(),'120 条名句');assert.equal(await p.locator('#quote-source').innerText(),s.reminderMessage.source);assert.ok(s.reminderMessage.url);}
+async function matchesQuote(p,s){await p.waitForFunction(id=>document.querySelector('#quote-text').dataset.id===id,s.reminderMessage.id);assert.equal(await p.locator('#quote-text').innerText(),s.reminderMessage.text);assert.equal(await p.locator('#quote-count').innerText(),messages.length + ' 条名句');assert.equal(await p.locator('#quote-source').innerText(),s.reminderMessage.source);assert.ok(s.reminderMessage.url);}
 (async()=>{let app;try{
 await fs.mkdir(output,{recursive:true});app=await launch();let main=await app.firstWindow();await main.waitForSelector('.month-grid');main.on('pageerror',e=>errors.push(e.message));await captureNotifications(app);
+await main.locator('[data-view="inbox"]').click();
+const firstPreview=await state(main);
+assert.equal(await main.locator('#app-version').innerText(),await app.evaluate(({app})=>app.getVersion()));
+await main.locator('#inbox-quote-next').click();
+await main.waitForFunction(id=>document.querySelector('#inbox-quote-text').dataset.id!==id,firstPreview.reminderMessage.id);
+const afterPreview=await state(main);
+assert.equal(await main.locator('.inbox-quote cite').innerText(),afterPreview.reminderMessage.source);
+assert.equal(await main.locator('.quote-actions small').innerText(),messages.length+' 条名句');
+assert.deepEqual(afterPreview.tasks,firstPreview.tasks);
+assert.deepEqual(afterPreview.history,firstPreview.history);
+assert.equal((await app.evaluate(()=>globalThis.__reminderNotifications)).length,0);
+assert.equal(app.windows().length,1);
+await main.evaluate(()=>window.weeklight.settings({language:'en'}));
+await main.waitForFunction(()=>document.querySelector('.quote-actions small').innerText.endsWith(' quotes'));
+const english=await state(main);
+assert.equal(english.reminderMessage.id,afterPreview.reminderMessage.id);
+assert.equal(await main.locator('#inbox-quote-text').innerText(),english.reminderMessage.text);
+assert(!/[\p{Script=Han}]/u.test(await main.locator('.inbox-quote').innerText()));
+await main.evaluate(()=>window.weeklight.settings({language:'zh-CN'}));
+await main.waitForFunction(()=>document.documentElement.lang==='zh-CN');
+await electron.capture(app, main, path.join(output,'reminder-inbox-'+await app.evaluate(({app})=>app.getVersion())+'.png'));
+checks.push('inbox preview and language switch preserve the schedule and open no extra window or notification');
 await main.evaluate(()=>window.weeklight.testReminder());let popup=await popupPage(app);let s=await state(main);await matchesQuote(popup,s);
 let notifications=await app.evaluate(()=>globalThis.__reminderNotifications);assert.equal(notifications.length,1);assert(notifications[0].body.includes(s.reminderMessage.text));assert(notifications[0].body.includes(s.reminderMessage.source));checks.push('test popup and Windows notification use the same catalog message');
 const first=s.reminderMessage.id;const previousTasks=JSON.stringify(s.tasks),previousHistory=JSON.stringify(s.history);
@@ -22,7 +44,7 @@ await main.evaluate(()=>window.weeklight.testReminder());popup=await popupPage(a
 const now=new Date();const date=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
 for(const title of ['阅读十页，记下一个新发现','散步片刻，看看窗外的风景','整理今天的小收获'])await main.evaluate(task=>window.weeklight.saveTask(task,1),{title,date,time:'00:00',duration:30,category:'study',reminder:0});
 await popup.waitForFunction(()=>document.querySelectorAll('.reminder-row').length===3,null,{timeout:15000});s=await state(main);await matchesQuote(popup,s);notifications=await app.evaluate(()=>globalThis.__reminderNotifications);assert(notifications.at(-1).body.includes(s.reminderMessage.text));assert(s.tasks.every(t=>t.notifiedAt));checks.push('real due reminders preserve task details and share the displayed encouragement with notifications');
-await popup.screenshot({path:path.join(output,'reminder-positive.png')});
+await electron.capture(app, popup, path.join(output,'reminder-positive.png'));
 const popupWindow=await app.browserWindow(popup);await popupWindow.evaluate(w=>w.setSize(400,440));await popup.waitForTimeout(100);const geometry=await popup.evaluate(()=>{const q=document.querySelector('.reminder-quote').getBoundingClientRect(),list=document.querySelector('#reminders').getBoundingClientRect(),foot=document.querySelector('.reminder-footer').getBoundingClientRect();return {quoteBottom:q.bottom,listHeight:list.height,footerBottom:foot.bottom,height:innerHeight,bodyOverflow:document.documentElement.scrollWidth>innerWidth};});assert(geometry.listHeight>60);assert(geometry.footerBottom<=geometry.height);assert.equal(geometry.bodyOverflow,false);checks.push('minimum popup size keeps copy, scrollable task actions and calendar link accessible');
 await popupWindow.evaluate(w=>w.setSize(460,550));const beforeActions=s.reminderMessage.id;const tasks=s.tasks;
 await popup.locator('[data-id="'+tasks[0].id+'"][data-action="done"]').click();await popup.waitForFunction(()=>document.querySelectorAll('.reminder-row').length===2);

@@ -1,4 +1,5 @@
 const {randomUUID} = require('node:crypto');
+const {validWeek} = require('./weekly-review.js');
 
 const ITEM_LIMIT = 10000;
 const validId = id => typeof id === 'string' && /^[a-zA-Z0-9_-]{1,80}$/.test(id);
@@ -31,9 +32,11 @@ function noteRecord(input, tasks) {
   if (!Number.isSafeInteger(input.updated) || input.updated < 0) throw new Error('笔记修改时间无效');
   return {
     id: input.id, type: input.type,
+    ...(validWeek(input.reviewWeek) ? { reviewWeek:input.reviewWeek } : {}),
     title: textField(input.title, 160, '请填写 1–160 字的笔记标题', true),
     body: textField(input.body, 20000, '笔记正文最多可填写 20000 字'),
     tags: [...new Set(tags)], links: references(input.links, tasks), updated: input.updated,
+    ...(Number.isSafeInteger(input.createdAt) && input.createdAt > 0 ? { createdAt: input.createdAt } : {}),
   };
 }
 
@@ -95,6 +98,7 @@ function saveNote(state, input, projectIds) {
     if (previous && input.updated !== undefined && input.updated !== previous.updated) throw new Error('笔记已更新，请重新打开后编辑');
     return noteRecord({
       body: '', tags: [], links: [], ...previous, ...input, id, updated: nextUpdated(previous?.updated),
+      createdAt: previous ? previous.createdAt : Date.now(),
     }, idsOf(state.tasks));
   });
   if (selected) assignProjects(state, 'noteIds', [note.id], selected);
@@ -150,7 +154,7 @@ function deleteProject(state, id) {
 
 function differentContent(a, b) {
   return Object.keys(a).some(key => {
-    if (key === 'updated') return false;
+    if (key === 'updated' || key === 'createdAt') return false;
     if (!Array.isArray(a[key])) return a[key] !== b[key];
     const ids = new Set(a[key]);
     return ids.size !== b[key].length || b[key].some(id => !ids.has(id));

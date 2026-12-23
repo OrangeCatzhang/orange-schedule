@@ -1,6 +1,6 @@
 {
   "name": "weeklight",
-  "version": "1.4.0",
+  "version": "1.8.0",
   "description": "橙子日程 · Windows 桌面日历与待办清单",
   "main": "src/main.cjs",
   "author": "OrangeCatzhang",
@@ -30,13 +30,17 @@
     "test:branding": "node tests/window-branding-desktop.cjs",
     "test:language": "node tests/language-desktop.cjs && node tests/language-backend.cjs",
     "test:knowledge": "node tests/knowledge-desktop.cjs && node tests/knowledge-backend.cjs",
+    "test:review": "node tests/review-desktop.cjs",
+    "test:assistant": "node tests/assistant-desktop.cjs",
+    "test:models": "node tests/model-settings-desktop.cjs",
+    "test:dates": "node tests/important-desktop.cjs",
     "test:month": "node tests/month-span-desktop.cjs"
   },
   "build": {
     "appId": "local.weeklight.planner",
     "productName": "橙子日程",
     "directories": {
-      "output": "outputs/weeklight-1.4.0"
+      "output": "outputs/weeklight-1.8.0"
     },
     "files": [
       "src/**/*",

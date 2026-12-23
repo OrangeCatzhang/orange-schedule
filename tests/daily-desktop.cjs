@@ -1,4 +1,4 @@
-const { _electron: electron } = require('playwright');
+const { _electron: electron } = require('./electron.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -54,10 +54,10 @@ const taskDetails = tasks => tasks.map(task => ({
   snoozeUntil: task.snoozeUntil || null
 })).sort((a, b) => a.id.localeCompare(b.id));
 
-async function mainWindow(app) {
+async function mainWindow(app, readySelector = '.month-grid') {
   const page = await app.firstWindow();
   page.on('pageerror', error => errors.push(error.message));
-  await page.waitForSelector('.month-grid');
+  await page.waitForSelector(readySelector);
   assert.equal(path.resolve((await readState(page)).dataDir), dataDir,
     'Application must use isolated data');
   await app.evaluate(({ Notification }) => {
@@ -150,7 +150,7 @@ async function cleanTestData() {
     });
     assert.deepEqual(await page.locator('#task-form [name=repeat] option')
       .evaluateAll(options => options.map(option => option.value).sort()),
-    ['1', '12', '4', '8', 'daily', 'weekdays']);
+    ['1', '12', '4', '8', 'daily', 'weekdays', 'weekly']);
     await page.locator('#task-form [name=repeat]').selectOption('daily');
     await expectRepeatEndState(page, true);
     assert.equal(await page.locator('#task-form [name=repeatUntil]').inputValue(),
@@ -180,7 +180,7 @@ async function cleanTestData() {
 
     await setDateField(page, 'repeatUntil', lastDate);
     assert.equal(await page.locator('#task-form').evaluate(form => form.checkValidity()), true);
-    await page.screenshot({ path: screenshots.editor, fullPage: true });
+    await electron.capture(app, page, screenshots.editor);
     let state = await saveEditor(page);
     const series = state.tasks.filter(task => task.title === dailyTitle)
       .sort((a, b) => a.date.localeCompare(b.date));
@@ -191,7 +191,7 @@ async function cleanTestData() {
     assert.ok(series.every(task => task.time === dailyTime &&
       task.reminder === 30 && task.duration === 30 && task.category === 'study' && !task.done));
     await expectListIds(page, initialDailyIds);
-    await page.screenshot({ path: screenshots.list, fullPage: true });
+    await electron.capture(app, page, screenshots.list);
     checks.push('February 28 through March 2 creates four independent leap-year dates with matching time and reminder');
 
     const beforeComplete = state.tasks;
@@ -333,7 +333,7 @@ async function cleanTestData() {
     await app.close();
     app = null;
     app = await launch();
-    page = await mainWindow(app);
+    page = await mainWindow(app, '.list-view');
     state = await readState(page);
     assert.deepEqual(taskDetails(state.tasks), savedTasks,
       'Restart must preserve all task details without expanding the daily series');

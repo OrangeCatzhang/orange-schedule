@@ -1,4 +1,4 @@
-const { _electron: electron } = require('playwright');
+const { _electron: electron } = require('./electron.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -232,7 +232,7 @@ async function cleanup() {
     assert.equal(await main.locator('#update-notes').textContent(), notes);
     assert.equal(await main.locator('#update-notes *').count(), 0);
     assert.equal(await main.evaluate(() => Boolean(window.__updateNotesExecuted)), false);
-    await main.screenshot({ path: path.join(output, 'update-available.png') });
+    await electron.capture(instance, main, path.join(output, 'update-available.png'));
     checks.push('new stable versions show a banner whose details preserve release notes as inert text');
 
     await clickDownload(instance, main, expectedUrl);

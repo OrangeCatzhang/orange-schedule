@@ -1,4 +1,4 @@
-const { _electron: electron } = require('playwright');
+const { _electron: electron } = require('./electron.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -27,10 +27,10 @@ const details = tasks => tasks.map(task => ({
 })).sort((a, b) => a.id.localeCompare(b.id));
 const titled = (state, title) => state.tasks.filter(task => task.title === title).sort((a, b) => a.date.localeCompare(b.date));
 
-async function mainWindow(app) {
+async function mainWindow(app, readySelector = '.month-grid') {
   const page = await app.firstWindow();
   page.on('pageerror', error => errors.push(error.message));
-  await page.waitForSelector('.month-grid');
+  await page.waitForSelector(readySelector);
   assert.equal(path.resolve((await readState(page)).dataDir), dataDir);
   return page;
 }
@@ -102,7 +102,7 @@ async function cleanup() {
     assert.equal(await page.locator('#task-form [name=repeatUntil]').getAttribute('min'), monday);
     await setDate(page, 'repeatUntil', addDays(monday, 6));
     assert.match(await page.locator('#form-hint').innerText(), /5\s*项/);
-    await page.screenshot({ path: path.join(output, 'weekday-repeat-editor.png'), fullPage: true });
+    await electron.capture(app, page, path.join(output, 'weekday-repeat-editor.png'));
     let state = await save(page);
     const first = titled(state, firstTitle);
     assert.deepEqual(first.map(task => task.date), [0, 1, 2, 3, 4].map(day => addDays(monday, day)));
@@ -125,7 +125,7 @@ async function cleanup() {
     assert.equal(await page.locator('#jump-date').inputValue(), addDays(monday, 7));
     await page.locator('#day-panel [data-task="' + second[0].id + '"]').waitFor();
     await expectList(page, state.tasks);
-    await page.screenshot({ path: path.join(output, 'weekday-repeat-list.png'), fullPage: true });
+    await electron.capture(app, page, path.join(output, 'weekday-repeat-list.png'));
     checks.push('a Saturday start creates the following Monday first and selects that actual date in the day panel');
 
     const dailyTitle = '工作日验证：切换每日';
@@ -200,7 +200,7 @@ async function cleanup() {
     await app.close();
     app = null;
     app = await launch();
-    page = await mainWindow(app);
+    page = await mainWindow(app, '.list-view');
     state = await readState(page);
     assert.deepEqual(details(state.tasks), savedTasks);
     assert.deepEqual(state.history, []);

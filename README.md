@@ -20,7 +20,18 @@
 
 下载安装包后直接运行，先选择「简体中文」或「English」，再按提示选择安装位置。终端用户无需安装 Node.js 或编译工具。安装版可创建桌面与开始菜单快捷方式，并可在设置中启用开机启动。
 
-当前版本 **1.4.0**。安装包尚未使用商业代码签名证书；Windows 可能显示未知发布者。请核对下载来源和发布页提供的 SHA-256。
+当前公开下载版本为 **1.4.0**。安装包尚未使用商业代码签名证书；Windows 可能显示未知发布者。请核对下载来源和发布页提供的 SHA-256。
+
+## 1.8.0 源码版新增功能
+
+以下功能可在 1.8.0 中使用。已安装旧版的用户可在「设置与备份」中检查更新。
+
+- **重要日期与桌面倒计时**。记录考试、报名截止日、项目节点、生日和纪念日。可同时设置当天提醒和多个提前提醒。便签默认跟随系统日期，跨日自动切换，点「固定日期」可保留当前查看的日期。
+- **小橙助手**。按 **Ctrl+J**，输入「明天下午三点安排英语学习」。核对计划草稿后可以继续说「改到下午四点」。助手还支持搜索、改期、完成和删除，批量操作需勾选并确认。
+- **每周回顾**。查看到期计划、完成情况、预计投入和手动记录的实际用时。可将未完成的计划改到下周，把周报存入知识记录本，或导出 Markdown。
+- **诗词与名句**。在「提醒中心」直接读诗，点击「换一句」即可继续浏览，不会打开提醒窗口或发送通知。
+
+这些功能均可离线使用。如需 **AI 日程助手和 AI 周报**，在「设置与备份 → 模型设置」启用 AI，选择 OpenAI（GPT）、DeepSeek、通义千问（北京）、智谱或硅基流动。选好模型后只需粘贴对应的 API 密钥。也支持自定义接口和本机模型。[查看设置截图与数据范围](docs/planning.md#选择-ai-模型)
 
 ## 功能
 
@@ -33,7 +44,7 @@
 - **分类、搜索与改期**：按工作、学习、生活分类，用 Ctrl+K 搜索名称和备注，拖动日历任务调整日期或时段。
 - **每天 / 工作日 / 每周重复计划**：每天或每个工作日（周一至周五）重复至指定结束日期，或每周连续 4、8、12 周；每次事项可单独编辑，也可将此项及后续事项批量完成、恢复为待办或删除。
 - **定时提醒与日程提醒**：到点或提前提醒，系统通知与独立提醒弹窗，支持稍后 10 分钟提醒及恢复后补发。
-- **120 条名言警句与诗词提醒**：全部选用有出处的古典名句和诗词，涵盖学习、自省、坚持与生活之美；每轮随机展示且不重复，重启后继续轮换，弹窗可手动换一句。
+- **366 条名言警句与诗词提醒**：全部选用有出处的古典名句和诗词，涵盖山水、友情、求知与人生感悟。每轮随机展示且不重复，重启后继续轮换。
 - **应用内升级提示**：启动后与运行期间每 6 小时检查 GitHub 最新稳定版，设置页支持手动检查、查看更新说明和下载安装包，可关闭自动检查。
 - **系统托盘与开机启动**：关闭主窗口后继续在后台提醒；安装版可在设置中选择开机启动。
 - **便签外观与位置恢复**：三种配色，控制已办清单显示，拖动和缩放窗口，保存位置、大小及视图设置。
@@ -108,15 +119,15 @@
 
 ### 名言警句与诗词提醒
 
-提醒到来时，系统通知和提醒弹窗使用同一句名句，并显示作品出处。内容全部选自古典名言警句与诗词，例如《论语》的学习与自省、《荀子》的坚持，以及唐宋诗词中的开阔与从容；采用简体字和现代标点，原文来源可在文案库中核对。
+在「提醒中心」点击「换一句」，即使没有待处理的提醒也能读诗。到点时，计划的 Windows 通知和独立提醒窗口会显示同一条名句。手动切换只改变显示的句子及轮换进度，既不会发通知，也不会更改任何计划。
 
-共 120 条文案，一轮看完前不重复，下一轮的第一句也不会与上一句相同。轮换进度保存在本机，重新启动后继续。弹窗中的「换一句」只切换文案，不会额外发送通知或更改任务。
+1.8.0 源码版收录 366 条名句，原有 120 条全部保留。每轮随机抽取且不重复，新一轮的第一句会避开上轮最后一句。重启后继续上次的进度，切换语言时仍显示同一条。诗词标注作者和篇名，经典文献标注书名和篇章。可在[中文文案库](src/reminder-classics.json)核对每条的原文链接，也可查看[英文译文](src/reminder-classics.en.json)。
 
-英文界面显示同一条古典名句的英文译文及作品出处。英文内容由本项目根据中文原文翻译或意译，保留原文来源链接；切换语言不会重置轮换进度。
+在「设置与备份」开启「独立提醒窗口」，再点击「发送测试提醒」即可预览。也可以直接查看[完整名句清单及原文链接](docs/reminder-copy.md)。
 
-可在「设置与备份」开启「独立提醒窗口」，再点击「发送测试提醒」预览。完整文案和古典名句出处见[提醒文案库](docs/reminder-copy.md)。
+![提醒中心的诗词与换一句按钮](docs/images/reminder-inbox.png)
 
-![橙子日程提醒窗口：古典名句与出处、换一句、完成与稍后提醒](docs/images/reminder.png)
+[查看到点提醒窗口示例](docs/images/reminder.png)
 
 ### 运行边界
 
@@ -164,6 +175,8 @@ GitHub 提供匿名访问，但其 REST API 通常按公网 IP 共享每小时 6
 
 ## 数据与隐私
 
+1.8.0 源码版中的 AI 功能默认关闭。在「设置与备份 → 模型设置」启用后，小橙助手仅在勾选「用 AI 理解本条」时发送当次输入和本地日期。AI 周报只发送日期范围、分类和汇总数字，每周自动生成需单独开启。模型服务可能接收并留存所发送的内容，请选择可信服务。模型配置保存在本机的 `model-settings.json`，密钥由系统加密，配置和密钥均不随 JSON 备份导出。
+
 从 1.1.3 起，应用由「周光 Weeklight」更名为「橙子日程」。公开版沿用原来的 `weeklight` 数据目录、安装标识和 JSON 备份格式；从 1.1.2 在原安装位置升级可继续使用已有计划。GitHub 仓库现为 `orange-schedule`，旧仓库地址自动跳转；历史版本与旧名称的备份继续保留。
 
 默认使用 Electron 的当前用户应用数据目录；在 Windows 上通常位于 `%APPDATA%\weeklight`。实际路径可在「设置与备份」中查看或打开。数据文件为 `plans.json`，上一份保存副本为 `plans.json.bak`。升级应用通常保留此目录；卸载或迁移前建议导出备份。
@@ -192,30 +205,36 @@ npm start
 ```powershell
 npm test
 npm run test:widget
-npm run test:layer
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1
 npm run test:packaged
-npm run test:startup
 npm run test:reminder
 npm run test:list
 npm run test:daily
 npm run test:weekdays
 npm run test:series
 npm run test:updates
-npm run test:branding
 npm run test:language
 npm run test:month
 npm run test:knowledge
+npm run test:dates
+npm run test:assistant
+npm run test:models
+npm run test:review
+npm run test:ui
 ```
 
-桌面测试需要可交互的 Windows 桌面，并使用独立测试数据。构建结果在 `outputs/weeklight-1.4.0/`：`OrangeSchedule-Setup-1.4.0.exe` 为安装包，`win-unpacked/橙子日程.exe` 可直接运行（需保留整个 `win-unpacked` 文件夹）。
+常规桌面测试在 Windows 上使用独立测试数据，默认不显示主窗口、便签和提醒窗口。测试会检查是否有窗口显示或取得焦点。当前源码构建结果在 `outputs/weeklight-1.8.0/`。`OrangeSchedule-Setup-1.8.0.exe` 是安装包，也可直接运行 `win-unpacked/橙子日程.exe`，需保留整个 `win-unpacked` 文件夹。
 
-`npm run test:ui` 提供额外的主日历回归验证。可选的 `scripts/prepare-runtime.cjs` 用于离线准备 Electron，需要 Python 和匹配校验值的官方 Electron ZIP；正常 `npm ci` 不需要运行它。
+原生窗口层级、任务栏图标和开机启动测试需要交互式 Windows 桌面，可能显示窗口。仅在准备进行这些测试时，在单独的 PowerShell 会话中设置 `$env:WEEKLIGHT_VISIBLE_TESTS='1'`，再运行 `npm run test:layer`、`npm run test:branding` 或 `npm run test:startup`。完成后关闭该会话即可恢复默认行为。
+
+可选的 `scripts/prepare-runtime.cjs` 用于离线准备 Electron，需要 Python 和匹配校验值的官方 Electron ZIP；正常 `npm ci` 不需要运行它。
 
 ## 项目结构
 
+- `src/ai-providers.js`、`src/model-settings.js`、`src/ai-service.cjs` 管理服务商预设、模型选择、密钥和连接测试。
+- `src/assistant*`、`src/important-*`、`src/weekly-*` 分别提供小橙助手、重要日期和每周回顾。
 - `src/main.cjs`：桌面窗口、托盘、数据与提醒。
-- `src/reminder-copy.cjs`、`src/reminder-*.json`：120 条提醒文案及持久化轮换。
+- `src/reminder-copy.cjs`、`src/reminder-*.json`：366 条提醒文案及持久化轮换。
 - `src/core.cjs`、`src/task-series.cjs`、`src/data-path.cjs`：计划校验、重复分组、批量操作和数据目录。
 - `src/task-dates.js`：主日历、桌面便签与数据层共用的跨天范围、自然日计算和移期规则。
 - `src/task-actions.*`：三种窗口共用的操作范围选择。

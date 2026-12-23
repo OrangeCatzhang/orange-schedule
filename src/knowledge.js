@@ -7,7 +7,7 @@
   const selection = { notebook: null, projects: null };
   const batchSize = 60;
   let indexCount = batchSize;
-  let app, host, view, shellLanguage, search, list, detail, typeFilter = 'all', lastState;
+  let app, host, view, lastDay, shellLanguage, search, list, detail, typeFilter = 'all', lastState;
   let dialogCount = 0;
 
   function el(tag, cls, text) {
@@ -60,7 +60,7 @@
       view = nextView;
       shellLanguage = lang;
       buildShell();
-    } else if (lastState === state()) {
+    } else if (lastState === state() && lastDay === window.ImportantDates.localDay(new Date())) {
       return;
     }
     updateContent();
@@ -116,6 +116,7 @@
     list.replaceChildren();
     detail.replaceChildren();
     lastState = state();
+    lastDay = window.ImportantDates.localDay(new Date());
     for (const tab of host.querySelectorAll('[data-kb-type]')) tab.setAttribute('aria-pressed', String(tab.dataset.kbType === typeFilter));
     if (!current) {
       const hasFilter = !!query || (notebook && typeFilter !== 'all');
@@ -254,7 +255,15 @@
     const footer = el('div', 'kb-footer');
     footer.append(action('为项目写记录', 'project-new-note', () => editNote(null, { projectId: project.id }), 'kb-button kb-primary'),
       action('删除项目', 'delete-project', () => removeItem('project', project), 'kb-danger'));
-    detail.append(progressGroup, taskGroup, noteGroup, footer);
+    const dates = group('重要日期', action('添加项目节点', 'project-add-date', () =>
+      window.WeeklightDateView.edit(null, { projectId: project.id, kind: 'milestone' }), 'kb-text-button'));
+    const milestones = state().importantDates.filter(item => item.projectId === project.id);
+    for (const info of window.ImportantDates.ordered(milestones, lastDay)) {
+      dates.append(linkRow(info.item.title, info.occurrence + ' · ' + window.WeeklightDateView.dayLabel(info),
+        () => window.WeeklightDateView.edit(info.item.id)));
+    }
+    if (!milestones.length) dates.append(caption('p', 'kb-hint', '可以为项目添加截止日或阶段目标。'));
+    detail.append(progressGroup, dates, taskGroup, noteGroup, footer);
   }
   function reveal(target, id) {
     filters[target] = '';

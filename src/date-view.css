@@ -1,0 +1,72 @@
+.dates-tools, .date-filters, .date-card-head, .date-card-meta, .date-toggles, .date-colors, .date-alarms, .date-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dates-tools { flex-wrap: wrap; margin-bottom: 18px; }
+.dates-tools .primary { min-height: 36px; padding: 7px 16px; }
+.date-filters { gap: 3px; flex-wrap: wrap; margin-right: auto; }
+.date-filters button { padding: 7px 11px; border-radius: 7px; font-size: 13px; color: #626a69; }
+.date-filters button[aria-pressed=true] { background: #e1ede5; color: #235b48; font-weight: 600; }
+#dates-search { width: 194px; height: 36px; border-radius: 9px; border: 1px solid #dce2df; padding: 0 11px; background: #fff; }
+.dates-grid { display: grid; gap: 17px; grid-template-columns: repeat(auto-fill,minmax(min(100%, 277px),1fr)); }
+.date-card, .dates-empty { background: white; border: 1px solid var(--line); border-radius: 16px; min-width: 0; }
+.date-card { overflow: hidden; box-shadow: 0 2px 5px #293a3003; }
+.date-card:hover { border-color: #cedbd2; box-shadow: 0 4px 12px #253d3009; }
+.date-card-open { display: flex; flex-direction: column; align-items: flex-start; width: 100%; text-align: left; padding: 22px 22px 15px; }
+.date-card-open:focus-visible { outline-offset: -3px; }
+.date-card-head { font-size: 16px; width: 100%; }
+.date-card-head strong { text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+.date-symbol { display: grid; place-items: center; background: var(--tint); color: var(--tone); width: 34px; height: 34px; flex-shrink: 0; border-radius: 11px; }
+.date-symbol svg, .dates-empty svg { stroke: currentColor; fill: none; stroke-width: 1.65; stroke-linejoin: round; stroke-linecap: round; width: 21px; height: 21px; }
+.date-metric { display: flex; align-items: baseline; gap: 7px; color: var(--tone); margin: 19px 0 4px; font-size: 15px; }
+.date-metric b { font-size: 38px; letter-spacing: -1px; line-height: 1.3; font-weight: 620; }
+.date-card-meta, .date-caption { font-size: 12px; color: #646c70; line-height: 1.6; }
+.date-card-meta { margin: 0 22px; padding: 13px 0; border-top: 1px solid var(--line); justify-content: space-between; }
+.date-card-meta span, .date-linked { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.date-widget-mark { flex-shrink: 0; color: var(--tone); }
+.date-links { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 22px 16px; }
+.date-links:empty { display: none; }
+.date-linked, .calendar-date-mark { padding: 3px 8px; border-radius: 6px; max-width: 100%; font-size: 12px; background: var(--tint); color: var(--tone); }
+.calendar-date-mark { display: block; width: 100%; text-align: left; font-size: 11px; line-height: 1.5; margin: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.calendar-date-mark:hover, .date-linked:hover { filter: brightness(.96); }
+.calendar-date-mark::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; background: var(--tone); vertical-align: 1px; }
+.date-card[data-color=sage], .important-dialog [data-color=sage], .calendar-date-mark[data-color=sage] { --tone: #35705d; --tint: #e6f2ea; }
+[data-color=apricot] { --tone: #aa5c21; --tint: #fff0df; }
+[data-color=lilac] { --tone: #755399; --tint: #f3ecfa; }
+[data-color=blue] { --tone: #466898; --tint: #e9f1fb; }
+[data-color=rose] { --tone: #a74e61; --tint: #fbe9ed; }
+.dates-empty { grid-column: 1/-1; text-align: center; padding: 110px 20px; }
+.dates-empty svg { color: var(--green); width: 44px; height: 44px; stroke-width: 1.25; margin-bottom: 15px; }
+.dates-empty h2 { font-size: 20px; }
+.dates-empty p, .date-help { margin: 8px 0 18px; color: #626d67; font-size: 13px; }
+.important-dialog { width: 550px; }
+.important-dialog .modal-head { align-items: center; margin-bottom: 16px; }
+.important-dialog .field { margin-bottom: 12px; font-size: 13px; }
+.important-dialog .field input, .important-dialog .field select { font-size: 13px; padding: 8px 10px; min-height: 36px; margin-top: 5px; }
+.date-form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 16px; }
+.date-colors, .date-alarms { border: 0; padding: 0; margin: 0 0 14px; font-size: 13px; color: #626970; flex-wrap: wrap; }
+.date-colors legend { float: left; margin-right: 10px; }
+.date-colors input { appearance: none; margin: 2px; border-radius: 50%; width: 20px; height: 20px; cursor: pointer; background: var(--tone); border: 2px solid white; }
+.date-colors input:checked { outline: 1.5px solid var(--tone); }
+.date-toggles { flex-wrap: wrap; gap: 10px 25px; padding-bottom: 12px; }
+.date-check { gap: 5px; color: var(--ink); cursor: pointer; font-size: 13px; }
+.date-check input { margin: 0; accent-color: var(--green); }
+.date-alarms { padding: 12px; background: #f6f8f7; border-radius: 10px; gap: 9px 14px; }
+.date-alarms legend { float: left; width: 100%; }
+.date-confirm > p { overflow-wrap: anywhere; margin: 12px 0; }
+.important-dialog .modal-footer {
+  position: sticky; bottom: -25px; background: white; margin: 8px 0 -12px; padding: 14px 0 12px;
+}
+.week-dates { display: grid; grid-template-columns: 48px repeat(7,minmax(0,1fr)); padding: 2px 0; border-bottom: 1px solid var(--line); }
+.week-dates>div { min-width: 0; padding: 1px 3px; }
+.week-dates>span { font-size: 10px; color: var(--muted); align-self: center; text-align: center; }
+.day-panel-inner .calendar-date-mark { padding: 6px 9px; font-size: 12px; }
+@media (max-height:760px) {
+  .important-dialog { padding: 16px 22px; }
+  .important-dialog .modal-footer { bottom: -16px; padding: 9px 0; }
+  .important-dialog .modal-head { margin-bottom: 11px; }
+  .date-check { font-size: 12px; }
+  .important-dialog .field { margin-bottom: 8px; }
+  .date-alarms { margin-bottom: 10px; padding: 9px 11px; }
+}

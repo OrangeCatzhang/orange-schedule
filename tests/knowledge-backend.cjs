@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const {randomUUID} = require('node:crypto');
-const {_electron: electron} = require('playwright');
+const {_electron: electron} = require('./electron.cjs');
 
 async function run() {
   const root = path.resolve(__dirname, '..');
@@ -68,6 +68,10 @@ async function run() {
     console.log('Passed notebook IPC, isolated window access, recurring links, transactional rollback and backup conflict choices.');
   } finally {
     await app.close();
+    assert.equal(path.dirname(await fs.realpath(profile)),await fs.realpath(path.join(root,'_work')));
+    assert.match(path.basename(profile),/^knowledge-backend-[a-f0-9-]+$/);
+    assert.equal((await fs.lstat(profile)).isSymbolicLink(),false);
+    await fs.rm(profile,{recursive:true,force:true,maxRetries:3});
   }
 }
 run().catch(error=>{console.error(error);process.exitCode=1;});

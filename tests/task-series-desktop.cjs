@@ -1,4 +1,4 @@
-const { _electron: electron } = require('playwright');
+const { _electron: electron } = require('./electron.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -101,7 +101,7 @@ async function cleanup() {
 
     await main.locator('#calendar [data-toggle="' + a[2].id + '"]').click();
     await expectDialog(main, 'series', 3);
-    await main.locator('#task-action-dialog').screenshot({ path: path.join(output, 'series-action-dialog.png') });
+    await electron.capture(app, main, path.join(output, 'series-action-dialog.png'), '#task-action-dialog');
     await confirm(main);
     state = await readState(main);
     assert.deepEqual(a.map(task => state.tasks.find(item => item.id === task.id).done), [false, false, true, true, true]);
@@ -174,7 +174,7 @@ async function cleanup() {
     assert.equal(await main.locator('#task-action-preview').evaluate(details => details.open), true);
     assert.equal(await main.locator('#task-action-legacy-warning').isVisible(), true);
     assert.deepEqual(await main.locator('#task-action-items li').evaluateAll(items => items.map(item => item.dataset.taskId)), ['legacy-1', 'legacy-2', 'legacy-3']);
-    await main.locator('#task-action-dialog').screenshot({ path: path.join(output, 'legacy-action-dialog.png') });
+    await electron.capture(app, main, path.join(output, 'legacy-action-dialog.png'), '#task-action-dialog');
     await confirm(main);
     state = await readState(main);
     assert.deepEqual(legacy.map(task => state.tasks.find(item => item.id === task.id).done), [false, true, true, true]);

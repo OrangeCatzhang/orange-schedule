@@ -80,43 +80,43 @@
   {
     "id": "classic-014",
     "text": "Walk to where the stream ends, then sit and watch the clouds rise.",
-    "source": "My Retreat at Zhongnan",
+    "source": "Wang Wei · My Retreat at Zhongnan",
     "url": "https://zh.wikisource.org/wiki/終南別業"
   },
   {
     "id": "classic-015",
     "text": "Beyond winding mountains and streams, where the path seems lost, a village appears among willows and flowers.",
-    "source": "Visiting a Village West of the Mountains",
+    "source": "Lu You · Visiting a Village West of the Mountains",
     "url": "https://zh.wikisource.org/wiki/遊山西村"
   },
   {
     "id": "classic-016",
     "text": "The day will come to ride the wind and break the waves; I will raise my sail and cross the open sea.",
-    "source": "The Road Is Hard, No. 1",
+    "source": "Li Bai · The Road Is Hard, No. 1",
     "url": "https://zh.wikisource.org/wiki/行路難_(李白)#一"
   },
   {
     "id": "classic-017",
     "text": "The welcome rain knows its season and arrives when spring begins.",
-    "source": "Delight in Rain on a Spring Night",
+    "source": "Du Fu · Delight in Rain on a Spring Night",
     "url": "https://zh.wikisource.org/wiki/春夜喜雨"
   },
   {
     "id": "classic-018",
     "text": "One day I will reach the highest summit and see all the mountains below.",
-    "source": "Gazing at Mount Tai",
+    "source": "Du Fu · Gazing at Mount Tai",
     "url": "https://zh.wikisource.org/wiki/望嶽_(岱宗夫如何)"
   },
   {
     "id": "classic-019",
     "text": "To see a thousand miles farther, climb one more floor.",
-    "source": "Climbing Stork Tower",
+    "source": "Wang Zhihuan · Climbing Stork Tower",
     "url": "https://zh.wikisource.org/wiki/登鸛雀樓_(王之渙)"
   },
   {
     "id": "classic-020",
     "text": "Let the rain beat through the woods and leaves; I will sing and walk at ease.",
-    "source": "Ding Feng Bo: Rain Through the Woods",
+    "source": "Su Shi · Ding Feng Bo: Rain Through the Woods",
     "url": "https://zh.wikisource.org/wiki/定風波_(莫聽穿林打葉聲)"
   },
   {
@@ -410,313 +410,1789 @@
   {
     "id": "classic-069",
     "text": "Cultivate yourself through calm, and nurture character through simplicity.",
-    "source": "Admonition to My Son",
+    "source": "Zhuge Liang · Admonition to My Son",
     "url": "https://zh.wikisource.org/wiki/誡子書"
   },
   {
     "id": "classic-070",
     "text": "Simplicity makes purpose clear; calm allows you to reach far.",
-    "source": "Admonition to My Son",
+    "source": "Zhuge Liang · Admonition to My Son",
     "url": "https://zh.wikisource.org/wiki/誡子書"
   },
   {
     "id": "classic-071",
     "text": "Bright moonlight shines between the pines; a clear spring flows over stones.",
-    "source": "Autumn Evening in the Mountains",
+    "source": "Wang Wei · Autumn Evening in the Mountains",
     "url": "https://zh.wikisource.org/wiki/山居秋暝"
   },
   {
     "id": "classic-072",
     "text": "Returning sunlight enters the deep woods and shines again upon the green moss.",
-    "source": "Deer Enclosure",
+    "source": "Wang Wei · Deer Enclosure",
     "url": "https://zh.wikisource.org/wiki/輞川集_(王維)/鹿柴"
   },
   {
     "id": "classic-073",
     "text": "Alone among quiet bamboo, I play my zither and sing. Unseen in the deep woods, I have the bright moon for company.",
-    "source": "Bamboo Lodge",
+    "source": "Wang Wei · Bamboo Lodge",
     "url": "https://zh.wikisource.org/wiki/輞川集_(王維)/竹里館"
   },
   {
     "id": "classic-074",
     "text": "Pink peach blossoms still hold last night's rain; green willows wear the morning mist.",
-    "source": "Seven Pastoral Pleasures, No. 6",
+    "source": "Wang Wei · Seven Pastoral Pleasures, No. 6",
     "url": "https://zh.wikisource.org/wiki/田園樂_(桃紅復含宿雨)"
   },
   {
     "id": "classic-075",
     "text": "White egrets fly over broad flooded fields; golden orioles sing in the shade of summer trees.",
-    "source": "At Wangchuan After Long Rain",
+    "source": "Wang Wei · At Wangchuan After Long Rain",
     "url": "https://zh.wikisource.org/wiki/積雨輞川莊作"
   },
   {
     "id": "classic-076",
     "text": "Green trees gather around the village; blue hills stretch beyond its walls.",
-    "source": "Visiting an Old Friend's Farm",
+    "source": "Meng Haoran · Visiting an Old Friend's Farm",
     "url": "https://zh.wikisource.org/wiki/過故人莊"
   },
   {
     "id": "classic-077",
     "text": "An old friend prepares chicken and millet, inviting me to his country home.",
-    "source": "Visiting an Old Friend's Farm",
+    "source": "Meng Haoran · Visiting an Old Friend's Farm",
     "url": "https://zh.wikisource.org/wiki/過故人莊"
   },
   {
     "id": "classic-078",
     "text": "Before the cries of apes on both banks have faded, my light boat has passed countless mountains.",
-    "source": "Leaving White Emperor City at Dawn",
+    "source": "Li Bai · Leaving White Emperor City at Dawn",
     "url": "https://zh.wikisource.org/wiki/早發白帝城"
   },
   {
     "id": "classic-079",
     "text": "Green mountains rise on either bank; a lone sail comes from the edge of the sun.",
-    "source": "Gazing at Heaven's Gate Mountain",
+    "source": "Li Bai · Gazing at Heaven's Gate Mountain",
     "url": "https://zh.wikisource.org/wiki/望天門山"
   },
   {
     "id": "classic-080",
     "text": "At dawn I leave White Emperor City among colored clouds; distant Jiangling is reached within a day.",
-    "source": "Leaving White Emperor City at Dawn",
+    "source": "Li Bai · Leaving White Emperor City at Dawn",
     "url": "https://zh.wikisource.org/wiki/早發白帝城"
   },
   {
     "id": "classic-081",
     "text": "At rest, I notice osmanthus blossoms fall; the night is still and the spring hills quiet.",
-    "source": "Birdsong Brook",
+    "source": "Wang Wei · Birdsong Brook",
     "url": "https://zh.wikisource.org/wiki/皇甫嶽雲溪雜題五首/鳥鳴澗"
   },
   {
     "id": "classic-082",
     "text": "In spring sleep I miss the dawn; birdsong reaches me from everywhere.",
-    "source": "Spring Dawn",
+    "source": "Meng Haoran · Spring Dawn",
     "url": "https://zh.wikisource.org/wiki/春曉_(孟浩然)"
   },
   {
     "id": "classic-083",
     "text": "Long spring days brighten hills and rivers; the breeze carries flowers' scent. Swallows fly over soft earth; ducks sleep on warm sand.",
-    "source": "Quatrain: The Long Spring Day",
+    "source": "Du Fu · Quatrain: The Long Spring Day",
     "url": "https://zh.wikisource.org/wiki/絕句（遲日江山麗）"
   },
   {
     "id": "classic-084",
     "text": "I delight in these famous mountains; looking upon them, my heart grows calmer.",
-    "source": "Gazing at the Waterfalls of Mount Lu, No. 1",
+    "source": "Li Bai · Gazing at the Waterfalls of Mount Lu, No. 1",
     "url": "https://zh.wikisource.org/wiki/望廬山瀑布"
   },
   {
     "id": "classic-085",
     "text": "Two golden orioles sing among green willows; a line of white egrets rises into the blue sky.",
-    "source": "Quatrain: Two Golden Orioles",
-    "url": "https://zh.wikisource.org/wiki/詩林廣記"
+    "source": "Du Fu · Quatrain: Two Golden Orioles",
+    "url": "https://zh.wikisource.org/wiki/全唐詩/卷228"
   },
   {
     "id": "classic-086",
     "text": "Playful butterflies linger in their dance; carefree orioles sing their sweet notes.",
-    "source": "Seeking Flowers Alone by the River, No. 6",
+    "source": "Du Fu · Seeking Flowers Alone by the River, No. 6",
     "url": "https://zh.wikisource.org/wiki/江畔獨步尋花七絶句"
   },
   {
     "id": "classic-087",
     "text": "A cluster of peach blossoms blooms for no one in particular, deep red lovely beside pale red.",
-    "source": "Seeking Flowers Alone by the River, No. 5",
+    "source": "Du Fu · Seeking Flowers Alone by the River, No. 5",
     "url": "https://zh.wikisource.org/wiki/江畔獨步尋花七絶句"
   },
   {
     "id": "classic-088",
     "text": "The rain slips into the night with the wind, quietly nourishing everything.",
-    "source": "Delight in Rain on a Spring Night",
+    "source": "Du Fu · Delight in Rain on a Spring Night",
     "url": "https://zh.wikisource.org/wiki/春夜喜雨"
   },
   {
     "id": "classic-089",
     "text": "Early orioles compete for sunlit trees; new swallows gather the spring mud.",
-    "source": "A Spring Walk by Qiantang Lake",
+    "source": "Bai Juyi · A Spring Walk by Qiantang Lake",
     "url": "https://zh.wikisource.org/wiki/錢塘湖春行"
   },
   {
     "id": "classic-090",
     "text": "Fresh wine foams green beside a small red-clay stove. Snow is coming this evening; will you share a cup?",
-    "source": "An Invitation to Liu Nineteen",
+    "source": "Bai Juyi · An Invitation to Liu Nineteen",
     "url": "https://zh.wikisource.org/wiki/問劉十九"
   },
   {
     "id": "classic-091",
     "text": "When April's blossoms have faded below, the mountain temple's peach trees are just coming into bloom.",
-    "source": "Peach Blossoms at Dalin Temple",
+    "source": "Bai Juyi · Peach Blossoms at Dalin Temple",
     "url": "https://zh.wikisource.org/wiki/大林寺桃花"
   },
   {
     "id": "classic-092",
     "text": "A fine rain softens the city streets; grass looks green from afar, yet vanishes when seen close by.",
-    "source": "Early Spring: To Zhang of the Water Department, No. 1",
+    "source": "Han Yu · Early Spring: To Zhang of the Water Department, No. 1",
     "url": "https://zh.wikisource.org/wiki/早春呈水部張十八員外二首"
   },
   {
     "id": "classic-093",
     "text": "A crane rises through clouds in the clear sky, carrying my thoughts toward poetry and the blue heights.",
-    "source": "Autumn Songs, No. 1",
+    "source": "Liu Yuxi · Autumn Songs, No. 1",
     "url": "https://zh.wikisource.org/wiki/秋詞二首"
   },
   {
     "id": "classic-094",
     "text": "From afar, Dongting's hills and waters shine green: a blue-green snail upon a silver plate.",
-    "source": "Gazing at Dongting Lake",
+    "source": "Liu Yuxi · Gazing at Dongting Lake",
     "url": "https://zh.wikisource.org/wiki/望洞庭"
   },
   {
     "id": "classic-095",
     "text": "At full tide the river opens wide; a fair wind lifts the sail. The sun rises before night has gone, and spring arrives before the old year ends.",
-    "source": "Mooring Below Beigu Mountain",
+    "source": "Wang Wan · Mooring Below Beigu Mountain",
     "url": "https://zh.wikisource.org/wiki/次北固山下"
   },
   {
     "id": "classic-096",
     "text": "Trees and grasses know spring will soon depart, and vie in shades of red and purple.",
-    "source": "Late Spring",
+    "source": "Han Yu · Late Spring",
     "url": "https://zh.wikisource.org/wiki/晚春_(韓愈)"
   },
   {
     "id": "classic-097",
     "text": "A tall willow dressed in jade lets down ten thousand green ribbons. Who cut its slender leaves? The spring wind, sharp as scissors.",
-    "source": "In Praise of the Willow",
+    "source": "He Zhizhang · In Praise of the Willow",
     "url": "https://zh.wikisource.org/wiki/詠柳_(賀知章)"
   },
   {
     "id": "classic-098",
     "text": "A spring quietly releases its slender stream; tree shade rests on sunlit water. A lotus tip has just appeared, and a dragonfly already perches there.",
-    "source": "The Little Pond",
+    "source": "Yang Wanli · The Little Pond",
     "url": "https://zh.wikisource.org/wiki/小池"
   },
   {
     "id": "classic-099",
     "text": "Lotus leaves stretch green to the sky's edge; sunlit lotus blossoms glow a red all their own.",
-    "source": "Leaving Jingci Temple at Dawn to See Lin Zifang Off",
+    "source": "Yang Wanli · Leaving Jingci Temple at Dawn to See Lin Zifang Off",
     "url": "https://zh.wikisource.org/wiki/曉出淨慈寺送林子方"
   },
   {
     "id": "classic-100",
     "text": "A child runs after a yellow butterfly, which flies into the rapeseed flowers and disappears.",
-    "source": "Staying at Mr. Xu's Inn in Xinshi",
+    "source": "Yang Wanli · Staying at Mr. Xu's Inn in Xinshi",
     "url": "https://zh.wikisource.org/wiki/宿新市徐公店二首"
   },
   {
     "id": "classic-101",
     "text": "The east wind's presence is easy to recognize: the countless reds and purples are all spring.",
-    "source": "A Spring Day",
+    "source": "Zhu Xi · A Spring Day",
     "url": "https://zh.wikisource.org/wiki/春日_(朱熹)"
   },
   {
     "id": "classic-102",
     "text": "A small square pond opens like a mirror, holding sky and passing clouds. Why is it so clear? Fresh water keeps flowing from its source.",
-    "source": "Reflections While Reading, No. 1",
+    "source": "Zhu Xi · Reflections While Reading, No. 1",
     "url": "https://zh.wikisource.org/wiki/觀書有感"
   },
   {
     "id": "classic-103",
     "text": "The thrush moves freely through a thousand notes, among red and purple mountain flowers and trees of every height.",
-    "source": "The Thrush",
+    "source": "Ouyang Xiu · The Thrush",
     "url": "https://zh.wikisource.org/wiki/畫眉鳥"
   },
   {
     "id": "classic-104",
     "text": "The lake sparkles beautifully in sunlight; the misty mountains are just as wondrous in rain.",
-    "source": "Drinking by the Lake After Sunshine and Rain, No. 2",
+    "source": "Su Shi · Drinking by the Lake After Sunshine and Rain, No. 2",
     "url": "https://zh.wikisource.org/wiki/飲湖上初晴後雨"
   },
   {
     "id": "classic-105",
     "text": "A few peach branches bloom beyond the bamboo; ducks are first to feel the spring river's warmth.",
-    "source": "On Huichong's Evening Scene of a Spring River",
+    "source": "Su Shi · On Huichong's Evening Scene of a Spring River",
     "url": "https://zh.wikisource.org/wiki/惠崇春江晚景"
   },
   {
     "id": "classic-106",
     "text": "Remember the year's finest season: when oranges turn golden and tangerines remain green.",
-    "source": "To Liu Jingwen",
+    "source": "Su Shi · To Liu Jingwen",
     "url": "https://zh.wikisource.org/wiki/贈劉景文"
   },
   {
     "id": "classic-107",
     "text": "The green shade is as deep as on the outward road, now joined by four or five oriole calls.",
-    "source": "On the Road to Sanqu",
+    "source": "Zeng Ji · On the Road to Sanqu",
     "url": "https://zh.wikisource.org/wiki/三衢道中"
   },
   {
     "id": "classic-108",
     "text": "A few plum branches bloom alone in the cold beside the wall. From afar I know it is not snow: a subtle fragrance reaches me.",
-    "source": "Plum Blossoms",
+    "source": "Wang Anshi · Plum Blossoms",
     "url": "https://zh.wikisource.org/wiki/梅花_(王安石)"
   },
   {
     "id": "classic-109",
     "text": "Clouds are light and the breeze gentle near noon; past flowers and willows, I cross the stream ahead.",
-    "source": "An Impromptu Spring Poem",
+    "source": "Cheng Hao · An Impromptu Spring Poem",
     "url": "https://zh.wikisource.org/wiki/春日偶成_(程顥)"
   },
   {
     "id": "classic-110",
     "text": "Young orchid shoots dip into the stream below the hill; the sandy path among the pines is clean of mud.",
-    "source": "Huan Xi Sha: Visiting Qingquan Temple",
+    "source": "Su Shi · Huan Xi Sha: Visiting Qingquan Temple",
     "url": "https://zh.wikisource.org/wiki/浣溪沙（遊蘄水清泉寺，寺臨蘭溪，溪水西流）"
   },
   {
     "id": "classic-111",
     "text": "Let a fresh fire brew this season's tea; enjoy poetry and wine while the days are yours.",
-    "source": "Wang Jiang Nan: At Chaoran Terrace",
+    "source": "Su Shi · Wang Jiang Nan: At Chaoran Terrace",
     "url": "https://zh.wikisource.org/wiki/望江南（春未老）"
   },
   {
     "id": "classic-112",
     "text": "Before me: a zither, a pot of wine, and a stream of clouds.",
-    "source": "Xing Xiang Zi: Thoughts",
+    "source": "Su Shi · Xing Xiang Zi: Thoughts",
     "url": "https://zh.wikisource.org/wiki/七修類稿/卷34"
   },
   {
     "id": "classic-113",
     "text": "The children do not yet know farming or weaving, but learn to plant melons in the mulberry shade.",
-    "source": "A Farming Family",
+    "source": "Fan Chengda · A Farming Family",
     "url": "https://zh.wikisource.org/wiki/田家_(范成大)"
   },
   {
     "id": "classic-114",
     "text": "White tea foam floats in the noon cup; tender herbs fill the spring plate. Life's finest flavor is simple contentment.",
-    "source": "Huan Xi Sha: A Chilly Morning of Slanting Rain",
+    "source": "Su Shi · Huan Xi Sha: A Chilly Morning of Slanting Rain",
     "url": "https://zh.wikisource.org/wiki/浣溪沙（元豐七年十月二十四日，從泗州劉倩叔遊南山）"
   },
   {
     "id": "classic-115",
     "text": "Returning late by boat, we stray deep among lotus flowers. Row on, row on! A whole shore of gulls and egrets takes flight.",
-    "source": "Ru Meng Ling: Remembering Dusk at the Stream Pavilion",
+    "source": "Li Qingzhao · Ru Meng Ling: Remembering Dusk at the Stream Pavilion",
     "url": "https://zh.wikisource.org/wiki/如夢令_(李清照)/如夢令_(常記溪亭日暮)"
   },
   {
     "id": "classic-116",
     "text": "White egrets fly before Xisai Mountain; peach blossoms drift where perch grow fat. In bamboo hat and green raincoat, I need not leave this gentle rain.",
-    "source": "Yu Ge Zi: Egrets Before Xisai Mountain",
+    "source": "Zhang Zhihe · Yu Ge Zi: Egrets Before Xisai Mountain",
     "url": "https://zh.wikisource.org/wiki/岩下放言"
   },
   {
     "id": "classic-117",
     "text": "With bamboo staff and straw sandals, I move more lightly than on horseback. Why fear? A raincoat is enough for a lifetime of mist and rain.",
-    "source": "Ding Feng Bo: Rain Through the Woods",
+    "source": "Su Shi · Ding Feng Bo: Rain Through the Woods",
     "url": "https://zh.wikisource.org/wiki/定風波_(莫聽穿林打葉聲)"
   },
   {
     "id": "classic-118",
     "text": "The scent of rice flowers promises a rich harvest; listen to the chorus of frogs.",
-    "source": "Xi Jiang Yue: A Night Walk Along Huangsha Road",
-    "url": "https://zh.wikisource.org/wiki/Page:Gujin_Tushu_Jicheng,_Volume_024_(1700-1725).djvu/84"
+    "source": "Xin Qiji · Xi Jiang Yue: A Night Walk Along Huangsha Road",
+    "url": "https://zh.wikisource.org/wiki/西江月_(辛棄疾)"
   },
   {
     "id": "classic-119",
     "text": "Who says life cannot feel young again? The stream before the gate still flows west.",
-    "source": "Huan Xi Sha: Visiting Qingquan Temple",
+    "source": "Su Shi · Huan Xi Sha: Visiting Qingquan Temple",
     "url": "https://zh.wikisource.org/wiki/浣溪沙（遊蘄水清泉寺，寺臨蘭溪，溪水西流）"
   },
   {
     "id": "classic-120",
     "text": "At sunrise, riverside flowers glow redder than fire; in spring, the river shines green as indigo.",
-    "source": "Remembering the South: The South Is Beautiful",
+    "source": "Bai Juyi · Remembering the South: The South Is Beautiful",
     "url": "https://zh.wikisource.org/wiki/憶江南_(白居易)"
+  },
+  {
+    "id": "classic-121",
+    "text": "The peach tree is young, its blossoms a blaze of light.",
+    "source": "Book of Songs · Peach Blossoms",
+    "url": "https://zh.wikisource.org/wiki/詩經/桃夭"
+  },
+  {
+    "id": "classic-122",
+    "text": "You give me a quince, I offer you a pendant of jade.",
+    "source": "Book of Songs · Quince",
+    "url": "https://zh.wikisource.org/wiki/詩經/木瓜"
+  },
+  {
+    "id": "classic-123",
+    "text": "Grass spreads across the meadow, heavy with drops of dew.",
+    "source": "Book of Songs · Meadow Grass",
+    "url": "https://zh.wikisource.org/wiki/詩經/野有蔓草"
+  },
+  {
+    "id": "classic-124",
+    "text": "We met by chance, just as I had hoped.",
+    "source": "Book of Songs · Meadow Grass",
+    "url": "https://zh.wikisource.org/wiki/詩經/野有蔓草"
+  },
+  {
+    "id": "classic-125",
+    "text": "Through wind and rain as dark as night, the rooster keeps crowing.",
+    "source": "Book of Songs · Wind and Rain",
+    "url": "https://zh.wikisource.org/wiki/詩經/風雨"
+  },
+  {
+    "id": "classic-126",
+    "text": "Now that I see you, how could I feel anything but joy?",
+    "source": "Book of Songs · Wind and Rain",
+    "url": "https://zh.wikisource.org/wiki/詩經/風雨"
+  },
+  {
+    "id": "classic-127",
+    "text": "Reeds stand thick and green, the white dew turned to frost.",
+    "source": "Book of Songs · Reeds",
+    "url": "https://zh.wikisource.org/wiki/詩經/蒹葭"
+  },
+  {
+    "id": "classic-128",
+    "text": "Deer call softly to each other as they graze on wild herbs.",
+    "source": "Book of Songs · Calling Deer",
+    "url": "https://zh.wikisource.org/wiki/詩經/鹿鳴"
+  },
+  {
+    "id": "classic-129",
+    "text": "A bird calls out, seeking the voice of a friend.",
+    "source": "Book of Songs · Felling Trees",
+    "url": "https://zh.wikisource.org/wiki/詩經/伐木"
+  },
+  {
+    "id": "classic-130",
+    "text": "A crane calls from the deep marsh, its voice heard in the sky.",
+    "source": "Book of Songs · A Crane Calls",
+    "url": "https://zh.wikisource.org/wiki/詩經/鶴鳴"
+  },
+  {
+    "id": "classic-131",
+    "text": "Stone from another mountain can polish jade.",
+    "source": "Book of Songs · A Crane Calls",
+    "url": "https://zh.wikisource.org/wiki/詩經/鶴鳴"
+  },
+  {
+    "id": "classic-132",
+    "text": "I look up to the high mountain and walk the open road.",
+    "source": "Book of Songs · The Axle Pin",
+    "url": "https://zh.wikisource.org/wiki/詩經/車舝"
+  },
+  {
+    "id": "classic-133",
+    "text": "Like the moon as it waxes, like the sun as it rises.",
+    "source": "Book of Songs · Heaven's Blessing",
+    "url": "https://zh.wikisource.org/wiki/詩經/天保"
+  },
+  {
+    "id": "classic-134",
+    "text": "Insight and wisdom together keep a person safe.",
+    "source": "Book of Songs · The People",
+    "url": "https://zh.wikisource.org/wiki/詩經/烝民"
+  },
+  {
+    "id": "classic-135",
+    "text": "The spring day lingers as the gatherers come for white mugwort.",
+    "source": "Book of Songs · The Seventh Month",
+    "url": "https://zh.wikisource.org/wiki/詩經/七月"
+  },
+  {
+    "id": "classic-136",
+    "text": "Long and far the road ahead. I shall search above and below.",
+    "source": "Qu Yuan · On Encountering Sorrow",
+    "url": "https://zh.wikisource.org/wiki/離騷"
+  },
+  {
+    "id": "classic-137",
+    "text": "For what I hold dear, I would face death nine times without regret.",
+    "source": "Qu Yuan · On Encountering Sorrow",
+    "url": "https://zh.wikisource.org/wiki/離騷"
+  },
+  {
+    "id": "classic-138",
+    "text": "At dawn I drink magnolia dew, at dusk I dine on autumn petals.",
+    "source": "Qu Yuan · On Encountering Sorrow",
+    "url": "https://zh.wikisource.org/wiki/離騷"
+  },
+  {
+    "id": "classic-139",
+    "text": "No sorrow like parting in life, no joy like a friend newly found.",
+    "source": "Qu Yuan · Nine Songs",
+    "url": "https://zh.wikisource.org/wiki/九歌"
+  },
+  {
+    "id": "classic-140",
+    "text": "Autumn wind stirs ripples on Dongting, and leaves come drifting down.",
+    "source": "Qu Yuan · Lady of the Xiang",
+    "url": "https://zh.wikisource.org/wiki/九歌"
+  },
+  {
+    "id": "classic-141",
+    "text": "A lovely tree of earth and heaven, the orange finds its home here.",
+    "source": "Qu Yuan · Ode to the Orange Tree",
+    "url": "https://zh.wikisource.org/wiki/九章"
+  },
+  {
+    "id": "classic-142",
+    "text": "Awake in the world, you stand alone, unswept by the current.",
+    "source": "Qu Yuan · Ode to the Orange Tree",
+    "url": "https://zh.wikisource.org/wiki/九章"
+  },
+  {
+    "id": "classic-143",
+    "text": "Your selfless virtue stands beside heaven and earth.",
+    "source": "Qu Yuan · Ode to the Orange Tree",
+    "url": "https://zh.wikisource.org/wiki/九章"
+  },
+  {
+    "id": "classic-144",
+    "text": "Only deep water has the strength to carry a great ship.",
+    "source": "Zhuangzi · Free and Easy Wandering",
+    "url": "https://zh.wikisource.org/wiki/逍遙游"
+  },
+  {
+    "id": "classic-145",
+    "text": "Ride the balance of heaven and earth, follow the shifting air, and roam without end.",
+    "source": "Zhuangzi · Free and Easy Wandering",
+    "url": "https://zh.wikisource.org/wiki/逍遙游"
+  },
+  {
+    "id": "classic-146",
+    "text": "What passes flows like this river, ceaseless by day and by night.",
+    "source": "Analects · Zi Han",
+    "url": "https://zh.wikisource.org/wiki/論語/子罕第九"
+  },
+  {
+    "id": "classic-147",
+    "text": "Only in the cold of the year do we see how long the pines stay green.",
+    "source": "Analects · Zi Han",
+    "url": "https://zh.wikisource.org/wiki/論語/子罕第九"
+  },
+  {
+    "id": "classic-148",
+    "text": "The wise delight in water, the kind in mountains.",
+    "source": "Analects · Yong Ye",
+    "url": "https://zh.wikisource.org/wiki/論語/雍也第六"
+  },
+  {
+    "id": "classic-149",
+    "text": "Bathe in the Yi, take the breeze at the rain altar, and sing our way home.",
+    "source": "Analects · Xian Jin",
+    "url": "https://zh.wikisource.org/wiki/論語/先進第十一"
+  },
+  {
+    "id": "classic-150",
+    "text": "Simple food, water to drink, a bent arm for a pillow. There is joy here too.",
+    "source": "Analects · Shu Er",
+    "url": "https://zh.wikisource.org/wiki/論語/述而第七"
+  },
+  {
+    "id": "classic-151",
+    "text": "Virtue never stands alone. It always finds a neighbor.",
+    "source": "Analects · Li Ren",
+    "url": "https://zh.wikisource.org/wiki/論語/里仁第四"
+  },
+  {
+    "id": "classic-152",
+    "text": "How vast the rolling water, how high the islands rise.",
+    "source": "Cao Cao · Gazing at the Sea",
+    "url": "https://zh.wikisource.org/wiki/觀滄海"
+  },
+  {
+    "id": "classic-153",
+    "text": "Sun and moon seem born of this sea, the bright Milky Way drawn from its depths.",
+    "source": "Cao Cao · Gazing at the Sea",
+    "url": "https://zh.wikisource.org/wiki/觀滄海"
+  },
+  {
+    "id": "classic-154",
+    "text": "The old steed rests in the stable, still dreaming of a thousand miles.",
+    "source": "Cao Cao · Though the Tortoise Lives Long",
+    "url": "https://zh.wikisource.org/wiki/龜雖壽"
+  },
+  {
+    "id": "classic-155",
+    "text": "A bright moon, a scattering of stars, and magpies flying south.",
+    "source": "Cao Cao · A Short Song",
+    "url": "https://zh.wikisource.org/wiki/短歌行_(曹操)"
+  },
+  {
+    "id": "classic-156",
+    "text": "A mountain never tires of height, nor the sea of depth.",
+    "source": "Cao Cao · A Short Song",
+    "url": "https://zh.wikisource.org/wiki/短歌行_(曹操)"
+  },
+  {
+    "id": "classic-157",
+    "text": "Green mallows fill the garden, waiting for sunlight to dry the dew.",
+    "source": "Han Music Bureau · A Long Song",
+    "url": "https://zh.wikisource.org/wiki/長歌行_(漢樂府)"
+  },
+  {
+    "id": "classic-158",
+    "text": "Spring spreads its warmth and all things shine.",
+    "source": "Han Music Bureau · A Long Song",
+    "url": "https://zh.wikisource.org/wiki/長歌行_(漢樂府)"
+  },
+  {
+    "id": "classic-159",
+    "text": "A fine tree stands in the courtyard, blossoms thick among green leaves.",
+    "source": "Nineteen Old Poems · A Fine Tree in the Courtyard",
+    "url": "https://zh.wikisource.org/wiki/古詩十九首"
+  },
+  {
+    "id": "classic-160",
+    "text": "The Milky Way is clear and shallow. How far apart can they be?",
+    "source": "Nineteen Old Poems · Far Away, the Herdsman Star",
+    "url": "https://zh.wikisource.org/wiki/古詩十九首"
+  },
+  {
+    "id": "classic-161",
+    "text": "Moonlight whitens the night. Crickets sing by the eastern wall.",
+    "source": "Nineteen Old Poems · The Moon Shines Bright",
+    "url": "https://zh.wikisource.org/wiki/古詩十九首"
+  },
+  {
+    "id": "classic-162",
+    "text": "Light as a startled swan, graceful as a gliding dragon.",
+    "source": "Cao Zhi · Goddess of the Luo",
+    "url": "https://zh.wikisource.org/wiki/洛神賦"
+  },
+  {
+    "id": "classic-163",
+    "text": "High mountains surround this place, with deep woods and tall bamboo.",
+    "source": "Wang Xizhi · Orchid Pavilion Preface",
+    "url": "https://zh.wikisource.org/wiki/蘭亭集序"
+  },
+  {
+    "id": "classic-164",
+    "text": "The sky is bright, the air clear, the breeze gentle and fair.",
+    "source": "Wang Xizhi · Orchid Pavilion Preface",
+    "url": "https://zh.wikisource.org/wiki/蘭亭集序"
+  },
+  {
+    "id": "classic-165",
+    "text": "Look up at the vastness of the sky, then down at the abundance of life.",
+    "source": "Wang Xizhi · Orchid Pavilion Preface",
+    "url": "https://zh.wikisource.org/wiki/蘭亭集序"
+  },
+  {
+    "id": "classic-166",
+    "text": "Even as a child I had little taste for fashion. My heart was in the hills.",
+    "source": "Tao Yuanming · Back to the Fields I",
+    "url": "https://zh.wikisource.org/wiki/歸園田居"
+  },
+  {
+    "id": "classic-167",
+    "text": "A village soft in the distance, wisps of smoke lingering over its roofs.",
+    "source": "Tao Yuanming · Back to the Fields I",
+    "url": "https://zh.wikisource.org/wiki/歸園田居"
+  },
+  {
+    "id": "classic-168",
+    "text": "Long confined in a cage, at last I return to my own nature.",
+    "source": "Tao Yuanming · Back to the Fields I",
+    "url": "https://zh.wikisource.org/wiki/歸園田居"
+  },
+  {
+    "id": "classic-169",
+    "text": "At dawn I clear the weeds, at moonrise I shoulder my hoe and walk home.",
+    "source": "Tao Yuanming · Back to the Fields III",
+    "url": "https://zh.wikisource.org/wiki/歸園田居"
+  },
+  {
+    "id": "classic-170",
+    "text": "What does it matter if my clothes are wet, as long as I live true to my wish?",
+    "source": "Tao Yuanming · Back to the Fields III",
+    "url": "https://zh.wikisource.org/wiki/歸園田居"
+  },
+  {
+    "id": "classic-171",
+    "text": "How is it possible? When the heart is far away, the place grows quiet.",
+    "source": "Tao Yuanming · Drinking Wine V",
+    "url": "https://zh.wikisource.org/wiki/飲酒_(陶淵明)"
+  },
+  {
+    "id": "classic-172",
+    "text": "Picking chrysanthemums by the eastern fence, I look up and see the hills.",
+    "source": "Tao Yuanming · Drinking Wine V",
+    "url": "https://zh.wikisource.org/wiki/飲酒_(陶淵明)"
+  },
+  {
+    "id": "classic-173",
+    "text": "The hills are lovely at dusk, and the birds fly home together.",
+    "source": "Tao Yuanming · Drinking Wine V",
+    "url": "https://zh.wikisource.org/wiki/飲酒_(陶淵明)"
+  },
+  {
+    "id": "classic-174",
+    "text": "There is a truth in this. I reach for words and find them gone.",
+    "source": "Tao Yuanming · Drinking Wine V",
+    "url": "https://zh.wikisource.org/wiki/飲酒_(陶淵明)"
+  },
+  {
+    "id": "classic-175",
+    "text": "We share our delight in fine writing and puzzle out its meanings together.",
+    "source": "Tao Yuanming · Moving House I",
+    "url": "https://zh.wikisource.org/wiki/移居二首"
+  },
+  {
+    "id": "classic-176",
+    "text": "Spring and autumn bring fine days to climb the heights and write new poems.",
+    "source": "Tao Yuanming · Moving House II",
+    "url": "https://zh.wikisource.org/wiki/移居二首"
+  },
+  {
+    "id": "classic-177",
+    "text": "The past is beyond recall. What lies ahead is still within reach.",
+    "source": "Tao Yuanming · Homeward Bound",
+    "url": "https://zh.wikisource.org/wiki/歸去來辭"
+  },
+  {
+    "id": "classic-178",
+    "text": "Clouds drift freely from the peaks. Tired birds know their way home.",
+    "source": "Tao Yuanming · Homeward Bound",
+    "url": "https://zh.wikisource.org/wiki/歸去來辭"
+  },
+  {
+    "id": "classic-179",
+    "text": "Trees stir with new growth and springs begin to flow.",
+    "source": "Tao Yuanming · Homeward Bound",
+    "url": "https://zh.wikisource.org/wiki/歸去來辭"
+  },
+  {
+    "id": "classic-180",
+    "text": "At first the path barely admitted one. A few dozen steps on, it opened to the light.",
+    "source": "Tao Yuanming · Peach Blossom Spring",
+    "url": "https://zh.wikisource.org/wiki/桃花源記"
+  },
+  {
+    "id": "classic-181",
+    "text": "The old and the young alike are peacefully content.",
+    "source": "Tao Yuanming · Peach Blossom Spring",
+    "url": "https://zh.wikisource.org/wiki/桃花源記"
+  },
+  {
+    "id": "classic-182",
+    "text": "Spring grass sprouts by the pond. New birds sing in the garden willows.",
+    "source": "Xie Lingyun · Climbing the Lakeside Tower",
+    "url": "https://zh.wikisource.org/wiki/登池上樓"
+  },
+  {
+    "id": "classic-183",
+    "text": "Tall peaks pierce the clouds. The stream runs clear to the bottom.",
+    "source": "Tao Hongjing · Letter to Xie",
+    "url": "https://zh.wikisource.org/wiki/答謝中書書"
+  },
+  {
+    "id": "classic-184",
+    "text": "As the morning mist lifts, gibbons and birds call out together.",
+    "source": "Tao Hongjing · Letter to Xie",
+    "url": "https://zh.wikisource.org/wiki/答謝中書書"
+  },
+  {
+    "id": "classic-185",
+    "text": "Haze and smoke are gone. Sky and mountains share a single hue.",
+    "source": "Wu Jun · Letter to Zhu Yuansi",
+    "url": "https://zh.wikisource.org/wiki/與朱元思書"
+  },
+  {
+    "id": "classic-186",
+    "text": "The water is pale jade, clear to the depths.",
+    "source": "Wu Jun · Letter to Zhu Yuansi",
+    "url": "https://zh.wikisource.org/wiki/與朱元思書"
+  },
+  {
+    "id": "classic-187",
+    "text": "Vast blue sky, boundless plain. The wind bends the grass and reveals the herds.",
+    "source": "Northern Dynasties folk song · Song of the Chile",
+    "url": "https://zh.wikisource.org/wiki/敕勒歌"
+  },
+  {
+    "id": "classic-188",
+    "text": "With a true friend somewhere in the world, the farthest shore feels close.",
+    "source": "Wang Bo · Seeing Du off to Shu",
+    "url": "https://zh.wikisource.org/wiki/送杜少府之任蜀州"
+  },
+  {
+    "id": "classic-189",
+    "text": "Sunset clouds and a lone duck fly together. Autumn waters and sky share one color.",
+    "source": "Wang Bo · Tengwang Pavilion",
+    "url": "https://zh.wikisource.org/wiki/滕王閣序"
+  },
+  {
+    "id": "classic-190",
+    "text": "The flood recedes and the cold pools clear. The hills gather purple in the evening haze.",
+    "source": "Wang Bo · Tengwang Pavilion",
+    "url": "https://zh.wikisource.org/wiki/滕王閣序"
+  },
+  {
+    "id": "classic-191",
+    "text": "Let age bring strength and hardship deepen resolve. Keep your sights above the clouds.",
+    "source": "Wang Bo · Tengwang Pavilion",
+    "url": "https://zh.wikisource.org/wiki/滕王閣序"
+  },
+  {
+    "id": "classic-192",
+    "text": "Even if the morning has slipped away, there is still time before sunset.",
+    "source": "Wang Bo · Tengwang Pavilion",
+    "url": "https://zh.wikisource.org/wiki/滕王閣序"
+  },
+  {
+    "id": "classic-193",
+    "text": "The spring tide joins the sea, and out of the sea the moon rises with it.",
+    "source": "Zhang Ruoxu · Spring River, Flowers, Moon and Night",
+    "url": "https://zh.wikisource.org/wiki/春江花月夜_(張若虛)"
+  },
+  {
+    "id": "classic-194",
+    "text": "River and sky are one, free of dust. A single moon hangs in the clear air.",
+    "source": "Zhang Ruoxu · Spring River, Flowers, Moon and Night",
+    "url": "https://zh.wikisource.org/wiki/春江花月夜_(張若虛)"
+  },
+  {
+    "id": "classic-195",
+    "text": "Who first saw the moon by this river? When did it first shine on us?",
+    "source": "Zhang Ruoxu · Spring River, Flowers, Moon and Night",
+    "url": "https://zh.wikisource.org/wiki/春江花月夜_(張若虛)"
+  },
+  {
+    "id": "classic-196",
+    "text": "Generation follows generation without end. Each year the river moon looks the same.",
+    "source": "Zhang Ruoxu · Spring River, Flowers, Moon and Night",
+    "url": "https://zh.wikisource.org/wiki/春江花月夜_(張若虛)"
+  },
+  {
+    "id": "classic-197",
+    "text": "The bright moon rises over the sea. Far apart, we share this moment.",
+    "source": "Zhang Jiuling · Moonlight and a Distant Friend",
+    "url": "https://zh.wikisource.org/wiki/望月懷遠"
+  },
+  {
+    "id": "classic-198",
+    "text": "Orchids flourish in spring, and osmanthus blossoms glow in autumn.",
+    "source": "Zhang Jiuling · Reflections I",
+    "url": "https://zh.wikisource.org/wiki/感遇_(蘭葉春葳蕤)"
+  },
+  {
+    "id": "classic-199",
+    "text": "Plants follow their own nature. Why should they ask to be picked?",
+    "source": "Zhang Jiuling · Reflections I",
+    "url": "https://zh.wikisource.org/wiki/感遇_(蘭葉春葳蕤)"
+  },
+  {
+    "id": "classic-200",
+    "text": "The sun sinks behind the hills, the Yellow River flows to the sea.",
+    "source": "Wang Zhihuan · Climbing Stork Tower",
+    "url": "https://zh.wikisource.org/wiki/登鸛雀樓_(王之渙)"
+  },
+  {
+    "id": "classic-201",
+    "text": "The Yellow River reaches into white clouds. A lone town stands among towering peaks.",
+    "source": "Wang Zhihuan · Song of Liangzhou",
+    "url": "https://zh.wikisource.org/wiki/涼州詞_(王之渙)"
+  },
+  {
+    "id": "classic-202",
+    "text": "On the open plain the sky dips to the trees. In the clear river the moon comes close.",
+    "source": "Meng Haoran · Night on the Jiande River",
+    "url": "https://zh.wikisource.org/wiki/宿建德江"
+  },
+  {
+    "id": "classic-203",
+    "text": "The autumn lake is full. It holds the sky until the two become one.",
+    "source": "Meng Haoran · Lake Dongting",
+    "url": "https://zh.wikisource.org/wiki/全唐詩/卷160"
+  },
+  {
+    "id": "classic-204",
+    "text": "Mist rises from Yunmeng Marsh, waves shake the walls of Yueyang.",
+    "source": "Meng Haoran · Lake Dongting",
+    "url": "https://zh.wikisource.org/wiki/全唐詩/卷160"
+  },
+  {
+    "id": "classic-205",
+    "text": "The light slips behind the western hills. A moon climbs slowly over the pond.",
+    "source": "Meng Haoran · Summer at the South Pavilion",
+    "url": "https://zh.wikisource.org/wiki/夏日南亭懷辛大"
+  },
+  {
+    "id": "classic-206",
+    "text": "The breeze carries lotus scent, and dew falls from bamboo with a clear note.",
+    "source": "Meng Haoran · Summer at the South Pavilion",
+    "url": "https://zh.wikisource.org/wiki/夏日南亭懷辛大"
+  },
+  {
+    "id": "classic-207",
+    "text": "When the Double Ninth comes, I shall return for the chrysanthemums.",
+    "source": "Meng Haoran · Visiting an Old Friend",
+    "url": "https://zh.wikisource.org/wiki/過故人莊"
+  },
+  {
+    "id": "classic-208",
+    "text": "People and their affairs come and go. Their passing makes our history.",
+    "source": "Meng Haoran · Climbing Mount Xian with Friends",
+    "url": "https://zh.wikisource.org/wiki/與諸子登峴山"
+  },
+  {
+    "id": "classic-209",
+    "text": "At dawn I enter the old temple. The first sun lights the tall trees.",
+    "source": "Chang Jian · The Monastery on Mount Po",
+    "url": "https://zh.wikisource.org/wiki/題破山寺后禪院"
+  },
+  {
+    "id": "classic-210",
+    "text": "A winding path leads to a quiet place, a room deep among trees and flowers.",
+    "source": "Chang Jian · The Monastery on Mount Po",
+    "url": "https://zh.wikisource.org/wiki/題破山寺后禪院"
+  },
+  {
+    "id": "classic-211",
+    "text": "Mountain light gladdens the birds, reflections in the pool clear the mind.",
+    "source": "Chang Jian · The Monastery on Mount Po",
+    "url": "https://zh.wikisource.org/wiki/題破山寺后禪院"
+  },
+  {
+    "id": "classic-212",
+    "text": "I meet an old man in the woods. We talk and laugh, forgetting the time to go home.",
+    "source": "Wang Wei · My Retreat at Zhongnan",
+    "url": "https://zh.wikisource.org/wiki/終南別業"
+  },
+  {
+    "id": "classic-213",
+    "text": "White clouds close behind me. The blue mist vanishes as I step into it.",
+    "source": "Wang Wei · Mount Zhongnan",
+    "url": "https://zh.wikisource.org/wiki/終南山_(王維)"
+  },
+  {
+    "id": "classic-214",
+    "text": "The river runs beyond heaven and earth. The hills hover at the edge of sight.",
+    "source": "Wang Wei · On the Han River",
+    "url": "https://zh.wikisource.org/wiki/漢江臨眺"
+  },
+  {
+    "id": "classic-215",
+    "text": "Rain has washed the empty hills. By evening autumn is in the air.",
+    "source": "Wang Wei · Autumn Evening in the Hills",
+    "url": "https://zh.wikisource.org/wiki/山居秋暝"
+  },
+  {
+    "id": "classic-216",
+    "text": "Voices in the bamboo as the women return, lotus leaves part for a fishing boat.",
+    "source": "Wang Wei · Autumn Evening in the Hills",
+    "url": "https://zh.wikisource.org/wiki/山居秋暝"
+  },
+  {
+    "id": "classic-217",
+    "text": "One plume of smoke rises straight over the desert, the sun a round disc above the river.",
+    "source": "Wang Wei · To the Frontier",
+    "url": "https://zh.wikisource.org/wiki/使至塞上"
+  },
+  {
+    "id": "classic-218",
+    "text": "Cold hills turn a deeper green. Autumn water murmurs on day after day.",
+    "source": "Wang Wei · At Wangchuan, for Pei Di",
+    "url": "https://zh.wikisource.org/wiki/輞川閑居贈裴秀才迪"
+  },
+  {
+    "id": "classic-219",
+    "text": "Sunset lingers at the ferry. A thread of smoke rises from the village.",
+    "source": "Wang Wei · At Wangchuan, for Pei Di",
+    "url": "https://zh.wikisource.org/wiki/輞川閑居贈裴秀才迪"
+  },
+  {
+    "id": "classic-220",
+    "text": "The spring murmurs through steep rocks. Light falls cool among the pines.",
+    "source": "Wang Wei · Visiting Xiangji Temple",
+    "url": "https://zh.wikisource.org/wiki/過香積寺"
+  },
+  {
+    "id": "classic-221",
+    "text": "Pine wind stirs my loosened sash. The mountain moon lights my strings.",
+    "source": "Wang Wei · In Reply to Zhang",
+    "url": "https://zh.wikisource.org/wiki/酬張少府"
+  },
+  {
+    "id": "classic-222",
+    "text": "You ask what governs fortune. A fisherman's song drifts deep into the inlet.",
+    "source": "Wang Wei · In Reply to Zhang",
+    "url": "https://zh.wikisource.org/wiki/酬張少府"
+  },
+  {
+    "id": "classic-223",
+    "text": "Go gently, with no more questions. The white clouds have no end.",
+    "source": "Wang Wei · Farewell",
+    "url": "https://zh.wikisource.org/wiki/全唐詩/卷125"
+  },
+  {
+    "id": "classic-224",
+    "text": "Red beans grow in the south. How many shoots have sprung this spring?",
+    "source": "Wang Wei · Longing",
+    "url": "https://zh.wikisource.org/wiki/相思"
+  },
+  {
+    "id": "classic-225",
+    "text": "Morning rain settles the dust in Weicheng. The willows by the inn are freshly green.",
+    "source": "Wang Wei · Farewell to Yuan Er",
+    "url": "https://zh.wikisource.org/wiki/送元二使安西"
+  },
+  {
+    "id": "classic-226",
+    "text": "No rain falls on the mountain path, yet the damp green air wets my robe.",
+    "source": "Wang Wei · In the Hills",
+    "url": "https://zh.wikisource.org/wiki/全唐詩/卷128"
+  },
+  {
+    "id": "classic-227",
+    "text": "No one comes to the quiet ravine. Blossoms open and fall in profusion.",
+    "source": "Wang Wei · Magnolia Hollow",
+    "url": "https://zh.wikisource.org/wiki/全唐詩/卷128"
+  },
+  {
+    "id": "classic-228",
+    "text": "Autumn hills gather the last light. A bird catches up with its companions.",
+    "source": "Wang Wei · Magnolia Enclosure",
+    "url": "https://zh.wikisource.org/wiki/全唐詩/卷128"
+  },
+  {
+    "id": "classic-229",
+    "text": "Moonrise startles the mountain birds. Now and then a call echoes in the spring ravine.",
+    "source": "Wang Wei · Birdsong Ravine",
+    "url": "https://zh.wikisource.org/wiki/皇甫嶽雲溪雜題五首/鳥鳴澗"
+  },
+  {
+    "id": "classic-230",
+    "text": "Trees reach the sky in ten thousand valleys. Cuckoos call across a thousand hills.",
+    "source": "Wang Wei · To Governor Li of Zizhou",
+    "url": "https://zh.wikisource.org/wiki/送梓州李使君"
+  },
+  {
+    "id": "classic-231",
+    "text": "Sunset lights the village. Cattle and sheep return along quiet lanes.",
+    "source": "Wang Wei · Farmhouses by the Wei",
+    "url": "https://zh.wikisource.org/wiki/全唐詩/卷125"
+  },
+  {
+    "id": "classic-232",
+    "text": "Green bamboo wears fresh bloom, the red lotus slips off its old cloak.",
+    "source": "Wang Wei · Life in the Hills",
+    "url": "https://zh.wikisource.org/wiki/全唐詩/卷126"
+  },
+  {
+    "id": "classic-233",
+    "text": "I was born with gifts that have a use. Spend a fortune and it may return.",
+    "source": "Li Bai · Bring the Wine",
+    "url": "https://zh.wikisource.org/wiki/將進酒_(李白)"
+  },
+  {
+    "id": "classic-234",
+    "text": "I raise my cup to invite the moon. With my shadow, we are three.",
+    "source": "Li Bai · Drinking Alone Under the Moon I",
+    "url": "https://zh.wikisource.org/wiki/月下獨酌_(花間一壺酒)"
+  },
+  {
+    "id": "classic-235",
+    "text": "I sing and the moon lingers. I dance and my shadow scatters.",
+    "source": "Li Bai · Drinking Alone Under the Moon I",
+    "url": "https://zh.wikisource.org/wiki/月下獨酌_(花間一壺酒)"
+  },
+  {
+    "id": "classic-236",
+    "text": "Mountains end where the plain begins. The river flows into the open wild.",
+    "source": "Li Bai · Crossing Jingmen",
+    "url": "https://zh.wikisource.org/wiki/渡荊門送別"
+  },
+  {
+    "id": "classic-237",
+    "text": "The moon comes down like a mirror from the sky. Clouds build towers above the sea.",
+    "source": "Li Bai · Crossing Jingmen",
+    "url": "https://zh.wikisource.org/wiki/渡荊門送別"
+  },
+  {
+    "id": "classic-238",
+    "text": "A cloud wanders like the traveler. The setting sun lingers like an old friend.",
+    "source": "Li Bai · Seeing a Friend Off",
+    "url": "https://zh.wikisource.org/wiki/送友人_(李白)"
+  },
+  {
+    "id": "classic-239",
+    "text": "Peach Blossom Pool is a thousand feet deep, yet your friendship runs deeper.",
+    "source": "Li Bai · To Wang Lun",
+    "url": "https://zh.wikisource.org/wiki/贈汪倫"
+  },
+  {
+    "id": "classic-240",
+    "text": "The birds have flown high out of sight. One cloud drifts away at leisure.",
+    "source": "Li Bai · Alone on Mount Jingting",
+    "url": "https://zh.wikisource.org/wiki/獨坐敬亭山"
+  },
+  {
+    "id": "classic-241",
+    "text": "Only Mount Jingting and I can look at each other without tiring.",
+    "source": "Li Bai · Alone on Mount Jingting",
+    "url": "https://zh.wikisource.org/wiki/獨坐敬亭山"
+  },
+  {
+    "id": "classic-242",
+    "text": "Water plunges three thousand feet. Has the Milky Way fallen from the heights of heaven?",
+    "source": "Li Bai · Waterfall at Mount Lu II",
+    "url": "https://zh.wikisource.org/wiki/望廬山瀑布"
+  },
+  {
+    "id": "classic-243",
+    "text": "I dream my way to Wu and Yue. In one night I fly across the moon on Mirror Lake.",
+    "source": "Li Bai · Dreaming of Mount Tianmu",
+    "url": "https://zh.wikisource.org/wiki/夢遊天姥吟留別"
+  },
+  {
+    "id": "classic-244",
+    "text": "How could I bow to the powerful and lose the freedom of an open smile?",
+    "source": "Li Bai · Dreaming of Mount Tianmu",
+    "url": "https://zh.wikisource.org/wiki/夢遊天姥吟留別"
+  },
+  {
+    "id": "classic-245",
+    "text": "No peak is too far in my search. All my life I have loved to roam the mountains.",
+    "source": "Li Bai · Mount Lu, for Lu Xuzhou",
+    "url": "https://zh.wikisource.org/wiki/廬山謠寄盧侍禦虛舟"
+  },
+  {
+    "id": "classic-246",
+    "text": "A wind from far away bears the autumn geese. Let us drink to the sight from this tower.",
+    "source": "Li Bai · Farewell at Xie Tiao Tower",
+    "url": "https://zh.wikisource.org/wiki/宣州謝朓樓餞別校書叔雲"
+  },
+  {
+    "id": "classic-247",
+    "text": "At dusk I come down from the green hills. The mountain moon follows me home.",
+    "source": "Li Bai · Descending Mount Zhongnan",
+    "url": "https://zh.wikisource.org/wiki/下終南山過斛斯山人宿置酒"
+  },
+  {
+    "id": "classic-248",
+    "text": "We cannot see the moon of long ago, yet this very moon once shone on those before us.",
+    "source": "Li Bai · Asking the Moon",
+    "url": "https://zh.wikisource.org/wiki/全唐詩/卷179"
+  },
+  {
+    "id": "classic-249",
+    "text": "You ask why I live in the green hills. I smile in silence, my heart at ease.",
+    "source": "Li Bai · A Question in the Hills",
+    "url": "https://zh.wikisource.org/wiki/全唐詩/卷178"
+  },
+  {
+    "id": "classic-250",
+    "text": "Peach blossoms float away into the distance, to a world apart from ours.",
+    "source": "Li Bai · A Question in the Hills",
+    "url": "https://zh.wikisource.org/wiki/全唐詩/卷178"
+  },
+  {
+    "id": "classic-251",
+    "text": "A half moon of autumn hangs over Emei. Its image drifts down the Pingqiang.",
+    "source": "Li Bai · Moon over Mount Emei",
+    "url": "https://zh.wikisource.org/wiki/全唐詩/卷167"
+  },
+  {
+    "id": "classic-252",
+    "text": "An unseen flute releases a note into the spring breeze and fills Luoyang.",
+    "source": "Li Bai · A Flute in Luoyang",
+    "url": "https://zh.wikisource.org/wiki/春夜洛城聞笛"
+  },
+  {
+    "id": "classic-253",
+    "text": "Two streams frame a shining mirror. Twin bridges arc like rainbows.",
+    "source": "Li Bai · Autumn at Xie Tiao Tower",
+    "url": "https://zh.wikisource.org/wiki/全唐詩/卷180"
+  },
+  {
+    "id": "classic-254",
+    "text": "The deed done, he brushes off his robe and leaves, his name unknown.",
+    "source": "Li Bai · The Swordsman",
+    "url": "https://zh.wikisource.org/wiki/全唐詩/卷162"
+  },
+  {
+    "id": "classic-255",
+    "text": "Nature gathered her wonders here. The mountain divides the dawn from the dark.",
+    "source": "Du Fu · Gazing at Mount Tai",
+    "url": "https://zh.wikisource.org/wiki/望嶽_(岱宗夫如何)"
+  },
+  {
+    "id": "classic-256",
+    "text": "At dawn, where the reds are wet, blossoms hang heavy over Chengdu.",
+    "source": "Du Fu · Spring Rain at Night",
+    "url": "https://zh.wikisource.org/wiki/春夜喜雨"
+  },
+  {
+    "id": "classic-257",
+    "text": "My window frames ancient snow on the western peaks. Boats from distant Wu moor at my door.",
+    "source": "Du Fu · A Quatrain from Chengdu",
+    "url": "https://zh.wikisource.org/wiki/全唐詩/卷228"
+  },
+  {
+    "id": "classic-258",
+    "text": "The flower path has gone unswept for guests. Today I open my humble gate for you.",
+    "source": "Du Fu · A Guest Arrives",
+    "url": "https://zh.wikisource.org/wiki/客至"
+  },
+  {
+    "id": "classic-259",
+    "text": "Stars hang low over the wide plain. The moon surges with the great river.",
+    "source": "Du Fu · Thoughts on a Night Journey",
+    "url": "https://zh.wikisource.org/wiki/旅夜書懷"
+  },
+  {
+    "id": "classic-260",
+    "text": "Leaves rustle down without end. The mighty Yangtze rolls on and on.",
+    "source": "Du Fu · Climbing the Heights",
+    "url": "https://zh.wikisource.org/wiki/登高"
+  },
+  {
+    "id": "classic-261",
+    "text": "The lake parts the lands of Wu and Chu. Earth and sky float on it day and night.",
+    "source": "Du Fu · Climbing Yueyang Tower",
+    "url": "https://zh.wikisource.org/wiki/登岳陽樓_(杜甫)"
+  },
+  {
+    "id": "classic-262",
+    "text": "Spring trees north of the Wei, evening clouds east of the river.",
+    "source": "Du Fu · Thinking of Li Bai in Spring",
+    "url": "https://zh.wikisource.org/wiki/春日憶李白"
+  },
+  {
+    "id": "classic-263",
+    "text": "When shall we share a cup again and linger over poetry?",
+    "source": "Du Fu · Thinking of Li Bai in Spring",
+    "url": "https://zh.wikisource.org/wiki/春日憶李白"
+  },
+  {
+    "id": "classic-264",
+    "text": "I sing and drink in the bright day. With spring beside me, what a time to go home.",
+    "source": "Du Fu · News of Home",
+    "url": "https://zh.wikisource.org/wiki/聞官軍收河南河北"
+  },
+  {
+    "id": "classic-265",
+    "text": "What a night this is, to share the glow of a lamp again.",
+    "source": "Du Fu · For My Old Friend Wei",
+    "url": "https://zh.wikisource.org/wiki/贈衛八處士"
+  },
+  {
+    "id": "classic-266",
+    "text": "Flowers crowd the path by Huang's house, thousands of blooms bending the branches low.",
+    "source": "Du Fu · Seeking Flowers by the River VI",
+    "url": "https://zh.wikisource.org/wiki/江畔獨步尋花七絶句"
+  },
+  {
+    "id": "classic-267",
+    "text": "Just when the south is at its loveliest, I meet you again among falling flowers.",
+    "source": "Du Fu · Meeting Li Guinian",
+    "url": "https://zh.wikisource.org/wiki/江南逢李龜年"
+  },
+  {
+    "id": "classic-268",
+    "text": "After reading ten thousand books, the brush moves as if inspired.",
+    "source": "Du Fu · To Minister Wei",
+    "url": "https://zh.wikisource.org/wiki/全唐詩/卷216"
+  },
+  {
+    "id": "classic-269",
+    "text": "Tonight the dew turns white. The moon is brightest back home.",
+    "source": "Du Fu · Thinking of My Brothers",
+    "url": "https://zh.wikisource.org/wiki/全唐詩/卷225"
+  },
+  {
+    "id": "classic-270",
+    "text": "Fish rise in the fine rain. Swallows tilt in the breeze.",
+    "source": "Du Fu · By the Water I",
+    "url": "https://zh.wikisource.org/wiki/全唐詩/卷227"
+  },
+  {
+    "id": "classic-271",
+    "text": "Butterflies disappear deep among flowers. Dragonflies skim the water in slow flight.",
+    "source": "Du Fu · At Qujiang II",
+    "url": "https://zh.wikisource.org/wiki/全唐詩/卷225"
+  },
+  {
+    "id": "classic-272",
+    "text": "A bend of clear river embraces the village. All is quiet through the long summer.",
+    "source": "Du Fu · Riverside Village",
+    "url": "https://zh.wikisource.org/wiki/全唐詩/卷226"
+  },
+  {
+    "id": "classic-273",
+    "text": "Swallows come and go in the hall. Gulls keep close together on the water.",
+    "source": "Du Fu · Riverside Village",
+    "url": "https://zh.wikisource.org/wiki/全唐詩/卷226"
+  },
+  {
+    "id": "classic-274",
+    "text": "I have a weakness for fine lines. As long as I live I will search for words that startle.",
+    "source": "Du Fu · River Like the Sea",
+    "url": "https://zh.wikisource.org/wiki/全唐詩/卷226"
+  },
+  {
+    "id": "classic-275",
+    "text": "If only there were homes enough to shelter every poor scholar and bring them joy.",
+    "source": "Du Fu · My Cottage in the Autumn Wind",
+    "url": "https://zh.wikisource.org/wiki/全唐詩/卷219"
+  },
+  {
+    "id": "classic-276",
+    "text": "Learn to tell true poetry from imitation. Let many teachers shape your craft.",
+    "source": "Du Fu · Six Quatrains on Poetry VI",
+    "url": "https://zh.wikisource.org/wiki/全唐詩/卷227"
+  },
+  {
+    "id": "classic-277",
+    "text": "This music belongs in heaven. How often can we hear it here on earth?",
+    "source": "Du Fu · To General Hua",
+    "url": "https://zh.wikisource.org/wiki/贈花卿"
+  },
+  {
+    "id": "classic-278",
+    "text": "Do not fear a road without friends. Who in the world has not heard of you?",
+    "source": "Gao Shi · Farewell to Dong Da",
+    "url": "https://zh.wikisource.org/wiki/別董大"
+  },
+  {
+    "id": "classic-279",
+    "text": "As if a spring wind had swept through the night, a thousand pear trees burst into bloom.",
+    "source": "Cen Shen · Song of White Snow",
+    "url": "https://zh.wikisource.org/wiki/白雪歌送武判官歸京"
+  },
+  {
+    "id": "classic-280",
+    "text": "The road turns among the hills. Only hoofprints remain in the snow.",
+    "source": "Cen Shen · Song of White Snow",
+    "url": "https://zh.wikisource.org/wiki/白雪歌送武判官歸京"
+  },
+  {
+    "id": "classic-281",
+    "text": "If friends in Luoyang ask, tell them my heart is clear as ice in a jade vessel.",
+    "source": "Wang Changling · Farewell at Hibiscus Tower",
+    "url": "https://zh.wikisource.org/wiki/全唐詩/卷143"
+  },
+  {
+    "id": "classic-282",
+    "text": "Across the bright river every Hanyang tree is clear. Grass grows thick on Parrot Islet.",
+    "source": "Cui Hao · Yellow Crane Tower",
+    "url": "https://zh.wikisource.org/wiki/黃鶴樓_(崔顥)"
+  },
+  {
+    "id": "classic-283",
+    "text": "From Cold Mountain Temple outside Suzhou, a midnight bell reaches my boat.",
+    "source": "Zhang Ji · Mooring at Maple Bridge",
+    "url": "https://zh.wikisource.org/wiki/楓橋夜泊"
+  },
+  {
+    "id": "classic-284",
+    "text": "Deep green Bamboo Grove Temple, a distant bell at dusk.",
+    "source": "Liu Changqing · Farewell to Lingche",
+    "url": "https://zh.wikisource.org/wiki/送靈澈上人"
+  },
+  {
+    "id": "classic-285",
+    "text": "A dog barks at the wooden gate. Someone comes home through the night snow.",
+    "source": "Liu Changqing · Snow at Hibiscus Mountain",
+    "url": "https://zh.wikisource.org/wiki/逢雪宿芙蓉山主人"
+  },
+  {
+    "id": "classic-286",
+    "text": "Rain quickens the evening tide. At the empty crossing a boat swings sideways.",
+    "source": "Wei Yingwu · West Stream at Chuzhou",
+    "url": "https://zh.wikisource.org/wiki/滁州西澗"
+  },
+  {
+    "id": "classic-287",
+    "text": "The thread in a mother's hand becomes the coat on her traveling child.",
+    "source": "Meng Jiao · Song of a Traveler",
+    "url": "https://zh.wikisource.org/wiki/遊子吟_(孟郊)"
+  },
+  {
+    "id": "classic-288",
+    "text": "In high spirits my horse flies through the spring breeze. I see all Chang'an in bloom in a day.",
+    "source": "Meng Jiao · After Passing the Exam",
+    "url": "https://zh.wikisource.org/wiki/全唐詩/卷374"
+  },
+  {
+    "id": "classic-289",
+    "text": "He is somewhere on this mountain, but the clouds are too deep to tell where.",
+    "source": "Jia Dao · Seeking a Recluse",
+    "url": "https://zh.wikisource.org/wiki/尋隱者不遇"
+  },
+  {
+    "id": "classic-290",
+    "text": "Birds roost in the trees by the pond. A monk knocks at the gate under the moon.",
+    "source": "Jia Dao · Li Ning's Retreat",
+    "url": "https://zh.wikisource.org/wiki/題李凝幽居"
+  },
+  {
+    "id": "classic-291",
+    "text": "One old man in a boat, fishing alone in the snow on the cold river.",
+    "source": "Liu Zongyuan · River Snow",
+    "url": "https://zh.wikisource.org/wiki/江雪"
+  },
+  {
+    "id": "classic-292",
+    "text": "Mist clears at sunrise. No one is in sight. At the creak of an oar, river and hills turn green.",
+    "source": "Liu Zongyuan · The Fisherman",
+    "url": "https://zh.wikisource.org/wiki/漁翁"
+  },
+  {
+    "id": "classic-293",
+    "text": "A hundred fish in the pool seem to swim through air, with nothing to hold them up.",
+    "source": "Liu Zongyuan · The Little Stone Pool",
+    "url": "https://zh.wikisource.org/wiki/小石潭記"
+  },
+  {
+    "id": "classic-294",
+    "text": "My thoughts grew still, my body light. I felt at one with all the changing world.",
+    "source": "Liu Zongyuan · Discovering the Western Hills",
+    "url": "https://zh.wikisource.org/wiki/始得西山宴游記"
+  },
+  {
+    "id": "classic-295",
+    "text": "This is the finest moment of spring, before misty willows fill the capital.",
+    "source": "Han Yu · Early Spring I",
+    "url": "https://zh.wikisource.org/wiki/早春呈水部張十八員外二首"
+  },
+  {
+    "id": "classic-296",
+    "text": "A thousand sails pass the sunken boat. Beyond the ailing tree a forest greets the spring.",
+    "source": "Liu Yuxi · Meeting Bai Juyi in Yangzhou",
+    "url": "https://zh.wikisource.org/wiki/酬樂天揚州初逢席上見贈"
+  },
+  {
+    "id": "classic-297",
+    "text": "Never say the day is done. Its afterglow still fills the sky.",
+    "source": "Liu Yuxi · On Growing Old",
+    "url": "https://zh.wikisource.org/wiki/酬樂天詠老見示"
+  },
+  {
+    "id": "classic-298",
+    "text": "Lake light blends with the autumn moon. The still water is a mirror yet to be polished.",
+    "source": "Liu Yuxi · Looking at Dongting",
+    "url": "https://zh.wikisource.org/wiki/望洞庭"
+  },
+  {
+    "id": "classic-299",
+    "text": "Sift and wash the sand a thousand times. When the last grains blow away, gold remains.",
+    "source": "Liu Yuxi · Waves Sift the Sand VIII",
+    "url": "https://zh.wikisource.org/wiki/浪淘沙九首"
+  },
+  {
+    "id": "classic-300",
+    "text": "Sun in the east, rain in the west. You say the sky is gloomy, yet there is light.",
+    "source": "Liu Yuxi · Bamboo Branch Song I",
+    "url": "https://zh.wikisource.org/wiki/竹枝詞二首"
+  },
+  {
+    "id": "classic-301",
+    "text": "A hill need not be high if an immortal lives there, nor a pool deep if it holds a dragon.",
+    "source": "Liu Yuxi · Inscription for a Humble Room",
+    "url": "https://zh.wikisource.org/wiki/陋室銘"
+  },
+  {
+    "id": "classic-302",
+    "text": "Moss greens the steps, and the color of grass comes through the blinds.",
+    "source": "Liu Yuxi · Inscription for a Humble Room",
+    "url": "https://zh.wikisource.org/wiki/陋室銘"
+  },
+  {
+    "id": "classic-303",
+    "text": "Fire cannot burn it all away. The spring wind blows and the grass grows back.",
+    "source": "Bai Juyi · Farewell on the Ancient Plain",
+    "url": "https://zh.wikisource.org/wiki/賦得古原草送別"
+  },
+  {
+    "id": "classic-304",
+    "text": "A strip of sunset lies across the water. Half the river is jade, half red.",
+    "source": "Bai Juyi · The River at Dusk",
+    "url": "https://zh.wikisource.org/wiki/暮江吟"
+  },
+  {
+    "id": "classic-305",
+    "text": "How lovely this autumn night, the dew like pearls, the moon like a bow.",
+    "source": "Bai Juyi · The River at Dusk",
+    "url": "https://zh.wikisource.org/wiki/暮江吟"
+  },
+  {
+    "id": "classic-306",
+    "text": "Every so often a bird speaks. Everywhere I hear springs.",
+    "source": "Bai Juyi · Yi'ai Temple",
+    "url": "https://zh.wikisource.org/wiki/遺愛寺"
+  },
+  {
+    "id": "classic-307",
+    "text": "Both of us adrift far from home, what need have we of an earlier meeting?",
+    "source": "Bai Juyi · Song of the Pipa",
+    "url": "https://zh.wikisource.org/wiki/琵琶行"
+  },
+  {
+    "id": "classic-308",
+    "text": "Boats on either side fall silent. Only the pale autumn moon shines in midstream.",
+    "source": "Bai Juyi · Song of the Pipa",
+    "url": "https://zh.wikisource.org/wiki/琵琶行"
+  },
+  {
+    "id": "classic-309",
+    "text": "Flowers almost dazzle the eye. The grass has just grown high enough to hide a hoof.",
+    "source": "Bai Juyi · Spring Walk at Qiantang Lake",
+    "url": "https://zh.wikisource.org/wiki/錢塘湖春行"
+  },
+  {
+    "id": "classic-310",
+    "text": "In the sky may we fly wing to wing, on earth may we grow as branches joined.",
+    "source": "Bai Juyi · Song of Everlasting Sorrow",
+    "url": "https://zh.wikisource.org/wiki/長恨歌"
+  },
+  {
+    "id": "classic-311",
+    "text": "After the boundless sea, what water can compare? After Mount Wu, what clouds?",
+    "source": "Yuan Zhen · Thoughts of Parting IV",
+    "url": "https://zh.wikisource.org/wiki/離思五首"
+  },
+  {
+    "id": "classic-312",
+    "text": "A rooster calls under the moon at a thatched inn. Footprints cross the frosty bridge.",
+    "source": "Wen Tingyun · Dawn on Mount Shang",
+    "url": "https://zh.wikisource.org/wiki/商山早行"
+  },
+  {
+    "id": "classic-313",
+    "text": "When shall we trim the west window candle together and talk of this rainy night in Bashan?",
+    "source": "Li Shangyin · Night Rain, Sent North",
+    "url": "https://zh.wikisource.org/wiki/夜雨寄北"
+  },
+  {
+    "id": "classic-314",
+    "text": "We have no phoenix wings to fly together, yet a single spark unites our hearts.",
+    "source": "Li Shangyin · Last Night's Stars",
+    "url": "https://zh.wikisource.org/wiki/無題_(昨夜星辰昨夜風)"
+  },
+  {
+    "id": "classic-315",
+    "text": "Moonlight on the sea brings tears to pearls. The warm sun draws mist from Lantian jade.",
+    "source": "Li Shangyin · The Inlaid Zither",
+    "url": "https://zh.wikisource.org/wiki/錦瑟"
+  },
+  {
+    "id": "classic-316",
+    "text": "I stop for the evening maples. Frosted leaves are redder than the flowers of spring.",
+    "source": "Du Mu · A Mountain Journey",
+    "url": "https://zh.wikisource.org/wiki/山行_(杜牧)"
+  },
+  {
+    "id": "classic-317",
+    "text": "Orioles sing for miles, green sets off red. Wine flags flutter in waterside villages.",
+    "source": "Du Mu · Spring South of the Yangtze",
+    "url": "https://zh.wikisource.org/wiki/江南春"
+  },
+  {
+    "id": "classic-318",
+    "text": "Night on the steps is cool as water. I lie watching the stars of the Herdsman and Weaver.",
+    "source": "Du Mu · An Autumn Evening",
+    "url": "https://zh.wikisource.org/wiki/秋夕_(杜牧)"
+  },
+  {
+    "id": "classic-319",
+    "text": "A breeze lifts the crystal curtain. Roses on the trellis scent the courtyard.",
+    "source": "Gao Pian · Summer at a Mountain Pavilion",
+    "url": "https://zh.wikisource.org/wiki/山亭夏日"
+  },
+  {
+    "id": "classic-320",
+    "text": "Ripples leap like gold, the still moon lies like a disc of jade.",
+    "source": "Fan Zhongyan · Yueyang Tower",
+    "url": "https://zh.wikisource.org/wiki/岳陽樓記"
+  },
+  {
+    "id": "classic-321",
+    "text": "Let neither outward fortune nor personal loss rule the heart.",
+    "source": "Fan Zhongyan · Yueyang Tower",
+    "url": "https://zh.wikisource.org/wiki/岳陽樓記"
+  },
+  {
+    "id": "classic-322",
+    "text": "Be the first to worry for the world and the last to share its ease.",
+    "source": "Fan Zhongyan · Yueyang Tower",
+    "url": "https://zh.wikisource.org/wiki/岳陽樓記"
+  },
+  {
+    "id": "classic-323",
+    "text": "Each season brings a different view, and the pleasure never ends.",
+    "source": "Ouyang Xiu · The Old Drunkard's Pavilion",
+    "url": "https://zh.wikisource.org/wiki/醉翁亭記"
+  },
+  {
+    "id": "classic-324",
+    "text": "I raise a cup to the east wind. Let us linger here together.",
+    "source": "Ouyang Xiu · A Toast to the East Wind",
+    "url": "https://zh.wikisource.org/wiki/六一詞"
+  },
+  {
+    "id": "classic-325",
+    "text": "Flowers fall as they must. A swallow returns, somehow familiar.",
+    "source": "Yan Shu · A New Song and a Cup of Wine",
+    "url": "https://zh.wikisource.org/wiki/宋詞三百首"
+  },
+  {
+    "id": "classic-326",
+    "text": "Better to cherish the person here beside you.",
+    "source": "Yan Shu · Brief Days",
+    "url": "https://zh.wikisource.org/wiki/宋詞三百首"
+  },
+  {
+    "id": "classic-327",
+    "text": "One person stands among falling flowers. Two swallows fly in the fine rain.",
+    "source": "Yan Jidao · After a Dream",
+    "url": "https://zh.wikisource.org/wiki/宋詞三百首"
+  },
+  {
+    "id": "classic-328",
+    "text": "Evening rain sweeps river and sky, washing autumn clear.",
+    "source": "Liu Yong · Rain on the River",
+    "url": "https://zh.wikisource.org/wiki/宋詞三百首"
+  },
+  {
+    "id": "classic-329",
+    "text": "The lotus rises unstained from the mud, washed in clear ripples without vanity.",
+    "source": "Zhou Dunyi · On Loving the Lotus",
+    "url": "https://zh.wikisource.org/wiki/愛蓮說"
+  },
+  {
+    "id": "classic-330",
+    "text": "I do not fear the drifting clouds obscuring my view. I stand at the very top.",
+    "source": "Wang Anshi · On Feilai Peak",
+    "url": "https://zh.wikisource.org/wiki/登飛來峰"
+  },
+  {
+    "id": "classic-331",
+    "text": "A stream winds around green fields. Two hills push open the door to bring their blue inside.",
+    "source": "Wang Anshi · On a Friend's Wall",
+    "url": "https://zh.wikisource.org/wiki/書湖陰先生壁二首"
+  },
+  {
+    "id": "classic-332",
+    "text": "If I give my whole heart to the climb and still fall short, I can have no regrets.",
+    "source": "Wang Anshi · A Visit to Mount Baochan",
+    "url": "https://zh.wikisource.org/wiki/游褒禪山記"
+  },
+  {
+    "id": "classic-333",
+    "text": "A gentle breeze comes slowly, leaving the water unruffled.",
+    "source": "Su Shi · First Ode to Red Cliff",
+    "url": "https://zh.wikisource.org/wiki/前赤壁賦"
+  },
+  {
+    "id": "classic-334",
+    "text": "Mayflies between heaven and earth, we are grains of millet in a vast sea.",
+    "source": "Su Shi · First Ode to Red Cliff",
+    "url": "https://zh.wikisource.org/wiki/前赤壁賦"
+  },
+  {
+    "id": "classic-335",
+    "text": "The courtyard was a pool of clear light. Its tangled water plants were shadows of bamboo and cypress.",
+    "source": "Su Shi · A Night Walk at Chengtian Temple",
+    "url": "https://zh.wikisource.org/wiki/記承天寺夜游"
+  },
+  {
+    "id": "classic-336",
+    "text": "Everything has something worth seeing, and what is worth seeing can give delight.",
+    "source": "Su Shi · The Terrace of Detachment",
+    "url": "https://zh.wikisource.org/wiki/超然臺記"
+  },
+  {
+    "id": "classic-337",
+    "text": "A ridge from the front, a peak from the side. Each distance and height brings a new view.",
+    "source": "Su Shi · On the Wall at Xilin Temple",
+    "url": "https://zh.wikisource.org/wiki/題西林壁"
+  },
+  {
+    "id": "classic-338",
+    "text": "Even in plain cloth, a mind filled with poetry and books has a grace of its own.",
+    "source": "Su Shi · Farewell to Dong Chuan",
+    "url": "https://zh.wikisource.org/wiki/和董傳留別"
+  },
+  {
+    "id": "classic-339",
+    "text": "What are the traces of our lives like? A wild goose stepping on snow and mud.",
+    "source": "Su Shi · Remembering Mianchi with Ziyou",
+    "url": "https://zh.wikisource.org/wiki/和子由澠池懷舊"
+  },
+  {
+    "id": "classic-340",
+    "text": "May we live long and share this moon, a thousand miles apart.",
+    "source": "Su Shi · When Will the Moon Be Bright?",
+    "url": "https://zh.wikisource.org/wiki/水調歌頭_(明月幾時有)"
+  },
+  {
+    "id": "classic-341",
+    "text": "I look back at the windswept path. Homeward now, beyond both storm and sunshine.",
+    "source": "Su Shi · Caught in the Rain",
+    "url": "https://zh.wikisource.org/wiki/定風波_(蘇軾)"
+  },
+  {
+    "id": "classic-342",
+    "text": "Late at night the wind drops, the ripples fade. Let a little boat carry me away to rivers and seas.",
+    "source": "Su Shi · Night at the Eastern Slope",
+    "url": "https://zh.wikisource.org/wiki/宋詞三百首"
+  },
+  {
+    "id": "classic-343",
+    "text": "The great river flows east. Its waves have carried away the brilliant figures of ages past.",
+    "source": "Su Shi · Remembering Red Cliff",
+    "url": "https://zh.wikisource.org/wiki/念奴嬌_(蘇軾)"
+  },
+  {
+    "id": "classic-344",
+    "text": "One meeting in autumn wind and clear dew outshines countless meetings on earth.",
+    "source": "Qin Guan · The Magpie Bridge",
+    "url": "https://zh.wikisource.org/wiki/鵲橋仙_(秦觀)"
+  },
+  {
+    "id": "classic-345",
+    "text": "If love endures, must we be together every morning and evening?",
+    "source": "Qin Guan · The Magpie Bridge",
+    "url": "https://zh.wikisource.org/wiki/鵲橋仙_(秦觀)"
+  },
+  {
+    "id": "classic-346",
+    "text": "Blossoms drift light as dreams. Endless strands of rain are fine as sorrow.",
+    "source": "Qin Guan · A Faint Chill",
+    "url": "https://zh.wikisource.org/wiki/宋詞三百首"
+  },
+  {
+    "id": "classic-347",
+    "text": "Sun dries the rain on the leaves. One by one the wind lifts round lotus leaves above the water.",
+    "source": "Zhou Bangyan · Burning Incense",
+    "url": "https://zh.wikisource.org/wiki/蘇幕遮_(周邦彥)"
+  },
+  {
+    "id": "classic-348",
+    "text": "Clear dew runs at dawn. The paulownia puts out leaves. How I long to wander in spring.",
+    "source": "Li Qingzhao · Spring Thoughts",
+    "url": "https://zh.wikisource.org/wiki/宋詞三百首"
+  },
+  {
+    "id": "classic-349",
+    "text": "Can you see it? The leaves must be lush and the flowers few.",
+    "source": "Li Qingzhao · Last Night's Rain",
+    "url": "https://zh.wikisource.org/wiki/如夢令_(李清照)/如夢令_(昨夜雨疏風驟)"
+  },
+  {
+    "id": "classic-350",
+    "text": "The great bird soars on a vast wind. Do not stop, wind. Carry my little boat to the immortal isles.",
+    "source": "Li Qingzhao · A Dream at Sea",
+    "url": "https://zh.wikisource.org/wiki/漁家傲_(李清照)"
+  },
+  {
+    "id": "classic-351",
+    "text": "Who sends a letter through the clouds? Geese return in lines, and moonlight fills the western tower.",
+    "source": "Li Qingzhao · Autumn on a Bamboo Mat",
+    "url": "https://zh.wikisource.org/wiki/一剪梅_(李清照)"
+  },
+  {
+    "id": "classic-352",
+    "text": "I searched the crowd a thousand times. One glance back, and there you stood where the lights grew dim.",
+    "source": "Xin Qiji · Lantern Festival",
+    "url": "https://zh.wikisource.org/wiki/青玉案_(辛棄疾)"
+  },
+  {
+    "id": "classic-353",
+    "text": "Moonlight startles a magpie on a branch. A midnight breeze carries cicada song.",
+    "source": "Xin Qiji · A Night Walk through Huangsha",
+    "url": "https://zh.wikisource.org/wiki/西江月_(辛棄疾)"
+  },
+  {
+    "id": "classic-354",
+    "text": "Seven or eight stars far off in the sky, two or three drops of rain before the hills.",
+    "source": "Xin Qiji · A Night Walk through Huangsha",
+    "url": "https://zh.wikisource.org/wiki/西江月_(辛棄疾)"
+  },
+  {
+    "id": "classic-355",
+    "text": "How lovely the green hills look to me. I imagine they feel the same about me.",
+    "source": "Xin Qiji · A Toast to the Hills",
+    "url": "https://zh.wikisource.org/wiki/賀新郎_(辛棄疾)"
+  },
+  {
+    "id": "classic-356",
+    "text": "What we learn on paper takes us only so far. To know it fully, try it yourself.",
+    "source": "Lu You · Reading on a Winter Night",
+    "url": "https://zh.wikisource.org/wiki/冬夜讀書示子聿"
+  },
+  {
+    "id": "classic-357",
+    "text": "All night I hear spring rain from my little tower. Tomorrow they will sell apricot blossoms in the lane.",
+    "source": "Lu You · Spring Rain in Lin'an",
+    "url": "https://zh.wikisource.org/wiki/臨安春雨初霽"
+  },
+  {
+    "id": "classic-358",
+    "text": "Even fallen into mud and ground to dust, the plum blossom keeps its fragrance.",
+    "source": "Lu You · Ode to Plum Blossom",
+    "url": "https://zh.wikisource.org/wiki/宋詞三百首"
+  },
+  {
+    "id": "classic-359",
+    "text": "All that pushing once came to nothing. Today the boat moves freely in midstream.",
+    "source": "Zhu Xi · Reflections on Reading II",
+    "url": "https://zh.wikisource.org/wiki/觀書有感"
+  },
+  {
+    "id": "classic-360",
+    "text": "Plums turn gold, apricots grow plump. Wheat blooms white as snow and canola flowers thin.",
+    "source": "Fan Chengda · Fields Through the Seasons",
+    "url": "https://zh.wikisource.org/wiki/四時田園雜興"
+  },
+  {
+    "id": "classic-361",
+    "text": "Rime fills the air. Sky, clouds, hills and water are white from top to bottom.",
+    "source": "Zhang Dai · Snow at the Lake Pavilion",
+    "url": "https://zh.wikisource.org/wiki/湖心亭看雪"
+  },
+  {
+    "id": "classic-362",
+    "text": "The green hills remain. How many sunsets have turned them red?",
+    "source": "Yang Shen · The Yangtze Rolls East",
+    "url": "https://zh.wikisource.org/wiki/臨江仙_(滾滾長江東逝水)"
+  },
+  {
+    "id": "classic-363",
+    "text": "After a thousand blows it stands firm, whatever direction the wind may take.",
+    "source": "Zheng Xie · Bamboo and Rock",
+    "url": "https://zh.wikisource.org/wiki/竹石"
+  },
+  {
+    "id": "classic-364",
+    "text": "Every age brings new voices, each shaping poetry for centuries.",
+    "source": "Zhao Yi · On Poetry II",
+    "url": "https://zh.wikisource.org/wiki/論詩_(趙翼)"
+  },
+  {
+    "id": "classic-365",
+    "text": "Fallen petals still have tenderness. They turn to spring soil and nourish the flowers.",
+    "source": "Gong Zizhen · Poems of 1839 V",
+    "url": "https://zh.wikisource.org/wiki/己亥雜詩"
+  },
+  {
+    "id": "classic-366",
+    "text": "The children come home early from school and hurry to fly kites in the east wind.",
+    "source": "Gao Ding · Village Life",
+    "url": "https://zh.wikisource.org/wiki/村居_(高鼎)"
   }
 ]

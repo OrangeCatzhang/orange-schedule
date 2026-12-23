@@ -1,4 +1,4 @@
-const { _electron: electron } = require('playwright');
+const { _electron: electron } = require('./electron.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -85,14 +85,14 @@ async function getRestoredWidget(app) {
     await count(widget, '#pending-list [data-toggle]', 2);
     await count(widget, '#done-list [data-toggle]', 1);
     assert.equal((await state(main)).settings.widget.enabled, true);
-    await widget.screenshot({ path: path.join(output, 'widget-day.png') });
+    await electron.capture(app, widget, path.join(output, 'widget-day.png'));
     record('daily pending and completed lists');
 
     await widget.locator('button[data-mode=week]').click();
     await count(widget, '#pending-list [data-toggle]', 3);
     await count(widget, '#done-list [data-toggle]', 1);
     assert.equal((await state(main)).settings.widget.mode, 'week');
-    await widget.screenshot({ path: path.join(output, 'widget-week.png') });
+    await electron.capture(app, widget, path.join(output, 'widget-week.png'));
     record('Monday to Sunday week spanning New Year');
 
     await widget.locator('#widget-category').selectOption('study');
@@ -153,7 +153,10 @@ async function getRestoredWidget(app) {
     await widget.locator('#widget-date').fill('2026-12-28');
     await widget.locator('#widget-date').dispatchEvent('change');
     await count(widget, '#pending-list [data-toggle]', 2);
-    record('date navigation, today-following mode and chosen date');
+    assert.equal((await state(main)).settings.widget.anchor, null);
+    await widget.locator('#pin-date').click();
+    await widget.waitForFunction(() => document.querySelector('#pin-date').getAttribute('aria-pressed') === 'true');
+    record('date navigation, temporary browsing and explicit date pin');
 
     await widget.locator('#quick-form [name=title]').fill('便签直接添加的事项');
     await widget.locator('#quick-form [name=date]').fill('2026-12-28');
@@ -192,10 +195,10 @@ async function getRestoredWidget(app) {
     assert.deepEqual(persistedBounds, { x: 120, y: 100, width: 400, height: 650 });
     await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().find(item => item.webContents.getURL().endsWith('/index.html')).close());
     assert.equal((await windowInfo(app, '/index.html')).visible, false);
-    assert.equal((await windowInfo(app, '/widget.html')).visible, true);
+    assert.equal((await windowInfo(app, '/widget.html')).visible, !electron.background);
     await widget.locator('#widget-open-main').click();
-    assert.equal((await windowInfo(app, '/index.html')).visible, true);
-    record('closing main window leaves widget active and widget reopens main');
+    assert.equal((await windowInfo(app, '/index.html')).visible, !electron.background);
+    record(electron.background ? 'closing and reopening keeps both test windows hidden' : 'closing main window leaves widget active and widget reopens main');
 
     await app.close();
     app = null;

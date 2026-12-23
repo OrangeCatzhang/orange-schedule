@@ -20,7 +20,18 @@ The source code is hosted on GitHub. Windows installers are distributed publicly
 
 Run the downloaded installer, choose **English** or **简体中文**, then choose an installation location when prompted. End users do not need Node.js or build tools. The installer can create desktop and Start menu shortcuts, and the installed app can be configured to start with Windows.
 
-The current version is **1.4.0**. The installer does not yet use a commercial code-signing certificate, so Windows may show an unknown publisher warning. Check the download source and the SHA-256 checksum provided on the release page.
+The public download is **1.4.0**. The installer does not yet use a commercial code-signing certificate, so Windows may show an unknown publisher warning. Check the download source and the SHA-256 checksum provided on the release page.
+
+## New in the 1.8.0 source build
+
+The following features are available in version 1.8.0. For older installations, check for updates under **Settings & backup**.
+
+- **Important dates and desktop countdowns** help you track deadlines, milestones, birthdays and anniversaries. Choose multiple reminder days. The widget follows the system date unless you pin a date.
+- **Assistant** opens with **Ctrl+J**. Try “Schedule English class tomorrow at 3 pm”, then “Move it to 4 pm”. Review the draft before saving. Search across tasks and notes, reschedule, or explicitly select and confirm a batch of tasks to complete or delete.
+- **Weekly review** shows due tasks, progress, estimates and manually logged time. Reschedule unfinished tasks, save a report to your notebook or export Markdown.
+- **Poetry and quotations** are available under **Reminders**. Choose **Another quote** to read on without sending a notification or opening another window.
+
+These features work offline. For **AI scheduling and weekly summaries**, go to **Settings & backup → Model settings**. Select OpenAI (GPT), DeepSeek, Qwen (Beijing), Zhipu GLM or SiliconFlow, choose a model and paste an API key. Custom endpoints and local models are also supported. [Setup and privacy guide](docs/planning.en.md#choose-an-ai-model).
 
 ## Features
 
@@ -33,7 +44,7 @@ The current version is **1.4.0**. The installer does not yet use a commercial co
 - **Categories, search and rescheduling:** organize tasks into work, study and life categories, search titles and notes with Ctrl+K, and drag calendar tasks to change their date or time slot.
 - **Daily, weekday and weekly recurring tasks:** repeat daily or on weekdays (Monday–Friday) through a chosen end date, or repeat weekly for 4, 8 or 12 weeks. Edit each occurrence separately, or mark the selected occurrence and subsequent ones complete, restore them to the to-do list or delete them together.
 - **Scheduled reminders:** get reminders at the scheduled time or in advance through system notifications and a separate reminder window, with a 10-minute snooze and catch-up reminders after resuming.
-- **120 classical quotations and verses:** sourced Chinese quotations about learning, reflection, perseverance and the beauty of life. They appear in a random, non-repeating cycle that continues after restarting, and the reminder window lets you switch to another quotation.
+- **366 classical quotations and verses:** Chinese classics on nature, friendship, learning and reflection, in a non-repeating rotation that resumes after a restart.
 - **In-app update notices:** check GitHub for the latest stable release after startup and every six hours while running. Settings include manual checks, release notes and an installer download link. Automatic checks can be disabled.
 - **System tray and startup with Windows:** reminders continue in the background after the main window closes. The installed app can be set to start with Windows.
 - **Sticky note appearance and position:** choose from three color themes, control whether completed tasks are shown, move or resize the window, and retain its position, size and view settings.
@@ -108,13 +119,13 @@ Since 1.1.11, update checks first read a public version file in the repository a
 
 ### Classical Quotations in Reminders
 
-System notifications and reminder windows display the same quotation and its source. All selections come from classical Chinese sayings and poetry, including passages on learning and reflection from the *Analects*, perseverance from *Xunzi*, and perspective and calm from Tang and Song poetry. Chinese mode uses Simplified Chinese characters and modern punctuation. English mode displays this project’s English renderings of the Chinese originals, with translated source labels; links to the original texts are retained in the quotation catalog. These are not quotations from a published modern translation.
+Open **Reminders** to read a quotation even when there are no pending tasks. **Another quote** advances the selection without sending a notification, opening another window or changing a task. When a task is due, its Windows notification and reminder window share the same quotation.
 
-There are 120 quotations. None repeats before the current cycle is complete, and the first quotation of a new cycle differs from the previous one. The cycle position is stored locally and continues after restarting or switching languages. **Another quote** changes only the displayed text; it does not send another notification or alter the task.
+The 1.8.0 source build includes 366 selections, including the original 120. Each cycle uses every entry once, and the first entry of a new cycle differs from the last one shown. The rotation survives restarts. Changing language keeps the same selection. The [Chinese catalog](src/reminder-classics.json) links to the source texts. The [English catalog](src/reminder-classics.en.json) contains original English renderings prepared for this app.
 
-In **Settings & backup**, enable **Reminder window** and click **Send a test reminder** to preview it. See the [reminder quotation library](docs/reminder-copy.md) for the full collection and source references (in Chinese).
+To preview a scheduled alert, enable **Reminder window** in **Settings & backup** and choose **Send a test reminder**. You can also read the [complete English selection and original source links](docs/reminder-copy.en.md).
 
-![Orange Schedule reminder window with a classical quotation and source, another-quotation button, completion and snooze actions](docs/images/reminder-en.png)
+![Reminder window with a quotation, its source and task actions](docs/images/reminder-en.png)
 
 ### Operating Limitations
 
@@ -162,6 +173,8 @@ Version 1.1.12 uses consistent window and taskbar icons and separates developmen
 
 ## Data and Privacy
 
+AI is off by default in the 1.8.0 source build. After setup in **Settings & backup → Model settings**, the assistant sends your current message and local date only when you select **Use AI for this message**. AI reviews send only week boundaries and aggregate statistics by category. Automatic weekly summaries require separate consent. Choose a trusted provider as it may retain the content you send. The app saves model settings in `model-settings.json` with an OS-encrypted key. The file and key are excluded from JSON backups.
+
 The app was renamed from 周光 Weeklight to 橙子日程 (Orange Schedule) in 1.1.3. Public releases retain the original `weeklight` data directory, installation identity and JSON backup format. Upgrading from 1.1.2 in the same installation location preserves access to existing plans. The GitHub repository is now `orange-schedule`, and the old repository URL redirects automatically. Historical releases and backups under the old name remain available.
 
 By default, the app uses Electron's application data directory for the current user, usually `%APPDATA%\weeklight` on Windows. View or open the actual path from **Settings & backup**. Plans are stored in `plans.json`; the previous saved copy is `plans.json.bak`. App upgrades normally retain this directory. Export a backup before uninstalling or moving to another computer.
@@ -190,30 +203,36 @@ npm start
 ```powershell
 npm test
 npm run test:widget
-npm run test:layer
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1
 npm run test:packaged
-npm run test:startup
 npm run test:reminder
 npm run test:list
 npm run test:daily
 npm run test:weekdays
 npm run test:series
 npm run test:updates
-npm run test:branding
 npm run test:language
 npm run test:month
 npm run test:knowledge
+npm run test:dates
+npm run test:assistant
+npm run test:models
+npm run test:review
+npm run test:ui
 ```
 
-Desktop tests require an interactive Windows desktop and use isolated test data. Build artifacts are written to `outputs/weeklight-1.4.0/`: `OrangeSchedule-Setup-1.4.0.exe` is the installer, and `win-unpacked/橙子日程.exe` can run directly if the entire `win-unpacked` folder is retained.
+Routine Windows UI tests use isolated profiles, keep the main window, widget and alerts hidden, and check for unexpected window displays or focus changes. The current source builds to `outputs/weeklight-1.8.0/`. Run `OrangeSchedule-Setup-1.8.0.exe` to install the app or start `win-unpacked/橙子日程.exe` directly with the entire `win-unpacked` folder in place.
 
-`npm run test:ui` provides additional main-calendar regression checks. The optional `scripts/prepare-runtime.cjs` prepares Electron for offline use and requires Python and an official Electron ZIP with a matching checksum. It is not needed for a normal `npm ci` installation.
+Native window layering, taskbar branding and startup tests require an interactive Windows desktop and may show windows. To opt in, set `$env:WEEKLIGHT_VISIBLE_TESTS='1'` in a separate PowerShell session and run `npm run test:layer`, `npm run test:branding` or `npm run test:startup`. Close that session to restore the default.
+
+The optional `scripts/prepare-runtime.cjs` prepares Electron for offline use and requires Python and an official Electron ZIP with a matching checksum. It is not needed for a normal `npm ci` installation.
 
 ## Project Structure
 
+- `src/ai-providers.js`, `src/model-settings.js`, `src/ai-service.cjs` handle provider presets, model selection, local credentials and connection tests.
+- `src/assistant*`, `src/important-*`, `src/weekly-*` implement the assistant, important dates and weekly reviews.
 - `src/main.cjs`: desktop windows, tray, data and reminders.
-- `src/reminder-copy.cjs`, `src/reminder-*.json`: 120 reminder quotations and their persistent rotation.
+- `src/reminder-copy.cjs`, `src/reminder-*.json`: 366 reminder quotations and their persistent rotation.
 - `src/core.cjs`, `src/task-series.cjs`, `src/data-path.cjs`: plan validation, recurrence groups, batch actions and data directory handling.
 - `src/task-dates.js`: shared date-range, calendar-day and rescheduling rules for the main calendar, desktop notes and data layer.
 - `src/task-actions.*`: shared action-scope selection for the three window types.

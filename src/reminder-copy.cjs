@@ -14,7 +14,8 @@ function normalizeRotation(raw){
 function getCurrentMessage(raw,language='zh-CN'){const message=byId.get(raw?.currentId)||messages[0];return language==='en'?englishById.get(message.id)||message:message;}
 function advanceMessage(raw,chooseIndex=randomInt){
   let {seen,currentId}=normalizeRotation(raw);
-  let available=messages.filter(message=>!seen.includes(message.id));
+  const used=new Set(seen);
+  let available=messages.filter(message=>!used.has(message.id));
   if(!available.length){
     seen=[];
     available=messages.filter(message=>message.id!==currentId);
@@ -24,4 +25,11 @@ function advanceMessage(raw,chooseIndex=randomInt){
   const message=available[index];
   return {message,rotation:{seen:[...seen,message.id],currentId:message.id}};
 }
-module.exports={messages,normalizeRotation,getCurrentMessage,advanceMessage};
+// Before the first reminder, the inbox displays the first classic as a preview.
+// Count it as read only when the user explicitly asks for another one.
+function nextFromPreview(raw,chooseIndex=randomInt){
+  const rotation=normalizeRotation(raw);
+  if(!rotation.currentId)rotation.currentId=getCurrentMessage(rotation).id;
+  return advanceMessage(rotation,chooseIndex);
+}
+module.exports={messages,normalizeRotation,getCurrentMessage,advanceMessage,nextFromPreview};

@@ -5,6 +5,9 @@ const {validateSeriesTasks}=require('./task-series.cjs');
 const {normalizeLanguage}=require('./i18n.js');
 const {isDateKey,shiftTaskDates}=require('./task-dates.js');
 const {readKnowledge,mergeKnowledge}=require('./knowledge-model.cjs');
+const {readDates,mergeDates,sameSchedule}=require('./important-store.cjs');
+const {readEvents,mergeEvents}=require('./task-activity.cjs');
+const {readArchives,mergeArchives}=require('./weekly-review.js');
 const MAX_BACKUP_BYTES=256*1024*1024;
 const CATEGORIES = ['work','study','life'];
 function dateKey(d) { return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-'); }
@@ -26,6 +29,13 @@ function cleanTask(input, existing) {
   if (!CATEGORIES.includes(input.category)) throw new Error('请选择有效分类');
   const task={id:existing?.id||crypto.randomUUID(),title,date:input.date,time:input.time,duration,reminder,category:input.category,priority:input.priority==='high'?'high':'normal',notes:String(input.notes||'').slice(0,5000),done:!!input.done,createdAt:existing?(Number.isFinite(existing.createdAt)&&existing.createdAt>0?existing.createdAt:0):Date.now(),updatedAt:Date.now()};
   if(endDate>input.date)task.endDate=endDate;
+  if(task.done&&existing?.done&&Number.isSafeInteger(existing.completedAt)&&existing.completedAt>0)task.completedAt=existing.completedAt;
+  const actual=input.actualMinutes===undefined?existing?.actualMinutes:input.actualMinutes;
+  if(actual!==undefined&&actual!==null&&actual!==''){
+    const minutes=Number(actual);
+    if(!Number.isSafeInteger(minutes)||minutes<0||minutes>1000000)throw Error('实际用时须为 0–1000000 分钟');
+    task.actualMinutes=minutes;
+  }
   if (existing && existing.date===task.date && existing.time===task.time && existing.reminder===task.reminder) {
     task.notifiedAt=existing.notifiedAt||null; task.snoozeUntil=existing.snoozeUntil||null;
   }
@@ -39,21 +49,21 @@ function makeSeries(task, repeat=1) {
   let count=repeat,step=7,weekdays=false;
   const start=Date.parse(task.date+'T00:00:00Z');
   if(repeat&&typeof repeat==='object'){
-    if(Array.isArray(repeat)||!['daily','weekdays'].includes(repeat.frequency))throw new Error('重复设置不正确');
+    if(Array.isArray(repeat)||!['daily','weekdays','weekly'].includes(repeat.frequency))throw new Error('重复设置不正确');
     const until=repeat.until;
     if(typeof until!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(until)||dateKey(new Date(until+'T12:00:00'))!==until)throw new Error('请选择有效的重复结束日期');
     if(until<task.date)throw new Error('重复结束日期不能早于开始日期');
     const days=(Date.parse(until+'T00:00:00Z')-start)/86400000+1;
     weekdays=repeat.frequency==='weekdays';
-    count=days;
+    step=repeat.frequency==='weekly'?7:1;
+    count=Math.ceil(days/step);
     if(weekdays){
       count=Math.floor(days/7)*5;
       const firstDay=new Date(start).getUTCDay();
       for(let i=0;i<days%7;i++)if((firstDay+i)%7!==0&&(firstDay+i)%7!==6)count++;
       if(count===0)throw new Error('所选日期范围内没有工作日，请调整日期');
     }
-    if(!Number.isInteger(count)||count<1||count>10000)throw new Error((weekdays?'工作日':'每日')+'重复最多生成 10000 项，请缩短日期范围');
-    step=1;
+    if(!Number.isInteger(count)||count<1||count>10000)throw new Error((weekdays?'工作日':step===7?'每周':'每日')+'重复最多生成 10000 项，请缩短日期范围');
   }else if(![1,4,8,12].includes(count))throw new Error('重复次数不正确');
   const seriesId=repeat===1?null:crypto.randomUUID();
   const result=[];
@@ -78,7 +88,15 @@ function validateState(raw) {
     return c;
   });
   validateSeriesTasks(tasks);
-  return {version:1,tasks,...readKnowledge(raw,tasks),settings:{language:normalizeLanguage(raw.settings?.language),sound:raw.settings?.sound!==false,popup:raw.settings?.popup!==false,checkUpdates:raw.settings?.checkUpdates!==false,widget:normalizePrefs(raw.settings?.widget),reminderRotation:normalizeRotation(raw.settings?.reminderRotation)},history:Array.isArray(raw.history)?raw.history.filter(e=>e&&typeof e.id==='string'&&typeof e.taskId==='string'&&Number.isFinite(e.at)).slice(-300):[]};
+  const knowledge=readKnowledge(raw,tasks);
+  const importantDates=readDates(raw.importantDates,{tasks,projects:knowledge.projects});
+  const dateIds=new Set(importantDates.map(item=>item.id));
+  const history=Array.isArray(raw.history)?raw.history.filter(entry=>{
+    if(!entry||typeof entry.id!=='string'||!Number.isFinite(entry.at))return false;
+    if(entry.importantDateId===undefined)return typeof entry.taskId==='string';
+    return dateIds.has(entry.importantDateId)&&isDateKey(entry.occurrence)&&entry.taskId===undefined;
+  }).slice(-300):[];
+  return {version:1,tasks,...knowledge,importantDates,taskEvents:readEvents(raw.taskEvents),weeklyReviews:readArchives(raw.weeklyReviews),settings:{language:normalizeLanguage(raw.settings?.language),sound:raw.settings?.sound!==false,popup:raw.settings?.popup!==false,checkUpdates:raw.settings?.checkUpdates!==false,widget:normalizePrefs(raw.settings?.widget),reminderRotation:normalizeRotation(raw.settings?.reminderRotation)},history};
 }
 function serializeState(state) {
   const json=JSON.stringify(state,null,2);
@@ -96,6 +114,10 @@ function mergeBackup(state,incoming,choice) {
   const tasks=[...tasksById.values()];
   validateSeriesTasks(tasks);
   const knowledge=mergeKnowledge(state,incoming,choice);
-  return {...state,tasks,...knowledge};
+  const importantDates=mergeDates(state,incoming,choice);
+  const existingDates=new Map(state.importantDates.map(item=>[item.id,item]));
+  const changed=new Set(importantDates.filter(item=>existingDates.has(item.id)&&!sameSchedule(item,existingDates.get(item.id))).map(item=>item.id));
+  const history=state.history.filter(entry=>!changed.has(entry.importantDateId));
+  return {...state,tasks,...knowledge,importantDates,history,taskEvents:mergeEvents(state.taskEvents,incoming.taskEvents),weeklyReviews:mergeArchives(state.weeklyReviews,incoming.weeklyReviews)};
 }
 module.exports={dateKey,at,cleanTask,dueTasks,makeSeries,validateState,MAX_BACKUP_BYTES,serializeState,mergeBackup};

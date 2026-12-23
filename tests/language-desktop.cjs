@@ -1,4 +1,5 @@
-const { _electron: electron } = require('playwright');
+const { messages } = require('../src/reminder-copy.cjs');
+const { _electron: electron } = require('./electron.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -28,7 +29,7 @@ async function pageFor(suffix, selector) {
   }
   throw new Error('Missing language-test window: ' + suffix);
 }
-async function launch() {
+async function launch(readySelector = '.month-grid') {
   app = await electron.launch(process.env.WEEKLIGHT_EXECUTABLE
     ? { executablePath: path.resolve(process.env.WEEKLIGHT_EXECUTABLE), args: guards, env }
     : { args: [root, ...guards], env });
@@ -42,7 +43,7 @@ async function launch() {
   });
   app.on('window', track);
   await app.context().route(/^https?:\/\//, route => route.abort());
-  const main = await pageFor('/index.html', '.month-grid');
+  const main = await pageFor('/index.html', readySelector);
   assert.equal(path.resolve((await readState(main)).dataDir), dataDir);
   return main;
 }
@@ -92,7 +93,7 @@ async function cleanup() {
 (async () => {
   await fs.mkdir(output, { recursive: true }); await fs.mkdir(dataDir, { recursive: true });
   await fs.writeFile(path.join(dataDir, 'plans.json'), JSON.stringify({ version: 1, tasks: seedTasks,
-    settings: { language: 'zh-CN', sound: false, popup: true, checkUpdates: false, widget: { enabled: false, anchor: date, onTop: false } },
+    settings: { language: 'zh-CN', sound: false, popup: true, checkUpdates: false, widget: { enabled: false, anchor: date, datePinned: true, onTop: false } },
     history: [{ id: 'language-history', taskId: seedTasks[0].id, at: 1700000000000, dismissed: false }] }), 'utf8');
   let failure, version;
   try {
@@ -105,7 +106,7 @@ async function cleanup() {
     await main.evaluate(() => window.weeklight.openWidget()); let widget = await pageFor('/widget.html', '#widget-title');
     await main.evaluate(() => window.weeklight.testReminder()); let reminder = await pageFor('/reminder.html', '#quote-text[data-id]');
     for (const page of [main, widget, reminder]) { assert.equal(await page.locator('html').getAttribute('lang'), 'en'); await expectNoUntranslatedText(page); }
-    assert.equal(await reminder.locator('#quote-count').innerText(), '120 quotes');
+    assert.equal(await reminder.locator('#quote-count').innerText(), messages.length + ' quotes');
     assert(/[A-Za-z]/.test(await reminder.locator('#quote-text').innerText()));
     checks.push('Saved language setting updates main calendar, widget, reminder, update copy, and quotes');
 
@@ -118,7 +119,7 @@ async function cleanup() {
     assert(reminderLayout.listHeight > 60); assert(reminderLayout.footerBottom <= reminderLayout.height + 1);
     let minimumQuoteSpace = { listHeight: Infinity };
     const quoteIds = new Set([await reminder.locator('#quote-text').getAttribute('data-id')]);
-    for (let i = 0; i < 120; i++) {
+    for (let i = 0; i < messages.length; i++) {
       const next = await reminder.evaluate(() => window.weeklight.nextReminderMessage());
       await reminder.waitForFunction(id => document.querySelector('#quote-text').dataset.id === id, next.reminderMessage.id);
       const measured = await reminder.evaluate(() => ({ id: document.querySelector('#quote-text').dataset.id,
@@ -128,14 +129,14 @@ async function cleanup() {
       assert(measured.listHeight > 60, 'Long English quote must leave room for task actions: ' + measured.id);
       assert(measured.footerBottom <= measured.height + 1); quoteIds.add(measured.id);
     }
-    assert.equal(quoteIds.size, 120);
+    assert.equal(quoteIds.size, messages.length);
     geometry.push({ name: 'English quote catalog at 400×440', uniqueQuotes: quoteIds.size, minimumQuoteSpace });
     const widgetLayout = await widget.evaluate(() => ({ listHeight: document.querySelector('.task-scroll').getBoundingClientRect().height,
       footerBottom: document.querySelector('.widget-footer').getBoundingClientRect().bottom, height: innerHeight }));
     assert(widgetLayout.listHeight > 10); assert(widgetLayout.footerBottom <= widgetLayout.height + 1);
-    await main.screenshot({ path: path.join(output, 'language-calendar-minimum-en.png') });
-    await widget.screenshot({ path: path.join(output, 'language-widget-minimum-en.png') });
-    await reminder.screenshot({ path: path.join(output, 'language-reminder-minimum-en.png') });
+    await electron.capture(app, main, path.join(output, 'language-calendar-minimum-en.png'));
+    await electron.capture(app, widget, path.join(output, 'language-widget-minimum-en.png'));
+    await electron.capture(app, reminder, path.join(output, 'language-reminder-minimum-en.png'));
     checks.push('English labels fit 1050px calendar, 340px widget, and 400px reminder minimum sizes');
 
     await main.locator('.new-button').click(); await main.locator('#task-form [name=title]').fill(originalTitle);
@@ -145,7 +146,7 @@ async function cleanup() {
     await main.locator('#task-form [name=title]').focus(); await main.locator('#task-form [name=title]').evaluate(input => input.setSelectionRange(2, 7));
     const draft = await editorDraft(main);
     await switchLanguage(widget, 'zh-CN', [main, widget, reminder]); assert.deepEqual(await editorDraft(main), draft);
-    assert.equal(await main.locator('#editor-title').innerText(), '新建计划'); assert.equal(await reminder.locator('#quote-count').innerText(), '120 条名句');
+    assert.equal(await main.locator('#editor-title').innerText(), '新建计划'); assert.equal(await reminder.locator('#quote-count').innerText(), messages.length + ' 条名句');
     await switchLanguage(widget, 'en', [main, widget, reminder]); assert.deepEqual(await editorDraft(main), draft);
     assert.equal(await main.locator('#editor-title').innerText(), 'New task');
     await main.locator('#editor .close-dialog').first().click();
@@ -195,7 +196,7 @@ async function cleanup() {
     assert.deepEqual(originalDetails(state.tasks.filter(task => task.id.startsWith('language-series-'))), originalDetails(seedTasks));
     checks.push('English validation and newly loaded samples are translated; existing Chinese task data is unchanged');
 
-    const rotation = state.settings.reminderRotation; await closeSession(); main = await launch();
+    const rotation = state.settings.reminderRotation; await closeSession(); main = await launch('.list-view');
     assert.equal((await readState(main)).settings.language, 'en'); assert.equal(await main.locator('#page-title').innerText(), 'Calendar');
     assert.deepEqual((await readState(main)).settings.reminderRotation, rotation);
     widget = await pageFor('/widget.html', '#widget-title'); assert.equal(await widget.locator('html').getAttribute('lang'), 'en');

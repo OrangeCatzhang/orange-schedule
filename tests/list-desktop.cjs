@@ -1,4 +1,4 @@
-const { _electron: electron } = require('playwright');
+const { _electron: electron } = require('./electron.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -28,10 +28,10 @@ const taskDetails = tasks => tasks.map(task => ({
   done: task.done, priority: task.priority, notes: task.notes, createdAt: task.createdAt
 })).sort((a, b) => a.id.localeCompare(b.id));
 
-async function mainWindow(app) {
+async function mainWindow(app, readySelector = '.month-grid') {
   const page = await app.firstWindow();
   page.on('pageerror', error => errors.push(error.message));
-  await page.waitForSelector('.month-grid');
+  await page.waitForSelector(readySelector);
   assert.equal(path.resolve((await readState(page)).dataDir), dataDir, 'Application must use isolated test data');
   return page;
 }
@@ -162,14 +162,14 @@ async function cleanTestData() {
     assert.equal(state.tasks.filter(task => task.done).length, 2);
     for (const status of ['todo', 'done', 'all']) await selectStatus(page, status, state.tasks);
     checks.push('pending, completed and all filters show the expected four, two and six tasks');
-    await page.screenshot({ path: path.join(output, 'list-same-day.png'), fullPage: true });
+    await electron.capture(app, page, path.join(output, 'list-same-day.png'));
     const savedTasks = taskDetails(state.tasks);
     assert.deepEqual(state.history, [], 'Synthetic test tasks must not generate reminders');
     await app.close();
     app = null;
 
     app = await launch();
-    page = await mainWindow(app);
+    page = await mainWindow(app, '.list-view');
     state = await readState(page);
     assert.deepEqual(taskDetails(state.tasks), savedTasks, 'Restart must preserve every task and completion state');
     assert.deepEqual(state.history, []);

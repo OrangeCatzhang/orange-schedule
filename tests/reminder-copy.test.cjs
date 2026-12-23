@@ -16,8 +16,8 @@ function freezeDeep(value) {
 }
 
 // These checks validate the catalogue and rotation contract, not the literary attribution.
-test('reminder catalogue has at least 100 distinct messages with usable display fields', () => {
-  assert.ok(messages.length >= 100, `Only ${messages.length} reminder messages are available`);
+test('reminder catalogue has at least 366 distinct messages with usable display fields', () => {
+  assert.ok(messages.length >= 366, `Only ${messages.length} reminder messages are available`);
   assert.equal(new Set(catalogueIds).size, messages.length, 'Message IDs must be unique');
   assert.equal(new Set(messages.map(message => message.text.trim())).size, messages.length, 'Message text must be unique');
   for (const message of messages) {
@@ -32,6 +32,36 @@ test('reminder catalogue has at least 100 distinct messages with usable display 
       const url = new URL(message.url);
       assert.ok(['http:', 'https:'].includes(url.protocol), `${message.id}: invalid source link`);
     }
+  }
+});
+
+test('manual browsing never repeats the preview or starts another cycle on upgrade', () => {
+  const {nextFromPreview}=require('../src/reminder-copy.cjs');
+  const preview=getCurrentMessage();
+  const next=nextFromPreview(undefined,()=>0);
+  assert.notEqual(next.message.id,preview.id);
+  assert.deepEqual(next.rotation.seen,[preview.id,next.message.id]);
+  const oldIds=Array.from({length:120},(_,i)=>'classic-'+String(i+1).padStart(3,'0'));
+  const saved=freezeDeep({seen:oldIds,currentId:'classic-120'});
+  const resumed=nextFromPreview(saved,()=>0);
+  assert.equal(resumed.message.id,'classic-121');
+  assert.deepEqual(resumed.rotation.seen,[...oldIds,'classic-121']);
+  assert.equal(getCurrentMessage(saved).id,'classic-120');
+});
+
+test('new poetry has linked sources, unique lines and matching English credits', () => {
+  const en=require('../src/reminder-classics.en.json');
+  const texts=new Set();
+  for(const [i,item] of messages.entries()){
+    const line=item.text.replace(/[^\p{L}]/gu,'');
+    assert(!texts.has(line),item.id);
+    texts.add(line);
+    if(i<120)continue;
+    assert.equal(item.id,'classic-'+String(i+1).padStart(3,'0'));
+    assert.match(item.url,/^https:\/\/zh\.wikisource\.org\/wiki\//);
+    assert.match(item.source,/^(.+《.+》|《.+·.+》)$/);
+    assert.equal(en[i].url,item.url);
+    assert.match(en[i].source,/ · /);
   }
 });
 
@@ -184,4 +214,15 @@ test('upgrading the original-copy catalogue keeps classic progress and discards 
   assert.ok(next.message.url);
   const classicCurrent = normalizeRotation({ seen: ['original-001'], currentId: 'classic-020' });
   assert.deepEqual(classicCurrent, { seen: ['classic-020'], currentId: 'classic-020' });
+});
+
+test('published quote tables remain synchronized with both app languages', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const {catalog} = require('../scripts/write-reminder-docs.cjs');
+  for(const [language,name] of [['zh-CN','reminder-copy.md'],['en','reminder-copy.en.md']]){
+    const source=fs.readFileSync(path.join(__dirname,'../docs',name),'utf8').replaceAll('\r\n','\n');
+    assert(source===catalog(language),'Refresh '+name+' with node scripts/write-reminder-docs.cjs');
+    assert.equal((source.match(/^\| \d+ \|/gm)||[]).length,messages.length);
+  }
 });

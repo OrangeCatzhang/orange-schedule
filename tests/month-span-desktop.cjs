@@ -1,4 +1,4 @@
-const { _electron: electron } = require('playwright');
+const { _electron: electron } = require('./electron.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -38,10 +38,6 @@ async function launch() {
     await new Promise(resolve => setTimeout(resolve, 40));
   }
   assert(page, 'Main window must exist');
-  const mainWindow = await app.browserWindow(page);
-  // Playwright checks element stability across animation frames. Electron can
-  // suspend these frames after a window is hidden following a screen capture.
-  await mainWindow.evaluate(window => window.showInactive());
   page.on('pageerror', error => errors.push(error.message));
   await page.waitForSelector('#calendar > *', { state: 'attached' });
   assert.equal(path.resolve((await readState()).dataDir), dataDir);
@@ -239,7 +235,7 @@ async function cleanup() {
     widget.on('pageerror', error => errors.push(error.message));
     await widget.waitForSelector('#pending-list [data-edit="' + project.id + '"]');
     const widgetWindow = await app.browserWindow(widget);
-    await widgetWindow.evaluate(window => { window.setSize(340, 380); window.showInactive(); });
+    await widgetWindow.evaluate(window => { window.setSize(340, 380); });
     assert.equal(await widget.locator('[data-edit="' + project.id + '"]').count(), 1);
     assert.equal(await widget.locator('[data-edit="' + project.id + '"] .task-span').innerText(), 'Nov 16 — Nov 30 · 15 days total');
     await widget.locator('[data-mode=week]').click();

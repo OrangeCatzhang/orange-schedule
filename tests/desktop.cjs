@@ -1,25 +1,31 @@
-const {_electron:electron}=require('playwright');const assert=require('node:assert/strict');const fs=require('node:fs/promises');const path=require('node:path');
+const {_electron:electron}=require('./electron.cjs');const assert=require('node:assert/strict');const fs=require('node:fs/promises');const path=require('node:path');
 const root=path.resolve(__dirname,'..'), dataDir=path.join(root,'_work','ui-test-'+Date.now()),output=path.join(root,'outputs','verification');
 const env={...process.env,WEEKLIGHT_DATA_DIR:dataDir};delete env.ELECTRON_RUN_AS_NODE;
+async function launch(){
+ const instance=await electron.launch({args:[root,'--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND','--proxy-server=http://127.0.0.1:9'],env});
+ await instance.evaluate(({Notification,net})=>{Notification.isSupported=()=>false;net.fetch=()=>{throw Error('External network disabled for test');};});
+ return instance;
+}
 (async()=>{await fs.mkdir(output,{recursive:true});let app;
 try{
- app=await electron.launch({args:[root],env});const page=await app.firstWindow();await page.waitForSelector('.month-grid');
+ app=await launch();const page=await app.firstWindow();await page.waitForSelector('.month-grid');
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.locator('[data-mode=four]').click();assert.equal(await page.locator('.day-cell').count(),28);
  await page.locator('.new-button').click();await page.locator('[name=title]').fill('UI 验证：阶段规划');
  await page.locator('[name=date]').fill('2026-12-28');await page.locator('[name=time]').fill('10:00');
  await page.locator('[name=reminder]').selectOption('-1');await page.locator('[name=repeat]').selectOption('4');
- await page.locator('[type=submit]').click();await page.waitForFunction(()=>!document.querySelector('#editor').open);
+ await page.locator('#task-form [type=submit]').click();await page.waitForFunction(()=>!document.querySelector('#editor').open);
  let s=await page.evaluate(()=>window.weeklight.get());assert.equal(s.tasks.length,4);assert.equal(s.tasks[3].date,'2027-01-18');
  await page.locator('#settings-button').click();await page.locator('#load-samples').click();await page.waitForFunction(()=>!document.querySelector('#settings-dialog').open);
- await page.waitForTimeout(500);await page.screenshot({path:path.join(output,'weeklight-four-weeks.png'),fullPage:true});
+ await page.waitForTimeout(500);await electron.capture(app, page, path.join(output,'weeklight-four-weeks.png'));
  // Edit a sample through UI.
- await page.locator('.event').first().click();await page.locator('[name=title]').fill('修改后的计划');await page.locator('[type=submit]').click();await page.waitForFunction(()=>!document.querySelector('#editor').open);
+ await page.locator('.event').first().click();await page.locator('[name=title]').fill('修改后的计划');await page.locator('#task-form [type=submit]').click();await page.waitForFunction(()=>!document.querySelector('#editor').open);
  s=await page.evaluate(()=>window.weeklight.get());assert(s.tasks.some(t=>t.title==='修改后的计划'));
  // Drag a task onto another day.
- const movingId=await page.locator('.event').first().getAttribute('data-task');const target=page.locator('.day-cell').nth(5);const targetDate=await target.getAttribute('data-date');await page.locator('.event').first().dragTo(target);
- await page.waitForTimeout(200);assert.equal((await page.evaluate(()=>window.weeklight.get())).tasks.find(t=>t.id===movingId).date,targetDate);
- await page.locator('[data-mode=week]').click();assert.equal(await page.locator('.hour-cell').count(),168);await page.screenshot({path:path.join(output,'weeklight-week.png'),fullPage:true});
+ const movingId=await page.locator('.event').first().getAttribute('data-task');const target=page.locator('.day-cell').nth(5);const targetDate=await target.getAttribute('data-date');await page.locator('.event').first().dragTo(target,{targetPosition:{x:5,y:5}});
+ await page.waitForFunction(async ({id,date})=>(await window.weeklight.get()).tasks.find(t=>t.id===id).date===date,{id:movingId,date:targetDate},{timeout:6000});
+ assert.equal((await page.evaluate(()=>window.weeklight.get())).tasks.find(t=>t.id===movingId).date,targetDate);
+ await page.locator('[data-mode=week]').click();assert.equal(await page.locator('.hour-cell').count(),168);await electron.capture(app, page, path.join(output,'weeklight-week.png'));
  await page.locator('[data-mode=list]').click();await page.locator('.list-view [data-toggle]').first().click();
  s=await page.evaluate(()=>window.weeklight.get());assert(s.tasks.some(t=>t.done));
  await page.locator('#search-button').click();await page.locator('#search').fill('不存在的搜索文本');assert.equal(await page.locator('.list-view .task-row').count(),0);await page.locator('#clear-search').click();
@@ -43,10 +49,10 @@ try{
  const rejected=await page.evaluate(()=>window.weeklight.importData().then(()=>false).catch(()=>true));assert.equal(rejected,true);
  assert.equal((await page.evaluate(()=>window.weeklight.get())).tasks.length,before);
  await app.close();app=null;
- app=await electron.launch({args:[root],env});const page2=await app.firstWindow();await page2.waitForSelector('.month-grid');s=await page2.evaluate(()=>window.weeklight.get());assert.equal(s.tasks.length,before);assert(s.tasks.find(t=>t.id===reminderTask.id).snoozeUntil);
+ app=await launch();const page2=await app.firstWindow();await page2.waitForSelector('.list-view');await page2.locator('[data-mode=four]').click();s=await page2.evaluate(()=>window.weeklight.get());assert.equal(s.tasks.length,before);assert(s.tasks.find(t=>t.id===reminderTask.id).snoozeUntil);
  // Delete via confirmation.
  await page2.locator('.event').first().click();await page2.locator('#delete-task').click();await page2.locator('#task-action-confirm').click();await page2.waitForFunction(()=>!document.querySelector('#editor').open);s=await page2.evaluate(()=>window.weeklight.get());assert.equal(s.tasks.length,before-1);
- await page2.setViewportSize({width:1050,height:720});await page2.screenshot({path:path.join(output,'weeklight-compact.png'),fullPage:true});
+ await page2.setViewportSize({width:1050,height:720});await electron.capture(app, page2, path.join(output,'weeklight-compact.png'));
  assert.deepEqual(errors,[]);const result={passed:true,checks:['28 day calendar','form save and weekly repeat across year','sample data','edit','drag reschedule','168 hourly cells','complete task','search','real background scheduler','snooze persistence','close to tray','restart recovery','delete confirmation','1050 px layout','export backup','merge import','invalid import rollback','independent reminder window'],tasksPersisted:s.tasks.length};await fs.writeFile(path.join(output,'desktop-tests.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));
 }finally{if(app)await app.close();await fs.rm(dataDir,{recursive:true,force:true});}
 })().catch(e=>{console.error(e);process.exitCode=1;});
