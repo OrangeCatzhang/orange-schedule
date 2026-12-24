@@ -1,15 +1,15 @@
 {
-  "tag_name": "v1.9.0",
+  "tag_name": "v1.9.1",
   "draft": false,
   "prerelease": false,
-  "published_at": "2026-12-23T06:12:02.000Z",
-  "body": "## 橙子日程 1.9.0\n\n在「每周回顾 → AI 总结」中，可以针对一周的实际安排提问。例如，“下周一我只有 90 分钟，哪些未完成的计划最值得先做？请说明理由和第一步。”\n\n- **自己选内容**　按需附上计划名称、分类与用时、备注、项目名、关联笔记或所选周新建的笔记。笔记包含标题与正文，已存周报不参与。\n- **发送前核对**　可以逐条移除明细、查看将发送的数据。长内容可能被截短，预览会提示。确认前若所选内容或模型发生变化，应用会要求重新核对。\n- **按问题生成建议**　可以直接提问，或选择「排优先级」「找出卡点」「调整用时」。模型会根据记录给出行动建议，日程不会自动更改。\n\n每次打开时默认只发送周次和汇总数字。自动周报仅使用汇总统计。请在确认前检查敏感内容，服务商可能保留请求并按用量计费。[图文使用指南](https://github.com/OrangeCatzhang/orange-schedule/blob/v1.9.0/docs/planning.md)\n\n**Windows 10 / 11 x64**　下载附件 **OrangeSchedule-Setup-1.9.0.exe**。升级前请保存编辑内容，建议导出备份，从托盘退出旧版后安装到原位置。安装包未签名，Windows 可能提示“未知发布者”。可用 SHA256SUMS.txt 核对下载文件。\n\n## Orange Schedule 1.9.0\n\nIn **Weekly review → AI summary**, ask a question about your week. For example, “I have 90 minutes on Monday. Which unfinished tasks should I start with, and why?”\n\n- **Choose the details** to include. Select task titles, categories and time, descriptions, project names, linked notes or notes created during the week. Notes include their titles and text. Saved weekly reports are excluded.\n- **Preview and remove items** before sending. The preview flags long or omitted entries. If your data or model changes, review the selection again.\n- **Get actionable advice** on priorities, blockers and time estimates. The model suggests next steps without editing your calendar.\n\nSelections apply once. Reviews default to dates and totals. Automatic summaries always use aggregate statistics. Check the preview for sensitive content. Providers may store requests and charge for usage. [Illustrated guide](https://github.com/OrangeCatzhang/orange-schedule/blob/v1.9.0/docs/planning.en.md)\n\nDownload **OrangeSchedule-Setup-1.9.0.exe** for Windows 10 or 11 x64. Save edits, export a backup, quit from the tray and install in the same location. The installer is unsigned. Windows may show an unknown publisher warning. Use SHA256SUMS.txt to verify your download.",
+  "published_at": "2026-12-24T01:25:25.000Z",
+  "body": "## 橙子日程 1.9.1\n\n新建或编辑计划时，在「预计投入时间」里可以直接选 **45 分钟**。选项位于「30 分钟」和「1 小时」之间。新计划仍默认 1 小时，已有计划的时长和提醒设置保持不变。\n\n**Windows 10 / 11 x64**　下载 **OrangeSchedule-Setup-1.9.1.exe**。升级前请保存编辑内容，从系统托盘退出旧版，再安装到原位置。安装包未签名，Windows 可能提示“未知发布者”。可用 SHA256SUMS.txt 核对安装包。\n\n## Orange Schedule 1.9.1\n\nWhen creating or editing a task, you can now choose **45 minutes** under **Estimated effort**, between 30 minutes and 1 hour. New tasks still default to 1 hour. Existing task durations and reminders stay the same.\n\nDownload **OrangeSchedule-Setup-1.9.1.exe** for Windows 10 or 11 x64. Save your edits, quit the app from the system tray and install in the same location. The installer is unsigned. Windows may show an unknown publisher warning. Use SHA256SUMS.txt to verify the download.",
   "assets": [
     {
-      "name": "OrangeSchedule-Setup-1.9.0.exe",
+      "name": "OrangeSchedule-Setup-1.9.1.exe",
       "state": "uploaded",
-      "size": 111971870,
-      "browser_download_url": "https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.9.0/OrangeSchedule-Setup-1.9.0.exe"
+      "size": 111971936,
+      "browser_download_url": "https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.9.1/OrangeSchedule-Setup-1.9.1.exe"
     }
   ]
 }
