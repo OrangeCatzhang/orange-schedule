@@ -1,8 +1,12 @@
 [Project home](../README.en.md) · [简体中文](planning.md)
 
-# Orange Schedule 1.9.0 guide
+# Orange Schedule 1.9.1 guide
 
 Use **Important dates** for countdowns and recurring dates. **Weekly review** brings task progress and logged time together. **Assistant** opens from the top right or with **Ctrl+J**. All three features work offline.
+
+## Plan a 45-minute task
+
+Create or edit a task, choose **45 minutes** under **Estimated effort** and save. New tasks still default to 1 hour. Changing the app language or restarting the app keeps your saved estimate.
 
 ## Read a quotation in Reminders
 

@@ -143,11 +143,16 @@ async function cleanup() {
     await main.locator('#task-form [name=notes]').fill(originalNotes); await main.locator('#task-form [name=date]').fill(date);
     await main.locator('#task-form [name=date]').dispatchEvent('change'); await main.locator('#task-form [name=repeat]').selectOption('weekdays');
     await main.locator('#task-form [name=repeatUntil]').fill(date.slice(0, -2) + '25'); await main.locator('#task-form [name=repeatUntil]').dispatchEvent('change');
+    const effort = main.locator('#task-form [name=duration]');
+    await effort.selectOption('45');
+    assert.equal(await effort.locator('option:checked').innerText(), '45 minutes');
     await main.locator('#task-form [name=title]').focus(); await main.locator('#task-form [name=title]').evaluate(input => input.setSelectionRange(2, 7));
     const draft = await editorDraft(main);
     await switchLanguage(widget, 'zh-CN', [main, widget, reminder]); assert.deepEqual(await editorDraft(main), draft);
+    assert.equal(await effort.locator('option:checked').innerText(), '45 分钟');
     assert.equal(await main.locator('#editor-title').innerText(), '新建计划'); assert.equal(await reminder.locator('#quote-count').innerText(), messages.length + ' 条名句');
     await switchLanguage(widget, 'en', [main, widget, reminder]); assert.deepEqual(await editorDraft(main), draft);
+    assert.equal(await effort.locator('option:checked').innerText(), '45 minutes');
     assert.equal(await main.locator('#editor-title').innerText(), 'New task');
     await main.locator('#editor .close-dialog').first().click();
     checks.push('Cross-window switching preserves every unsaved editor field, focus, and text selection');

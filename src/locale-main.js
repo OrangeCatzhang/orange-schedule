@@ -63,6 +63,7 @@
   "预计投入时间": "Estimated effort",
   "15 分钟": "15 minutes",
   "30 分钟": "30 minutes",
+  "45 分钟": "45 minutes",
   "1 小时": "1 hour",
   "1.5 小时": "1.5 hours",
   "2 小时": "2 hours",

@@ -49,11 +49,11 @@ async function newEditor(page, trigger, date) {
   assert.equal(await page.locator('#editor-title').innerText(), '新建计划');
   assert.equal(await page.locator('#delete-task').isVisible(), false);
 }
-async function saveNew(page, title, date) {
+async function saveNew(page, title, date, minutes = 30) {
   const before = await readState(page);
   await page.locator('#task-form [name=title]').fill(title);
   await page.locator('#task-form [name=time]').fill(startTime);
-  await page.locator('#task-form [name=duration]').selectOption('30');
+  await page.locator('#task-form [name=duration]').selectOption(String(minutes));
   await page.locator('#task-form [name=category]').selectOption('study');
   await page.locator('#task-form [name=reminder]').selectOption('-1');
   await page.locator('#task-form [name=repeat]').selectOption('1');
@@ -68,6 +68,7 @@ async function saveNew(page, title, date) {
   assert.equal(added[0].title, title);
   assert.equal(added[0].date, date);
   assert.equal(added[0].time, startTime);
+  assert.equal(added[0].duration, minutes);
   assert.equal(added[0].reminder, -1);
   await page.locator('#calendar [data-task="' + added[0].id + '"]').waitFor();
   return added[0];
@@ -112,7 +113,10 @@ async function cleanTestData() {
     await page.locator('[data-mode=list]').click();
     await jumpTo(page, firstDate);
     await newEditor(page, page.locator('#calendar .empty-state [data-action=new]'), firstDate);
-    const first = await saveNew(page, '清单验证：第一项', firstDate);
+    const duration = page.locator('#task-form [name=duration]');
+    assert.equal(await duration.inputValue(), '60');
+    assert.deepEqual((await duration.locator('option').allTextContents()).slice(1,4), ['30 分钟','45 分钟','1 小时']);
+    const first = await saveNew(page, '清单验证：第一项', firstDate, 45);
     checks.push('empty list creates the first task on the selected future date');
 
     const groupAdd = date => page.locator('#calendar [data-new-date="' + date + '"]');
@@ -139,11 +143,15 @@ async function cleanTestData() {
     await page.locator('#calendar [data-task="' + first.id + '"]').click();
     await page.waitForFunction(() => document.querySelector('#editor').open);
     assert.equal(await page.locator('#task-form [name=id]').inputValue(), first.id);
+    assert.equal(await duration.inputValue(), '45');
+    assert.equal(await duration.locator('option[value="45"]').count(), 1);
     await page.locator('#task-form [name=title]').fill('清单验证：第一项已修改');
     await page.locator('#task-form [type=submit]').click();
     await page.waitForFunction(() => !document.querySelector('#editor').open);
     const afterEdit = (await readState(page)).tasks;
     assert.equal(afterEdit.length, beforeEdit.length);
+    assert.equal(afterEdit.find(task => task.id === first.id).duration, 45);
+    checks.push('45-minute preset appears once between 30 and 60, survives save and edit; default remains one hour');
     assert.equal(afterEdit.find(task => task.id === first.id).title, '清单验证：第一项已修改');
     assert.deepEqual(taskDetails(afterEdit.filter(task => task.id !== first.id)), taskDetails(beforeEdit.filter(task => task.id !== first.id)));
     await newEditor(page, groupAdd(firstDate), firstDate);
