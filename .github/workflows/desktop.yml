@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { runner: macos-15, target: mac-arm64, cpu: arm64 }
+          - { runner: macos-26, target: mac-arm64, cpu: arm64 }
           - { runner: macos-15-intel, target: mac-x64, cpu: x64 }
           - { runner: windows-2025, target: windows-x64, cpu: x64 }
     runs-on: ${{ matrix.runner }}
@@ -85,7 +85,8 @@ jobs:
           set -euo pipefail
           version=${GITHUB_REF_NAME#macos/release-}
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          cd "installers/weeklight-$version"
+          cd installers
+          if [[ -d "weeklight-$version" ]]; then cd "weeklight-$version"; fi
           files=("OrangeSchedule-$version-mac-arm64.dmg" "OrangeSchedule-$version-mac-x64.dmg" "OrangeSchedule-Setup-$version.exe")
           for file in "${files[@]}"; do test -s "$file"; done
           sha256sum "${files[@]}" | tee SHA256SUMS.txt
