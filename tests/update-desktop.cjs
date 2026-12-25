@@ -63,20 +63,24 @@ async function installMocks(instance, mode) {
         return { status: 403, headers: { get: name => name === 'x-ratelimit-remaining' ? '0' : null } };
       }
       const version = modeAtStart === 'current' ? currentVersion : nextVersion;
-      const filename = 'OrangeSchedule-Setup-' + version + '.exe';
-      const officialUrl = config.repositoryUrl + '/releases/download/v' + version + '/' + filename;
+      const filenames = [
+        'OrangeSchedule-Setup-' + version + '.exe',
+        'OrangeSchedule-' + version + '-mac-arm64.dmg',
+        'OrangeSchedule-' + version + '-mac-x64.dmg'
+      ];
       const body = {
         tag_name: 'v' + version, draft: false, prerelease: false,
         body: test.notes, published_at: '2026-10-12T08:00:00Z',
-        assets: [{
-          name: filename, state: 'uploaded', size: 123456,
-          browser_download_url: modeAtStart === 'malicious' ? 'https://invalid.example/fake-installer.exe' : officialUrl
-        }]
+        assets: filenames.map(name => ({
+          name, state: 'uploaded', size: 123456,
+          browser_download_url: modeAtStart === 'malicious' ? 'https://invalid.example/fake-installer.exe'
+            : config.repositoryUrl + '/releases/download/v' + version + '/' + name
+        }))
       };
       return { status: 200, headers: { get: () => null }, json: async () => body };
     };
     shell.openExternal = async url => { test.opens.push(String(url)); };
-    return { version: currentVersion, nextVersion, packaged: app.isPackaged, patchedAtUptimeMs: process.uptime() * 1000 };
+    return { version: currentVersion, nextVersion, platform: process.platform, arch: process.arch, packaged: app.isPackaged, patchedAtUptimeMs: process.uptime() * 1000 };
   }, { mode, apiUrl, manifestUrl, repositoryUrl, notes });
 }
 
@@ -218,7 +222,10 @@ async function cleanup() {
     const primaryStart = (await mockState(instance)).calls.length;
     await setMode(instance, 'api-limited');
     const available = await checkViaUi(instance, main, 'available');
-    const expectedUrl = repositoryUrl + '/releases/download/v' + metadata.nextVersion + '/OrangeSchedule-Setup-' + metadata.nextVersion + '.exe';
+    const expectedFile = metadata.platform === 'darwin'
+      ? 'OrangeSchedule-' + metadata.nextVersion + '-mac-' + metadata.arch + '.dmg'
+      : 'OrangeSchedule-Setup-' + metadata.nextVersion + '.exe';
+    const expectedUrl = repositoryUrl + '/releases/download/v' + metadata.nextVersion + '/' + expectedFile;
     assert.equal(available.release.version, metadata.nextVersion);
     assert.equal(available.release.url, expectedUrl);
     assert.deepEqual((await mockState(instance)).calls.slice(primaryStart).map(call => call.url), [manifestUrl]);

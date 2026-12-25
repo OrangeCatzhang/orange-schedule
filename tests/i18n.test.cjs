@@ -21,8 +21,38 @@ test('all translations preserve template fields and have English values',()=>{
 test('all static localization attributes have registered translations',()=>{
  for(const file of ['index.html','widget.html','reminder.html']){
   const source=fs.readFileSync(path.join(__dirname,'../src',file),'utf8');
-  for(const match of source.matchAll(/data-i18n(?:-placeholder|-title|-aria-label)?="([^"]+)"/g))assert(Object.hasOwn(all,match[1]),file+': '+match[1]);
+  for(const match of source.matchAll(/data-i18n(?:-placeholder|-title|-aria-label)?(?:-mac)?="([^"]+)"/g))assert(Object.hasOwn(all,match[1]),file+': '+match[1]);
  }
+});
+test('Mac static labels and shortcut titles survive language changes without altering Windows labels',()=>{
+ const html=fs.readFileSync(path.join(__dirname,'../src/index.html'),'utf8');
+ const nodes=[...html.matchAll(/<[^>]+data-i18n[^>]*-mac="[^>]+>/g)].map(([tag])=>{
+  const attributes=new Map([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map(([,k,v])=>[k,v]));
+  return {attrs:attributes,getAttribute:key=>attributes.get(key),setAttribute:(key,value)=>attributes.set(key,value)};
+ });
+ const doc={
+  documentElement:{dataset:{platform:'darwin'}},
+  querySelectorAll:selector=>nodes.filter(n=>n.attrs.has(selector.slice(1,-1)))
+ };
+ const values=()=>{
+  i18n.apply(doc);
+  return nodes.flatMap(n=>[n.textContent,n.attrs.get('title'),n.attrs.get('aria-label')]).filter(Boolean).join(' ');
+ };
+ const initial=i18n.getLanguage();
+ try{
+  for(const language of ['en','zh-CN','en']){
+   i18n.setLanguage(language);
+   const text=values();
+   for(const key of ['⌘J','⌘K','⌘N',language==='en'?'Open at login':'登录时打开',language==='en'?'menu bar':'菜单栏'])assert(text.includes(key),key);
+   assert.doesNotMatch(text,/Windows|Ctrl|托盘|system tray/);
+  }
+  doc.documentElement.dataset.platform='win32';
+  const text=values();
+  assert.match(text,/Start with Windows/);
+  assert.match(text,/Ctrl\+J/);
+  assert.match(text,/Ctrl\+K/);
+  assert.doesNotMatch(text,/macOS|⌘|menu bar/);
+ }finally{i18n.setLanguage(initial);}
 });
 test('interpolation does not reinterpret user text and unknown text remains intact',()=>{
  assert.equal(i18n.t('{count} 项计划等待处理',{count:2},'en'),'2 tasks need your attention');

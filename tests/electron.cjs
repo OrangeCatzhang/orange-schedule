@@ -14,8 +14,9 @@ function backgroundOptions(options) {
   }
   const dir = options.env?.WEEKLIGHT_DATA_DIR;
   if (!dir || path.dirname(path.resolve(dir)) !== work) throw Error('Expected an isolated test profile under _work');
+  const resourcePath = process.platform === 'darwin' ? '../Resources/app.asar' : 'resources/app.asar';
   const source = options.executablePath
-    ? require('@electron/asar').extractFile(path.join(path.dirname(options.executablePath),'resources/app.asar'),'src/main.cjs').toString('utf8')
+    ? require('@electron/asar').extractFile(path.join(path.dirname(options.executablePath),resourcePath),'src/main.cjs').toString('utf8')
     : fs.readFileSync(path.resolve(__dirname, '../src/main.cjs'),'utf8');
   if (!source.includes("'--background-test'")) throw Error('Rebuild with background test support before running desktop tests.');
   const args = [...(options.args || [])];

@@ -22,11 +22,13 @@
   }
   function apply(root = document) {
     if (root.documentElement) root.documentElement.lang = currentLanguage;
+    const mac = (root.documentElement || root.ownerDocument?.documentElement)?.dataset?.platform === 'darwin';
     for (const [attribute, target] of [['data-i18n', null], ['data-i18n-placeholder', 'placeholder'], ['data-i18n-title', 'title'], ['data-i18n-aria-label', 'aria-label']]) {
       const nodes = [...root.querySelectorAll('[' + attribute + ']')];
       if (root.matches?.('[' + attribute + ']')) nodes.unshift(root);
       for (const node of nodes) {
-        const value = t(node.getAttribute(attribute));
+        const key = mac && node.getAttribute(attribute + '-mac');
+        const value = t(key || node.getAttribute(attribute));
         if (target) node.setAttribute(target, value);
         else node.textContent = value;
       }

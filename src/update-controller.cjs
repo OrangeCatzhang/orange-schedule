@@ -2,7 +2,7 @@ const { checkForUpdate } = require('./update-checker.cjs');
 
 const AUTO_CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000;
 
-function createUpdateController({ currentVersion, fetchImpl, onChange = () => {}, now = Date.now } = {}) {
+function createUpdateController({ currentVersion, platform, arch, fetchImpl, onChange = () => {}, now = Date.now } = {}) {
   let state = {
     phase: 'idle',
     currentVersion,
@@ -42,7 +42,7 @@ function createUpdateController({ currentVersion, fetchImpl, onChange = () => {}
     inFlight = flight;
     // Defer the fetch until the shared promise exists, including for reentrant observers.
     flight.promise = Promise.resolve()
-      .then(() => checkForUpdate({ currentVersion, fetchImpl }))
+      .then(() => checkForUpdate({ currentVersion, platform, arch, fetchImpl }))
       .then(release => {
         const keepDismissed = release && state.release?.version === release.version && state.dismissed && !flight.manual;
         state = {

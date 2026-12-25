@@ -33,7 +33,13 @@ function validateCurrentVersion(version) {
   if (!parseVersion(version)) throw updateError('INVALID_CURRENT_VERSION', '当前应用版本号格式不正确，无法检查更新。');
 }
 
-function parseRelease(release, currentVersion) {
+function installerName(version, { platform, arch }) {
+  if (platform === 'win32' && arch === 'x64') return 'OrangeSchedule-Setup-' + version + '.exe';
+  if (platform === 'darwin' && (arch === 'arm64' || arch === 'x64')) return 'OrangeSchedule-' + version + '-mac-' + arch + '.dmg';
+  return null;
+}
+
+function parseRelease(release, currentVersion, { platform = process.platform, arch = process.arch } = {}) {
   validateCurrentVersion(currentVersion);
   if (!release || typeof release !== 'object' || Array.isArray(release)) {
     throw updateError('INVALID_RELEASE', '更新信息格式不正确，请稍后重试，或打开官方下载页手动下载。');
@@ -46,11 +52,22 @@ function parseRelease(release, currentVersion) {
   if (!parseVersion(version)) {
     throw updateError('INVALID_RELEASE', '更新版本号格式不正确，无法确认可用更新。');
   }
-  const filename = 'OrangeSchedule-Setup-' + version + '.exe';
+  const filename = installerName(version, { platform, arch });
+  if (!filename) return null;
   const url = REPOSITORY_URL + '/releases/download/' + tag + '/' + filename;
-  const installer = Array.isArray(release.assets) ? release.assets.find(asset => asset && asset.name === filename) : null;
-  if (!installer || installer.state !== 'uploaded' || !Number.isSafeInteger(installer.size) || installer.size <= 0) {
-    throw updateError('MISSING_INSTALLER', '该版本的 Windows 安装包尚未准备好，请稍后重试。');
+  const assets = Array.isArray(release.assets) ? release.assets : [];
+  const matches = assets.filter(asset => asset && asset.name === filename);
+  // Earlier releases and Windows-only patches have no Mac download. Never substitute
+  // a Windows EXE or the DMG for a different architecture.
+  if (platform === 'darwin' && !matches.length && assets.some(asset => asset && (
+    asset.name === installerName(version, { platform: 'win32', arch: 'x64' }) ||
+    asset.name === installerName(version, { platform, arch: arch === 'arm64' ? 'x64' : 'arm64' })
+  ))) return null;
+  const [installer] = matches;
+  if (matches.length !== 1 || installer.state !== 'uploaded' || !Number.isSafeInteger(installer.size) || installer.size <= 0) {
+    throw updateError('MISSING_INSTALLER', platform === 'darwin'
+      ? '该版本的 macOS 安装包尚未准备好，请稍后重试。'
+      : '该版本的 Windows 安装包尚未准备好，请稍后重试。');
   }
   // Exact matching also excludes credentials, alternate hosts, query strings and protocols.
   if (installer.browser_download_url !== url) {
@@ -83,7 +100,7 @@ function timeoutError() {
   return updateError('TIMEOUT', '检查更新超时，请检查网络后重试，或打开官方下载页手动下载。');
 }
 
-async function readRelease({ url, currentVersion, fetchImpl, timeoutMs, api = false }) {
+async function readRelease({ url, currentVersion, platform, arch, fetchImpl, timeoutMs, api = false }) {
   const controller = new AbortController();
   let timer;
   const deadline = new Promise((resolve, reject) => {
@@ -127,7 +144,7 @@ async function readRelease({ url, currentVersion, fetchImpl, timeoutMs, api = fa
       throw updateError('NETWORK_ERROR', '读取更新信息失败，请检查网络后重试，或打开官方下载页手动下载。');
     }
     if (controller.signal.aborted) throw timeoutError();
-    return parseRelease(release, currentVersion);
+    return parseRelease(release, currentVersion, { platform, arch });
   })();
   try {
     // Bound both headers and body, including implementations that ignore the abort signal.
@@ -141,7 +158,7 @@ async function readRelease({ url, currentVersion, fetchImpl, timeoutMs, api = fa
   }
 }
 
-async function checkForUpdate({ currentVersion, fetchImpl, timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
+async function checkForUpdate({ currentVersion, platform, arch, fetchImpl, timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
   validateCurrentVersion(currentVersion);
   if (typeof fetchImpl !== 'function') throw updateError('UNSUPPORTED', '当前环境无法联网检查更新。');
   if (!Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 60000) {
@@ -151,7 +168,7 @@ async function checkForUpdate({ currentVersion, fetchImpl, timeoutMs = DEFAULT_T
   try {
     // Reading the public file avoids GitHub's anonymous REST API quota on normal checks.
     return await readRelease({
-      url: UPDATE_MANIFEST_URL, currentVersion, fetchImpl,
+      url: UPDATE_MANIFEST_URL, currentVersion, platform, arch, fetchImpl,
       timeoutMs: Math.max(1, Math.floor(timeoutMs / 2))
     });
   } catch (error) {
@@ -160,8 +177,8 @@ async function checkForUpdate({ currentVersion, fetchImpl, timeoutMs = DEFAULT_T
     if (!retryable.includes(error.code)) throw error;
     const remainingMs = Math.floor(deadlineAt - performance.now());
     if (remainingMs < 1) throw timeoutError();
-    return readRelease({ url: RELEASES_API, currentVersion, fetchImpl, timeoutMs: remainingMs, api: true });
+    return readRelease({ url: RELEASES_API, currentVersion, platform, arch, fetchImpl, timeoutMs: remainingMs, api: true });
   }
 }
 
-module.exports = { UPDATE_MANIFEST_URL, RELEASES_API, REPOSITORY_URL, DEFAULT_TIMEOUT_MS, parseVersion, compareVersions, parseRelease, checkForUpdate };
+module.exports = { UPDATE_MANIFEST_URL, RELEASES_API, REPOSITORY_URL, DEFAULT_TIMEOUT_MS, parseVersion, compareVersions, installerName, parseRelease, checkForUpdate };

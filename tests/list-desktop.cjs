@@ -106,6 +106,9 @@ async function cleanTestData() {
   await fs.mkdir(output, { recursive: true });
   let app, failure, version, tasksPersisted = 0, cleaned = false;
   try {
+    // The GitHub runners use English. This scenario verifies Chinese labels.
+    await fs.mkdir(dataDir,{recursive:true});
+    await fs.writeFile(path.join(dataDir,'plans.json'),JSON.stringify({version:1,tasks:[],settings:{language:'zh-CN',checkUpdates:false}}));
     app = await launch();
     let page = await mainWindow(app);
     version = await app.evaluate(({ app }) => app.getVersion());

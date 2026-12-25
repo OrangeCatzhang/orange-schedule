@@ -1,25 +1,39 @@
-const {app,BrowserWindow,screen}=require('electron');
 const {createWindowBranding}=require('./window-branding.cjs');
-const {sendToBottom}=require('./window-layer.cjs');
+const {sendToBottom,setMacWidgetLayer}=require('./window-layer.cjs');
 const path=require('node:path');const {normalizePrefs}=require('./widget-model.cjs');
 const i18n=require('./i18n.js');i18n.register(require('./locale-core.js'));
-function createWidgetController({getState,change,isQuitting,backgroundTest=false}){
+function createWidgetController({getState,change,isQuitting,backgroundTest=false,platform=process.platform,electron=require('electron')}){
+ const {app,BrowserWindow,screen}=electron;
  const t=(key,values)=>i18n.t(key,values,getState().settings.language);
  const errorText=error=>i18n.translateError(error,getState().settings.language);
- const windowBranding=createWindowBranding({app});
+ const windowBranding=createWindowBranding({app,platform});
+ const macLayer=platform==='darwin'&&!backgroundTest;
  let window=null,timer,layerUpdate=Promise.resolve();
  const preferences=()=>normalizePrefs(getState().settings.widget);
  // Serialize native calls so a late bottom operation cannot undo a newer pin setting.
  function updateLayer(){
   layerUpdate=layerUpdate.catch(()=>{}).then(async()=>{
    const target=window;if(!target||target.isDestroyed())return;
+   if(macLayer){setMacWidgetLayer(target,preferences().onTop);return;}
    target.setAlwaysOnTop(preferences().onTop);
    if(!backgroundTest&&!preferences().onTop)await sendToBottom(target);
    if(!target.isDestroyed()&&preferences().onTop)target.setAlwaysOnTop(true);
   });
   return layerUpdate;
  }
- function settleLayer(){updateLayer().catch(e=>{if(window&&!window.isDestroyed())window.webContents.send('app-error',t('便签层级设置失败：{error}',{error:errorText(e)}));});}
+ function settleLayer(){return updateLayer().catch(e=>{if(window&&!window.isDestroyed())window.webContents.send('app-error',t('便签层级设置失败：{error}',{error:errorText(e)}));});}
+ function present(){
+  const target=window;
+  if(!target||target.isDestroyed()||!preferences().enabled||isQuitting())return;
+  // macOS can set the level before showing the note, preventing a flash above
+  // the calendar. The Windows helper needs a visible native window instead.
+  if(macLayer){
+   settleLayer().then(()=>{if(!target.isDestroyed()&&preferences().enabled&&!isQuitting())target.showInactive();});
+  }else{
+   if(!backgroundTest)target.showInactive();
+   settleLayer();
+  }
+ }
  function bounds(){
   const saved=preferences().bounds,primary=screen.getPrimaryDisplay().workArea;
   let r=saved||{width:410,height:650,x:primary.x+primary.width-438,y:primary.y+44};
@@ -31,10 +45,10 @@ function createWidgetController({getState,change,isQuitting,backgroundTest=false
  function debounce(){clearTimeout(timer);timer=setTimeout(()=>{try{saveBounds();}catch(e){window?.webContents.send('app-error',t('便签位置未保存：{error}',{error:errorText(e)}));}},400);}
  function open(){
   if(!preferences().enabled)change(s=>{s.settings.widget=normalizePrefs({...s.settings.widget,enabled:true});});
-  if(window&&!window.isDestroyed()){if(!backgroundTest){if(window.isMinimized())window.restore();window.showInactive();}settleLayer();return;}
-  window=new BrowserWindow({...bounds(),minWidth:340,minHeight:380,maxWidth:680,maxHeight:1000,frame:false,transparent:true,backgroundColor:'#00000000',resizable:true,maximizable:false,fullscreenable:false,skipTaskbar:true,alwaysOnTop:preferences().onTop,hasShadow:true,show:false,title:t('橙子日程 · 桌面便签'),icon:windowBranding.iconPath,webPreferences:{preload:path.join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,backgroundThrottling:false}});
+  if(window&&!window.isDestroyed()){if(!backgroundTest&&window.isMinimized())window.restore();present();return;}
+  window=new BrowserWindow({...bounds(),minWidth:340,minHeight:380,maxWidth:680,maxHeight:1000,frame:false,transparent:true,backgroundColor:'#00000000',resizable:true,maximizable:false,fullscreenable:false,skipTaskbar:true,acceptFirstMouse:platform==='darwin',alwaysOnTop:preferences().onTop,hasShadow:true,show:false,title:t('橙子日程 · 桌面便签'),icon:windowBranding.iconPath,webPreferences:{preload:path.join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,backgroundThrottling:false}});
   windowBranding.apply(window,t('橙子日程'));
-  window.loadFile(path.join(__dirname,'widget.html'));window.once('ready-to-show',()=>{if(!backgroundTest)window?.showInactive();settleLayer();});
+  window.loadFile(path.join(__dirname,'widget.html'));window.once('ready-to-show',present);
   window.on('blur',()=>{if(!preferences().onTop)settleLayer();});
   window.on('move',debounce);window.on('resize',debounce);
   window.on('close',e=>{if(!isQuitting()){e.preventDefault();close();}});

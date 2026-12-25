@@ -55,10 +55,11 @@ test('an existing current command is left unchanged even if Task Manager disable
 });
 
 test('development builds and other platforms never inspect or change startup settings', () => {
-  for (const options of [{ packaged: false, platform: 'win32' }, { packaged: true, platform: 'linux' }, { packaged: true, platform: 'darwin' }]) {
+  for (const options of [{ packaged: false, platform: 'win32' }, { packaged: true, platform: 'linux' }, { packaged: false, platform: 'darwin' }]) {
     const mock = mockApp(new Map([[old, settings(true, [entry(old)])]]), options.packaged);
     const login = helper(mock, { platform: options.platform });
     assert.equal(login.getOpenAtLogin(), false);
+    assert.equal(login.wasOpenedAtLogin(), false);
     assert.deepEqual(login.migrateLegacyOnce(), { migrated: false, reason: 'unsupported' });
     assert.deepEqual(mock.reads, []);
     assert.deepEqual(mock.writes, []);
@@ -164,11 +165,11 @@ test('startup writes reject non-boolean values before calling any registry API',
 });
 
 test('unsupported startup writes reject without reading or changing registry settings', () => {
-  for (const options of [{ packaged: false, platform: 'win32' }, { packaged: true, platform: 'linux' }, { packaged: true, platform: 'darwin' }]) {
+  for (const options of [{ packaged: false, platform: 'win32' }, { packaged: true, platform: 'linux' }, { packaged: false, platform: 'darwin' }]) {
     const mock = mockApp(new Map(), options.packaged);
     const login = helper(mock, { platform: options.platform });
     for (const requested of [true, false]) {
-      assert.throws(() => login.setOpenAtLogin(requested), /仅支持打包后的 Windows 应用/);
+      assert.throws(() => login.setOpenAtLogin(requested), options.platform === 'darwin' ? /仅支持打包后的 macOS 应用/ : /仅支持打包后的 Windows 应用/);
     }
     assert.equal(login.getOpenAtLogin(), false);
     assert.deepEqual(mock.writes, []);
@@ -196,4 +197,61 @@ test('startup write failures propagate without trying to confirm success', () =>
   assert.throws(() => helper(mock).setOpenAtLogin(true), value => value === error);
   assert.equal(mock.writes.length, 1);
   assert.deepEqual(mock.reads, []);
+});
+
+function macLogin(overrides = {}) {
+  return createLoginSettings({
+    platform: 'darwin', execPath: '/Applications/橙子日程.app/Contents/MacOS/橙子日程',
+    app: { isPackaged: true, isReady: () => true, ...overrides }
+  });
+}
+
+test('macOS uses the main app login item, reads each write back and never migrates Windows shortcuts', () => {
+  let enabled = false;
+  const calls = [];
+  const login = macLogin({
+    getLoginItemSettings(...args) { calls.push(['get', ...args]); return { openAtLogin: enabled }; },
+    setLoginItemSettings(entry) { calls.push(['set', entry]); enabled = entry.openAtLogin; }
+  });
+  assert.deepEqual(login.migrateLegacyOnce(), { migrated: false, reason: 'unsupported' });
+  assert.throws(() => login.setOpenAtLogin('true'), TypeError);
+  assert.deepEqual(calls, []);
+  assert.equal(login.getOpenAtLogin(), false);
+  assert.equal(login.setOpenAtLogin(true), true);
+  assert.equal(login.setOpenAtLogin(false), false);
+  assert.deepEqual(calls, [
+    ['get'], ['set', { openAtLogin: true }], ['get'], ['set', { openAtLogin: false }], ['get']
+  ]);
+});
+
+test('macOS launch reason is separate from whether future sign-ins are enabled', () => {
+  for (const wasOpenedAtLogin of [true, false]) {
+    const login = macLogin({ getLoginItemSettings: () => ({ openAtLogin: !wasOpenedAtLogin, wasOpenedAtLogin }) });
+    assert.equal(login.wasOpenedAtLogin(), wasOpenedAtLogin);
+    assert.equal(login.getOpenAtLogin(), !wasOpenedAtLogin);
+  }
+  const windows = mockApp();
+  assert.equal(helper(windows).wasOpenedAtLogin(), false);
+  assert.deepEqual(windows.reads, []);
+});
+
+test('macOS lookup failures keep the main window accessible without changing login items', () => {
+  let reads = 0;
+  const getLoginItemSettings = () => { reads++; throw new Error('Unavailable'); };
+  assert.equal(macLogin({ isReady: () => false, getLoginItemSettings }).wasOpenedAtLogin(), false);
+  assert.equal(reads, 0);
+  const login = macLogin({ getLoginItemSettings });
+  assert.equal(login.wasOpenedAtLogin(), false);
+  assert.equal(reads, 1);
+  assert.throws(() => login.getOpenAtLogin(), /Unavailable/);
+});
+
+test('macOS does not report success for a login item awaiting approval or an ignored change', () => {
+  for (const status of ['requires-approval', 'not-found', 'enabled']) {
+    const login = macLogin({
+      getLoginItemSettings: () => ({ openAtLogin: status === 'enabled', status }),
+      setLoginItemSettings() {}
+    });
+    assert.throws(() => login.setOpenAtLogin(status !== 'enabled'), /macOS 未保存登录项设置/);
+  }
 });

@@ -12,6 +12,9 @@
 !/scripts/
 !/tests/
 !/docs/
+!/.github/
+/.github/*
+!/.github/workflows/
 /src/native/*.exe
 /src/native/*.pdb
 **/.env

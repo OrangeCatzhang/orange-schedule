@@ -30,6 +30,7 @@ contextBridge.exposeInMainWorld('weeklight',{
  onEditTask:fn=>{ipcRenderer.on('edit-task',(_,id)=>fn(id));},
  showMain:()=>ipcRenderer.invoke('show-main'),quit:()=>ipcRenderer.invoke('quit'),
  onState:fn=>{ipcRenderer.on('state',(_,s)=>fn(s));},
- onNew:fn=>{ipcRenderer.on('new-task',fn);},
+ onNew:fn=>{ipcRenderer.on('new-task',(_,date)=>fn(date));},
+ onOpenSettings:fn=>{ipcRenderer.on('open-settings',()=>fn());},
  onError:fn=>{ipcRenderer.on('app-error',(_,message)=>fn(message));}
 });

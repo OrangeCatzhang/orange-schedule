@@ -38,11 +38,16 @@ function rangeLabel(){if(mode==='month')return i18n.getLanguage()==='en'?i18n.fo
 function taskSpanLabel(t){return t.date+' — '+dates.taskEndDate(t)+' · '+tr('共 {count} 天',{count:dates.spanDays(t)});}
 let renderedLanguage=null;
 function applyLanguage(){
+ document.documentElement.dataset.platform=state.platform||'';
  i18n.setLanguage(state.settings.language||'zh-CN');
  if(renderedLanguage===i18n.getLanguage())return;
  renderedLanguage=i18n.getLanguage();
  // Only labels are translated. Keep the editor's original inputs, draft and focus intact.
  i18n.apply(document);
+ if(state.platform==='darwin'){
+  $('.new-button kbd').textContent='⌘N';
+  $('#settings-button').title=tr('设置与备份')+' (⌘,)';
+ }
  for(const selector of ['#form-error','#settings-error','#toast']){const node=$(selector);if(node.textContent)node.textContent=i18n.translateError(node.textContent);}
  $('#editor-title').textContent=tr(editing?'编辑计划':'新建计划');
  const duration=$('#task-form').elements.duration;
@@ -76,7 +81,10 @@ function render(){
  const searchButton=$('#search-button');
  const searchLabel=view==='weekly'?'搜索所选周的计划':view==='dates'?'搜索日期、项目或计划':view==='projects'?'搜索项目名称或说明':view==='notebook'?'搜索标题、正文或标签':'搜索计划';
  searchButton.setAttribute('aria-label',tr(searchLabel));
- searchButton.title=isKnowledgeView()||view==='dates'||view==='weekly'?tr(searchLabel)+' (Ctrl+K)':tr('搜索计划 Ctrl+K');
+ const mac=state.platform==='darwin';
+ searchButton.title=isKnowledgeView()||view==='dates'||view==='weekly'
+  ? tr(searchLabel)+(mac?' (⌘K)':' (Ctrl+K)')
+  : tr(mac?'搜索计划 ⌘K':'搜索计划 Ctrl+K');
  $('#knowledge-content').hidden=!isKnowledgeView();
  $('#dates-content').hidden=view!=='dates';
  $('#weekly-content').hidden=view!=='weekly';
@@ -103,7 +111,8 @@ function render(){
  if(isList)visible=visible.filter(matchesStatus);
  else if(view==='calendar'&&!showCompleted)visible=visible.filter(t=>!t.done);
  $('#view-count').textContent=tr('{todo} 待办 · {done} 已办',{todo:visible.filter(t=>!t.done).length,done:visible.filter(t=>t.done).length});
- $('#calendar-tip').textContent=tr(view==='calendar'?(mode==='list'?'日期旁 ＋ 添加计划 · 点击计划编辑':'点击日期查看 · 拖动计划改期 · N 新建'):'勾选完成 · 点击计划编辑');
+ const gridTip=mac?'点击日期查看 · 拖动计划改期 · ⌘N 新建':'点击日期查看 · 拖动计划改期 · N 新建';
+ $('#calendar-tip').textContent=tr(view==='calendar'?(mode==='list'?'日期旁 ＋ 添加计划 · 点击计划编辑':gridTip):'勾选完成 · 点击计划编辑');
  const scroll=$('.week-scroll')?.scrollTop;
  if(view==='calendar'&&(mode==='four'||mode==='month'))renderFour();
  else if(view==='calendar'&&mode==='week')renderWeek();
@@ -425,7 +434,10 @@ function syncSettings(){
  $('#setting-language').value=state.settings.language||'zh-CN';$('#setting-language').disabled=settingsBusy;
  $('#setting-sound').checked=state.settings.sound;$('#setting-popup').checked=state.settings.popup;$('#setting-startup').checked=state.autostart;
  $('#setting-sound').disabled=settingsBusy;$('#setting-popup').disabled=settingsBusy;$('#setting-startup').disabled=settingsBusy||!state.packaged;
- $('#startup-hint').textContent=tr(settingsBusy?'正在确认设置…':state.packaged?'登录 Windows 后在后台运行':'请使用 Windows 安装版设置开机启动');
+ const loginHint=state.platform==='darwin'
+  ? (state.packaged?'登录 Mac 后在后台运行':'请使用打包后的 Mac 应用设置登录项')
+  : (state.packaged?'登录 Windows 后在后台运行':'请使用 Windows 安装版设置开机启动');
+ $('#startup-hint').textContent=tr(settingsBusy?'正在确认设置…':loginHint);
  $('#settings-error').textContent=i18n.translateError(settingsError||state.autostartError||'');$('#data-path').textContent=state.dataDir;
 }
 for(const [id,k] of [['sound','sound'],['popup','popup'],['startup','autostart'],['language','language']])$('#setting-'+id).onchange=async e=>{
@@ -482,7 +494,13 @@ knowledge.init({
  planFromNote:note=>openEditor(null,key(add(new Date(),1)),'09:00',note)
 });
 api.onState(s=>{state=s;render();if($('#settings-dialog').open&&!settingsBusy)syncSettings();});
-api.onNew(date=>openEditor(null,typeof date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(date)?date:selected));api.onError(toast);
+// Native menu shortcuts can fire while a task or note draft is being edited.
+function canOpenFromMenu(){return state&&!document.querySelector('dialog[open]');}
+api.onNew(date=>{
+ if(canOpenFromMenu())openEditor(null,typeof date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(date)?date:selected);
+});
+api.onOpenSettings?.(()=>{if(canOpenFromMenu())$('#settings-button').click();});
+api.onError(toast);
 api.onEditTask?.(async id=>{try{state=await api.get();const task=state.tasks.find(t=>t.id===id);if(!task){toast('这项计划已被删除');return;}selected=task.date;anchor=anchorFor(parse(selected));mini=parse(selected);view='calendar';render();openEditor(task);}catch(e){toast(tr('无法打开计划：{error}',{error:e.message}));}});
 api.get().then(s=>{state=s;render();if(s.startupError)toast(s.startupError);}).catch(e=>toast(tr('无法读取数据：{error}',{error:e.message})));
 setInterval(()=>{if(!document.querySelector('dialog[open]'))render();},60000);

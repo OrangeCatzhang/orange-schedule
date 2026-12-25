@@ -10,6 +10,7 @@
   "每周重复最多生成 10000 项，请缩短日期范围": "Up to 10,000 weekly tasks. Shorten the date range.",
   "小橙助手": "Assistant",
   "小橙助手 Ctrl+J": "Assistant Ctrl+J",
+  "小橙助手 ⌘J": "Assistant ⌘J",
   "AI 模型": "AI model",
   "默认关闭，离线助手无需配置。": "Off by default. The offline assistant needs no setup.",
   "模型设置": "Model settings",

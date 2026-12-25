@@ -15,6 +15,8 @@ const {previewTaskAction,applyTaskAction}=require('./task-series.cjs');
 const {createWidgetController}=require('./widget-controller.cjs');
 const {normalizePrefs}=require('./widget-model.cjs');
 const {messages,normalizeRotation,getCurrentMessage,advanceMessage,nextFromPreview}=require('./reminder-copy.cjs');
+const isMac=process.platform==='darwin';
+const {macMenu}=require('./mac-menu.cjs');
 const {APP_ID,resolveAppId,createWindowBranding}=require('./window-branding.cjs');
 const windowBranding=createWindowBranding({app});
 const {createLoginSettings}=require('./login-settings.cjs');
@@ -27,7 +29,7 @@ i18n.register(require('./locale-core.js'));
 i18n.register(require('./locale-dates.js'));
 i18n.register(require('./locale-assistant.js'));
 i18n.register(require('./locale-weekly.js'));
-i18n.register({'桌面便签':'Desktop note','新建计划':'New task','取消':'Cancel'});
+i18n.register({'文件':'File','编辑':'Edit','窗口':'Window','设置与备份':'Settings & backup','桌面便签':'Desktop note','新建计划':'New task','取消':'Cancel'});
 const {readInstallerLanguage,resolveInitialLanguage}=require('./installation-language.cjs');
 const dataDir=resolveDataPath(app.getPath('userData'),process.env.WEEKLIGHT_DATA_DIR);
 // Background UI tests still render every window for Playwright, but never
@@ -36,12 +38,12 @@ const backgroundTest=process.argv.includes('--background-test');
 if(backgroundTest && (!process.argv.includes('--hidden') || !process.env.WEEKLIGHT_DATA_DIR ||
   path.basename(path.dirname(dataDir))!=='_work'))throw Error('Background tests require an isolated _work profile');
 fs.mkdirSync(dataDir,{recursive:true});app.setPath('userData',dataDir);
-app.setAppUserModelId(resolveAppId(app));
+if(process.platform==='win32')app.setAppUserModelId(resolveAppId(app));
 const dataFile=path.join(dataDir,'plans.json');
 let state={version:1,tasks:[],notes:[],projects:[],importantDates:[],taskEvents:[],weeklyReviews:[],settings:{language:'zh-CN',sound:true,popup:true,checkUpdates:true,widget:normalizePrefs(),reminderRotation:normalizeRotation()},history:[]};
 let savedLanguage;const hasExistingData=fs.existsSync(dataFile);
 let startupError='',startupPreferenceError='';let win,tray,popup,widgetController,quitting=false;const notifications=new Set();
-const updateController=createUpdateController({currentVersion:app.getVersion(),fetchImpl:(url,options)=>net.fetch(url,options),onChange:()=>broadcast()});
+const updateController=createUpdateController({platform:process.platform,arch:process.arch,currentVersion:app.getVersion(),fetchImpl:(url,options)=>net.fetch(url,options),onChange:()=>broadcast()});
 try{if(hasExistingData){const raw=JSON.parse(fs.readFileSync(dataFile,'utf8'));state=validateState(raw);
  // Until 1.4, merely browsing the widget persisted the viewed date indefinitely.
  if(!state.settings.widget.datePinned)state.settings.widget.anchor=null;
@@ -50,9 +52,9 @@ catch(e){startupError=e.message;fs.copyFileSync(dataFile,path.join(dataDir,'plan
 const t=(key,values)=>i18n.t(key,values,state.settings.language);
 const errorText=error=>i18n.translateError(error,state.settings.language);
 function persist(next){const temp=dataFile+'.tmp';fs.writeFileSync(temp,serializeState(next),'utf8');if(fs.existsSync(dataFile))fs.copyFileSync(dataFile,dataFile+'.bak');fs.renameSync(temp,dataFile);state=next;}
-function startupStatus(){try{return {autostart:loginSettings.getOpenAtLogin(),autostartError:''};}catch(e){return {autostart:false,autostartError:t('无法读取 Windows 开机启动状态：{error}',{error:errorText(e)})};}}
+function startupStatus(){try{return {autostart:loginSettings.getOpenAtLogin(),autostartError:''};}catch(e){return {autostart:false,autostartError:t(isMac?'无法读取 macOS 登录项状态：{error}':'无法读取 Windows 开机启动状态：{error}',{error:errorText(e)})};}}
 function updateSnapshot(){const update=updateController.snapshot();return {...update,error:update.error?errorText(update.error):update.error};}
-function snapshot(){return {...state,update:updateSnapshot(),dataDir,startupError:startupError?t('计划文件无法读取，已保留原文件。请从设置导入备份。{error}',{error:errorText(startupError)}):startupPreferenceError?t('语言设置暂未保存：{error}',{error:errorText(startupPreferenceError)}):'',...startupStatus(),packaged:app.isPackaged,reminderMessage:getCurrentMessage(state.settings.reminderRotation,state.settings.language),reminderMessageCount:messages.length};}
+function snapshot(){return {...state,update:updateSnapshot(),dataDir,startupError:startupError?t('计划文件无法读取，已保留原文件。请从设置导入备份。{error}',{error:errorText(startupError)}):startupPreferenceError?t('语言设置暂未保存：{error}',{error:errorText(startupPreferenceError)}):'',...startupStatus(),platform:process.platform,packaged:app.isPackaged,reminderMessage:getCurrentMessage(state.settings.reminderRotation,state.settings.language),reminderMessageCount:messages.length};}
 function broadcast(){for(const w of [win,popup,widgetController?.getWindow()])if(w&&!w.isDestroyed())w.webContents.send('state',snapshot());}
 function change(fn){const next=structuredClone(state);fn(next);persist(next);broadcast();return snapshot();}
 function changeTasks(fn,bulk=false){
@@ -66,20 +68,26 @@ function nextReminderMessage(next){next.settings.reminderRotation=advanceMessage
 function notificationEncouragement(){const m=getCurrentMessage(state.settings.reminderRotation,state.settings.language);return m.text+(m.url?' — '+m.source:'');}
 function refreshShellLanguage(){
  for(const [window,key] of [[win,'橙子日程 · 计划你的每一周'],[popup,'橙子日程 · 提醒'],[widgetController?.getWindow(),'橙子日程 · 桌面便签']])if(window&&!window.isDestroyed()){window.setTitle(t(key));windowBranding.apply(window,t('橙子日程'));}
- if(!tray&&!backgroundTest)return;
+ const newTask=()=>{showMain();win.webContents.send('new-task');};
+ const openWidget=()=>widgetController.open();
+ if(isMac){
+  const settings=()=>{showMain();win.webContents.send('open-settings');};
+  Menu.setApplicationMenu(Menu.buildFromTemplate(macMenu({t,showMain,newTask,openWidget,settings})));
+ }
+ if(!tray)return;
  tray?.setToolTip(t('橙子日程 · 提醒在后台运行'));
- const menu=Menu.buildFromTemplate([{label:t('打开橙子日程'),click:showMain},{label:t('桌面便签'),click:()=>widgetController.open()},{label:t('新建计划'),click:()=>{showMain();win.webContents.send('new-task');}},{type:'separator'},{label:t('退出橙子日程（停止提醒）'),click:()=>{quitting=true;app.quit();}}]);
+ const menu=Menu.buildFromTemplate([{label:t('打开橙子日程'),click:showMain},{label:t('桌面便签'),click:openWidget},{label:t('新建计划'),click:newTask},{type:'separator'},{label:t('退出橙子日程（停止提醒）'),click:()=>{quitting=true;app.quit();}}]);
  tray?.setContextMenu(menu);
 }
-function showMain(){if(backgroundTest)return;if(win?.isMinimized())win.restore();win?.show();win?.focus();}
-function createWindow(){
+function showMain(){if(backgroundTest||quitting||!win||win.isDestroyed())return;if(isMac&&app.isHidden())app.show();if(win?.isMinimized())win.restore();win?.show();win?.focus();}
+function createWindow(startHidden){
   win=new BrowserWindow({width:1450,height:950,minWidth:1050,minHeight:720,title:t('橙子日程 · 计划你的每一周'),backgroundColor:'#f7f8fa',icon:windowBranding.iconPath,autoHideMenuBar:true,show:false,webPreferences:{backgroundThrottling:!backgroundTest,preload:path.join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true}});
   windowBranding.apply(win,t('橙子日程'));
   win.loadFile(path.join(__dirname,'index.html'));
   win.on('close',e=>{if(!quitting){e.preventDefault();win.hide();}});
   win.webContents.setWindowOpenHandler(()=>({action:'deny'}));
   win.webContents.on('will-navigate',e=>e.preventDefault());
-  if(!backgroundTest&&!process.argv.includes('--hidden')&&!process.argv.includes('--widget'))win.show();
+  if(!startHidden)win.once('ready-to-show',showMain);
 }
 function showReminder(){
   if(!state.settings.popup)return;
@@ -134,11 +142,15 @@ app.whenReady().then(()=>{
  state.settings.language=resolveInitialLanguage({savedLanguage,installerLanguage:app.isPackaged?readInstallerLanguage(process.resourcesPath):undefined,systemLocale:app.getLocale(),hasExistingData});
  if(!startupError&&savedLanguage!==state.settings.language){try{persist(state);}catch(error){startupPreferenceError=error.message;}}
  try{if(!backgroundTest)loginSettings.migrateLegacyOnce();}catch(e){console.error('Startup shortcut migration skipped:',e.message);}
- Menu.setApplicationMenu(null);createWindow();
+ if(!isMac)Menu.setApplicationMenu(null);
+ const startHidden=backgroundTest||process.argv.includes('--hidden')||process.argv.includes('--widget')||(isMac&&loginSettings.wasOpenedAtLogin());
+ createWindow(startHidden);
+ // The main window stays alive for reminders after the red close button.
+ if(isMac)app.on('activate',showMain);
  widgetController=createWidgetController({getState:()=>state,change,isQuitting:()=>quitting,backgroundTest});
- if(!backgroundTest)tray=new Tray(nativeImage.createFromPath(path.join(__dirname,'assets/icon.png')).resize({width:20,height:20}));
+ if(!backgroundTest)tray=new Tray(nativeImage.createFromPath(path.join(__dirname,'assets/icon.png')).resize({width:isMac?18:20,height:isMac?18:20}));
  refreshShellLanguage();
- tray?.on('double-click',showMain);tray?.on('click',showMain);
+ if(!isMac){tray?.on('double-click',showMain);tray?.on('click',showMain);}
  handle('get',()=>snapshot());
  const ai=createAIService({dir:dataDir,storage:safeStorage});
  const assistant=createAssistant({interpret:ai.interpret});

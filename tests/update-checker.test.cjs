@@ -1,6 +1,10 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { UPDATE_MANIFEST_URL, RELEASES_API, REPOSITORY_URL, DEFAULT_TIMEOUT_MS, parseVersion, compareVersions, parseRelease, checkForUpdate } = require('../src/update-checker.cjs');
+const { UPDATE_MANIFEST_URL, RELEASES_API, REPOSITORY_URL, DEFAULT_TIMEOUT_MS, parseVersion, compareVersions, parseRelease: parseForTarget, checkForUpdate } = require('../src/update-checker.cjs');
+
+const { createManifest } = require('../scripts/write-update-manifest.cjs');
+const windows = { platform: 'win32', arch: 'x64' };
+const parseRelease = (data, version, target = windows) => parseForTarget(data, version, target);
 
 function release(version = '1.1.10', overrides = {}) {
   const filename = 'OrangeSchedule-Setup-' + version + '.exe';
@@ -17,7 +21,7 @@ function release(version = '1.1.10', overrides = {}) {
 }
 const response = (data = release(), status = 200, headers = {}) => ({ status, headers: new Headers(headers), json: async () => data });
 const hasCode = code => error => error.name === 'UpdateCheckError' && error.code === code && /[\u3400-\u9fff]/.test(error.message);
-const check = (fetchImpl, options = {}) => checkForUpdate({ currentVersion: '1.1.9', fetchImpl, ...options });
+const check = (fetchImpl, options = {}) => checkForUpdate({ currentVersion: '1.1.9', ...windows, fetchImpl, ...options });
 
 test('stable versions use numeric components without implicit coercion', () => {
   assert.deepEqual(parseVersion('0.0.0'), [0, 0, 0]);
@@ -338,4 +342,80 @@ test('a late timed-out response never reads its body or replaces the fallback re
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(result.version, '1.1.10');
   assert.equal(readLateBody, false);
+});
+
+function macAsset(version, arch) {
+  const name = 'OrangeSchedule-' + version + '-mac-' + arch + '.dmg';
+  return { name, state: 'uploaded', size: 543210, browser_download_url: REPOSITORY_URL + '/releases/download/v' + version + '/' + name };
+}
+
+test('a shared manifest contains only verified installers with the Windows EXE first', () => {
+  const input = release('1.10.0');
+  const win = input.assets[0];
+  const arm = macAsset('1.10.0', 'arm64'), intel = macAsset('1.10.0', 'x64');
+  input.assets = [intel, { name: 'SHA256SUMS.txt' }, win, { ...arm, uploader: 'private field' }];
+  const manifest = createManifest(input);
+  assert.deepEqual(manifest.assets, [win, arm, intel]);
+  for (const source of [input, manifest]) {
+    for (const [target, asset] of [[windows, win], [{ platform: 'darwin', arch: 'arm64' }, arm], [{ platform: 'darwin', arch: 'x64' }, intel]]) {
+      assert.equal(parseRelease(source, '1.9.1', target).url, asset.browser_download_url);
+      assert.equal(parseRelease(source, '1.10.0', target), null);
+      assert.equal(parseRelease(source, '1.10.1', target), null);
+    }
+    for (const target of [{ platform: 'linux', arch: 'x64' }, { platform: 'darwin', arch: 'ia32' }]) {
+      assert.equal(parseRelease(source, '1.9.1', target), null);
+    }
+  }
+  assert.throws(() => createManifest({ ...input, assets: [arm, intel] }), hasCode('MISSING_INSTALLER'));
+});
+
+test('Mac checks ignore Windows-only releases and other architectures without trying another endpoint', async () => {
+  const win = release('1.10.0');
+  assert.deepEqual(createManifest(win).assets, win.assets);
+  for (const arch of ['arm64', 'x64']) {
+    const target = { platform: 'darwin', arch };
+    const other = macAsset('1.10.0', arch === 'arm64' ? 'x64' : 'arm64');
+    for (const source of [win, createManifest(win), { ...win, assets: [other] }, { ...win, assets: [...win.assets, other] }]) {
+      const calls = [];
+      const found = await check(async url => { calls.push(url); return response(source); }, target);
+      assert.equal(found, null);
+      assert.deepEqual(calls, [UPDATE_MANIFEST_URL]);
+    }
+    for (const v of ['1.10.0', '1.11.0']) assert.equal(parseRelease(win, v, target), null);
+  }
+});
+
+test('public and fallback responses use the same Mac architecture and exact official URL', async () => {
+  const input = release('1.10.0');
+  input.assets.push(macAsset('1.10.0', 'arm64'), macAsset('1.10.0', 'x64'));
+  for (const arch of ['arm64', 'x64']) {
+    for (const fallback of [false, true]) {
+      const calls = [];
+      const result = await check(async url => {
+        calls.push(url);
+        if (url === UPDATE_MANIFEST_URL) return fallback ? response(null, 503) : response(createManifest(input));
+        return response(input);
+      }, { platform: 'darwin', arch });
+      assert.equal(result.url, macAsset('1.10.0', arch).browser_download_url);
+      assert.deepEqual(calls, fallback ? [UPDATE_MANIFEST_URL, RELEASES_API] : [UPDATE_MANIFEST_URL]);
+    }
+  }
+});
+
+test('Mac installer and manifest validation reject duplicate, malformed and redirected DMGs', async () => {
+  const target = { platform: 'darwin', arch: 'arm64' };
+  const arm = macAsset('1.10.0', 'arm64'), intel = macAsset('1.10.0', 'x64');
+  const win = release('1.10.0').assets[0];
+  for (const [dmgs, code] of [
+    [[arm, arm], 'MISSING_INSTALLER'],
+    ...[{ size: 0 }, { state: 'new' }, { size: '500' }].map(patch => [[{ ...arm, ...patch }], 'MISSING_INSTALLER']),
+    ...[win.browser_download_url, intel.browser_download_url, arm.browser_download_url + '?x', 'https://example.com/a.dmg']
+      .map(browser_download_url => [[{ ...arm, browser_download_url }], 'INVALID_DOWNLOAD_URL'])
+  ]) {
+    const data = release('1.10.0', { assets: [win, intel, ...dmgs] });
+    assert.throws(() => createManifest(data), hasCode(code));
+    const calls = [];
+    await assert.rejects(check(async url => { calls.push(url); return response(data); }, target), hasCode(code));
+    assert.deepEqual(calls, [UPDATE_MANIFEST_URL]);
+  }
 });

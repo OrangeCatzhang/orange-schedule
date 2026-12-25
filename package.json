@@ -1,7 +1,7 @@
 {
   "name": "weeklight",
-  "version": "1.9.1",
-  "description": "橙子日程 · Windows 桌面日历与待办清单",
+  "version": "1.10.0",
+  "description": "橙子日程 · Windows 与 macOS 日程管理和 AI 助手",
   "main": "src/main.cjs",
   "author": "OrangeCatzhang",
   "license": "MIT",
@@ -13,7 +13,7 @@
     "dist": "electron-builder --win nsis",
     "test:widget": "node tests/widget-desktop.cjs",
     "test:packaged": "node tests/package-smoke.cjs",
-    "build:native": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-native.ps1",
+    "build:native": "node scripts/prepare-app.cjs",
     "prestart": "npm run build:native",
     "prebuild": "npm run build:native",
     "predist": "npm run build:native",
@@ -34,13 +34,16 @@
     "test:assistant": "node tests/assistant-desktop.cjs",
     "test:models": "node tests/model-settings-desktop.cjs",
     "test:dates": "node tests/important-desktop.cjs",
-    "test:month": "node tests/month-span-desktop.cjs"
+    "test:month": "node tests/month-span-desktop.cjs",
+    "build:mac": "node scripts/prepare-app.cjs && electron-builder --mac dir --publish never",
+    "dist:mac": "node scripts/prepare-app.cjs && electron-builder --mac dmg --publish never",
+    "test:mac": "node tests/mac-desktop.cjs"
   },
   "build": {
     "appId": "local.weeklight.planner",
     "productName": "橙子日程",
     "directories": {
-      "output": "outputs/weeklight-1.9.1"
+      "output": "outputs/weeklight-1.10.0"
     },
     "files": [
       "src/**/*",
@@ -51,7 +54,17 @@
     "win": {
       "target": "nsis",
       "icon": "src/assets/icon.ico",
-      "signAndEditExecutable": true
+      "signAndEditExecutable": true,
+      "extraResources": [
+        {
+          "from": "src/native/WeeklightLayer.exe",
+          "to": "native/WeeklightLayer.exe"
+        },
+        {
+          "from": "src/assets/icon.ico",
+          "to": "assets/icon.ico"
+        }
+      ]
     },
     "nsis": {
       "oneClick": false,
@@ -68,16 +81,38 @@
       "artifactName": "OrangeSchedule-Setup-${version}.${ext}"
     },
     "electronDist": "node_modules/electron/dist",
-    "extraResources": [
-      {
-        "from": "src/native/WeeklightLayer.exe",
-        "to": "native/WeeklightLayer.exe"
-      },
-      {
-        "from": "src/assets/icon.ico",
-        "to": "assets/icon.ico"
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.productivity",
+      "icon": "docs/images/icon-master.png",
+      "identity": "-",
+      "notarize": false,
+      "artifactName": "OrangeSchedule-${version}-mac-${arch}.${ext}",
+      "extendInfo": {
+        "CFBundleLocalizations": [
+          "en",
+          "zh_CN"
+        ],
+        "NSHighResolutionCapable": true
       }
-    ]
+    },
+    "dmg": {
+      "title": "Orange Schedule ${version}",
+      "writeUpdateInfo": false,
+      "contents": [
+        {
+          "x": 140,
+          "y": 148,
+          "type": "file"
+        },
+        {
+          "x": 420,
+          "y": 148,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    }
   },
   "devDependencies": {
     "electron": "^44.4.5",

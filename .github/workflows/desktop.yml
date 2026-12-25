@@ -1,0 +1,92 @@
+name: Desktop installers
+on:
+  push:
+    branches: ['macos/release-*']
+    paths-ignore: ['**/*.md', 'docs/updates/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: macos-15, target: mac-arm64, cpu: arm64 }
+          - { runner: macos-15-intel, target: mac-x64, cpu: x64 }
+          - { runner: windows-2025, target: windows-x64, cpu: x64 }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    env:
+      WEEKLIGHT_VISIBLE_TESTS: "0"
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: node -e "require('node:assert').equal(process.arch, '${{ matrix.cpu }}')"
+      - run: npm ci
+      - run: npm test
+      - name: Package and verify macOS disk image
+        if: runner.os == 'macOS'
+        run: |
+          npm run dist:mac
+          bash scripts/verify-mac.sh
+      - name: Package and test Windows installer payload
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          npm run dist -- --publish never
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node scripts/verify-package-source.cjs
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $version = node -p "require('./package.json').version"
+          $env:WEEKLIGHT_EXECUTABLE = (Resolve-Path "outputs/weeklight-$version/win-unpacked/橙子日程.exe").Path
+          npm run test:updates
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm run test:list
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-${{ matrix.target }}
+          path: |
+            outputs/weeklight-*/OrangeSchedule-*.dmg
+            outputs/weeklight-*/OrangeSchedule-*.exe
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+
+  draft:
+    name: Verify all three installers and stage a draft
+    needs: build
+    if: github.event_name == 'push' && github.repository == 'OrangeCatzhang/orange-schedule' && contains(github.event.head_commit.message, '[stage-release]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: installer-*
+          merge-multiple: true
+          path: installers
+      - name: Check filenames and upload without publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=${GITHUB_REF_NAME#macos/release-}
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          cd "installers/weeklight-$version"
+          files=("OrangeSchedule-$version-mac-arm64.dmg" "OrangeSchedule-$version-mac-x64.dmg" "OrangeSchedule-Setup-$version.exe")
+          for file in "${files[@]}"; do test -s "$file"; done
+          sha256sum "${files[@]}" | tee SHA256SUMS.txt
+          gh release create "v$version" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --title "Orange Schedule $version" --notes "Pending verification" "${files[@]}" SHA256SUMS.txt

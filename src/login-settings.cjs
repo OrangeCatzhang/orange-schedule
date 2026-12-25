@@ -5,16 +5,37 @@ const samePath = (left, right) => typeof left === 'string' && typeof right === '
 
 function createLoginSettings({ app, execPath = process.execPath, platform = process.platform, legacyExecutableName = '周光.exe', loginItemName = 'local.weeklight.planner' }) {
   let migrationChecked = false;
-  const supported = () => platform === 'win32' && app.isPackaged === true;
+  const mac = platform === 'darwin';
+  const supported = () => (platform === 'win32' || mac) && app.isPackaged === true;
   const read = target => app.getLoginItemSettings({ path: target, args: [...LOGIN_ARGS] });
   const matchingItem = (settings, target) => Array.isArray(settings.launchItems) ? settings.launchItems.find(item => item.name === loginItemName && item.scope === 'user' && samePath(item.path, target)) : undefined;
 
   function getOpenAtLogin() {
-    return supported() && read(execPath).openAtLogin === true;
+    return supported() && (mac ? app.getLoginItemSettings() : read(execPath)).openAtLogin === true;
+  }
+
+  function wasOpenedAtLogin() {
+    // The system starts the main app without the Windows --hidden argument.
+    // A manual launch must still open the calendar when login items are enabled.
+    if (!mac || !supported() || app.isReady?.() === false) return false;
+    try {
+      return app.getLoginItemSettings().wasOpenedAtLogin === true;
+    } catch {
+      // A failed lookup must not make a manual launch disappear.
+      return false;
+    }
   }
 
   function setOpenAtLogin(enabled) {
     if (typeof enabled !== 'boolean') throw new TypeError('开机自动启动设置必须为布尔值');
+    if (mac) {
+      if (!supported()) throw new Error('登录时打开仅支持打包后的 macOS 应用');
+      // Electron defaults to mainAppService. Registration can require approval.
+      app.setLoginItemSettings({ openAtLogin: enabled });
+      const saved = getOpenAtLogin();
+      if (saved !== enabled) throw new Error('macOS 未保存登录项设置。请在「系统设置 → 通用 → 登录项」中检查橙子日程。');
+      return saved;
+    }
     if (!supported()) throw new Error('开机自动启动仅支持打包后的 Windows 应用');
     app.setLoginItemSettings({ openAtLogin: enabled, path: execPath, args: [...LOGIN_ARGS], name: loginItemName });
     const saved = getOpenAtLogin();
@@ -24,7 +45,7 @@ function createLoginSettings({ app, execPath = process.execPath, platform = proc
     return saved;
   }
   function migrateLegacyOnce() {
-    if (!supported()) return { migrated: false, reason: 'unsupported' };
+    if (platform !== 'win32' || !supported()) return { migrated: false, reason: 'unsupported' };
     if (migrationChecked) return { migrated: false, reason: 'already-checked' };
     migrationChecked = true;
     if (!path.isAbsolute(execPath)) throw new Error('Current executable path must be absolute');
@@ -52,7 +73,7 @@ function createLoginSettings({ app, execPath = process.execPath, platform = proc
     return { migrated: true, from: legacyPath, to: execPath };
   }
 
-  return { getOpenAtLogin, setOpenAtLogin, migrateLegacyOnce };
+  return { getOpenAtLogin, setOpenAtLogin, wasOpenedAtLogin, migrateLegacyOnce };
 }
 
 module.exports = { createLoginSettings };

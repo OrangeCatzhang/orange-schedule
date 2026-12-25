@@ -1,20 +1,28 @@
 // Run only after the stable release and installer are publicly downloadable.
 const fs = require('node:fs');
 const path = require('node:path');
-const { parseRelease } = require('../src/update-checker.cjs');
+const { installerName, parseRelease } = require('../src/update-checker.cjs');
 
 function createManifest(release) {
-  const parsed = parseRelease(release, '0.0.0');
+  // Older clients require a Windows EXE. Keep it first regardless of the build host.
+  const windows = { platform: 'win32', arch: 'x64' };
+  const parsed = parseRelease(release, '0.0.0', windows);
   if (!parsed || !parsed.publishedAt) throw new Error('A published stable release with a valid publication date is required.');
-  const name = 'OrangeSchedule-Setup-' + parsed.version + '.exe';
-  const asset = release.assets.find(item => item && item.name === name);
+  const assets = [];
+  for (const target of [windows, { platform: 'darwin', arch: 'arm64' }, { platform: 'darwin', arch: 'x64' }]) {
+    const result = target === windows ? parsed : parseRelease(release, '0.0.0', target);
+    if (!result) continue;
+    const name = installerName(result.version, target);
+    const asset = release.assets.find(item => item && item.name === name);
+    assets.push({ name, state: 'uploaded', size: asset.size, browser_download_url: result.url });
+  }
   return {
     tag_name: 'v' + parsed.version,
     draft: false,
     prerelease: false,
     published_at: parsed.publishedAt,
     body: parsed.notes,
-    assets: [{ name, state: 'uploaded', size: asset.size, browser_download_url: parsed.url }]
+    assets
   };
 }
 

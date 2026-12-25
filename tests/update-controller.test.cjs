@@ -21,6 +21,7 @@ function release(version = '1.1.10') {
 }
 const response = (version = '1.1.10') => ({ status: 200, json: async () => release(version) });
 const create = options => createUpdateController({
+  platform: 'win32', arch: 'x64',
   currentVersion: '1.1.9',
   fetchImpl: async () => response(),
   ...options
@@ -384,4 +385,24 @@ test('a reentrant observer joins the already established request', async () => {
   assert.strictEqual(initial, joined);
   await initial;
   assert.equal(calls, 1);
+});
+
+test('Mac controller offers only the target DMG and clears it when a later release is Windows-only', async () => {
+  for (const arch of ['arm64', 'x64']) {
+    const input = release('1.10.0');
+    const name = 'OrangeSchedule-1.10.0-mac-' + arch + '.dmg';
+    const url = REPOSITORY_URL + '/releases/download/v1.10.0/' + name;
+    input.assets.push({ name, state: 'uploaded', size: 999, browser_download_url: url });
+    let data = input;
+    const controller = create({ platform: 'darwin', arch, fetchImpl: async () => ({ status: 200, json: async () => data }) });
+    const update = await controller.check({ manual: false });
+    assert.equal(update.phase, 'available');
+    assert.equal(update.release.url, url);
+    data = release('1.10.1');
+    const refreshed = await controller.check();
+    assert.equal(refreshed.phase, 'current');
+    assert.equal(refreshed.error, '');
+    assert.equal(refreshed.release, null);
+    assert.equal(controller.snapshot().release, null);
+  }
 });
