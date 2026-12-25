@@ -1,19 +1,21 @@
 **简体中文** · [English](README.en.md)
 
-# <img src="src/assets/icon.png" alt="" width="38" height="38"> 橙子日程｜面向工作与学习的 Windows AI 助手
+# <img src="src/assets/icon.png" alt="" width="38" height="38"> 橙子日程｜面向工作与学习的 AI 助手（Windows / macOS）
 
 用一句话安排日程，按项目整理待办和笔记。让 AI 根据你选中的计划、用时和笔记生成周报，帮你决定下周先做什么。
 
 免费开源 · 无需注册 · 基础功能可离线使用 · 中英文界面
 
-**[下载 Windows 版](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.9.1/OrangeSchedule-Setup-1.9.1.exe)**　1.9.1 · Windows 10 / 11 x64　｜　[使用指南](docs/planning.md)　｜　[更新记录](https://github.com/OrangeCatzhang/orange-schedule/releases)
+**下载 1.10.0**　**[Mac · Apple 芯片](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.10.0/OrangeSchedule-1.10.0-mac-arm64.dmg)**　·　**[Mac · Intel](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.10.0/OrangeSchedule-1.10.0-mac-x64.dmg)**　·　**[Windows 10 / 11 x64](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.10.0/OrangeSchedule-Setup-1.10.0.exe)**
+
+需要 macOS 13 或更高版本。Mac 版采用临时签名，未经 Apple 公证，首次打开可能受到系统限制。 [安装说明](docs/handbook.md#下载与安装) · [使用指南](docs/planning.md) · [更新记录](https://github.com/OrangeCatzhang/orange-schedule/releases)
 
 <table>
 <tr>
 <td width="50%" valign="top">
 <h3>小橙 AI 助手</h3>
 <blockquote>“明天下午三点安排 45 分钟英语学习，提前十分钟提醒。”</blockquote>
-<p>按 <kbd>Ctrl</kbd> + <kbd>J</kbd> 打开小橙助手。看到日程草稿后，可以接着说“改到下午四点”，确认后再保存。</p>
+<p>按 ⌘J（Mac）或 Ctrl+J（Windows）打开小橙助手。看到日程草稿后，可以接着说“改到下午四点”，确认后再保存。</p>
 <p>也可以搜索、改期或删除计划。批量操作前，你能逐项核对。</p>
 </td>
 <td width="50%" valign="top">
@@ -49,6 +51,6 @@
 
 ---
 
-安装包未签名，Windows 可能提示“未知发布者”。[校验安装包](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.9.1/SHA256SUMS.txt) · [安装与升级](docs/handbook.md#下载与安装) · [常见问题](docs/handbook.md#常见问题)
+Windows 安装包未签名，系统 可能提示“未知发布者”。[校验安装包](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.10.0/SHA256SUMS.txt) · [常见问题](docs/handbook.md#常见问题)
 
 [从源码运行](docs/handbook.md#从源码运行) · [反馈问题](https://github.com/OrangeCatzhang/orange-schedule/issues) · [MIT 许可证](LICENSE)

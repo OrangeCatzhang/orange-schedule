@@ -1,8 +1,8 @@
 [Project home](../README.en.md) · [简体中文](planning.md)
 
-# Orange Schedule 1.9.1 guide
+# Orange Schedule 1.10.0 guide
 
-Use **Important dates** for countdowns and recurring dates. **Weekly review** brings task progress and logged time together. **Assistant** opens from the top right or with **Ctrl+J**. All three features work offline.
+Use **Important dates** for countdowns and recurring dates. **Weekly review** brings task progress and logged time together. **Assistant** opens from the top right or with **⌘J** on Mac or **Ctrl+J** on Windows. All three features work offline.
 
 ## Plan a 45-minute task
 
@@ -90,11 +90,11 @@ Previewing or cancelling sends no report. The model suggests next steps without 
 
 Everyday scheduling, search and weekly statistics work offline. To use a model such as GPT for a more complex request, follow these steps.
 
-1. Open **Settings & backup → Model settings** and turn on **Enable AI**. You can also press **Ctrl+J** and open **Model settings** in the assistant.
+1. Open **Settings & backup → Model settings** and turn on **Enable AI**. You can also press **⌘J / Ctrl+J** and open **Model settings** in the assistant.
 2. Select **OpenAI · GPT**. Keep GPT-5.4 mini or choose another model. Orange Schedule fills in the endpoint.
 3. Select **Get API key** to open the provider’s website. Paste just the key into **API key**. Keep it out of chat messages and GitHub issues.
 4. Select **Save and test** to send a short test message. A failed test leaves your previous settings intact. **Save settings** saves directly without sending a request.
-5. Press **Ctrl+J**, type “Schedule English class tomorrow at 3 pm”, select **Use AI for this message**, and send. Review the draft before saving. For a weekly summary, go to **Weekly review → AI summary**.
+5. Press **⌘J / Ctrl+J**, type “Schedule English class tomorrow at 3 pm”, select **Use AI for this message**, and send. Review the draft before saving. For a weekly summary, go to **Weekly review → AI summary**.
 
 ![Provider, model and API key settings](images/model-settings-en.png)
 

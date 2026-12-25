@@ -2,20 +2,22 @@
 
 # <img src="src/assets/icon.png" alt="" width="38" height="38"> Orange Schedule
 
-**An AI assistant for work and study on Windows**
+**An AI assistant for work and study on Windows and macOS**
 
 Plan your day in plain language and organize tasks and notes by project. Ask AI to turn selected tasks, time logs and notes into a weekly report and suggest what to tackle next.
 
 Free and open source · No account needed · Core features work offline · English and Chinese
 
-**[Download for Windows](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.9.1/OrangeSchedule-Setup-1.9.1.exe)**　1.9.1 · Windows 10 / 11 x64　|　[User guide](docs/planning.en.md)　|　[Releases](https://github.com/OrangeCatzhang/orange-schedule/releases)
+**Download 1.10.0**　**[Mac · Apple silicon](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.10.0/OrangeSchedule-1.10.0-mac-arm64.dmg)**　·　**[Mac · Intel](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.10.0/OrangeSchedule-1.10.0-mac-x64.dmg)**　·　**[Windows 10 / 11 x64](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.10.0/OrangeSchedule-Setup-1.10.0.exe)**
+
+Requires macOS 13 or later. The Mac apps are ad hoc signed and have not been notarized by Apple. macOS may block the first launch. [Installation](docs/handbook.en.md#download-and-install) · [User guide](docs/planning.en.md) · [Releases](https://github.com/OrangeCatzhang/orange-schedule/releases)
 
 <table>
 <tr>
 <td width="50%" valign="top">
 <h3>AI assistant</h3>
 <blockquote>“Schedule 45 minutes of English practice tomorrow at 3 pm. Remind me 10 minutes before.”</blockquote>
-<p>Press <kbd>Ctrl</kbd> + <kbd>J</kbd> to open the assistant. Review the draft or say “Move it to 4 pm” before saving.</p>
+<p>Open the assistant with ⌘J on Mac or Ctrl+J on Windows. Review the draft or say “Move it to 4 pm” before saving.</p>
 <p>You can also search, reschedule or delete tasks. Review each match before confirming a batch change.</p>
 </td>
 <td width="50%" valign="top">
@@ -51,6 +53,6 @@ Tasks and notes are saved locally. AI is off by default. Connect a local model o
 
 ---
 
-The installer is unsigned. Windows may show an unknown publisher warning. [Verify download](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.9.1/SHA256SUMS.txt) · [Install and upgrade](docs/handbook.en.md#download-and-install) · [FAQ](docs/handbook.en.md#frequently-asked-questions)
+The Windows installer is unsigned. Windows may show an unknown publisher warning. [Verify download](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.10.0/SHA256SUMS.txt) · [FAQ](docs/handbook.en.md#frequently-asked-questions)
 
 [Run from source](docs/handbook.en.md#run-from-source) · [Report an issue](https://github.com/OrangeCatzhang/orange-schedule/issues) · [MIT license](LICENSE)

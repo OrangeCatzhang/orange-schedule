@@ -6,13 +6,27 @@
 
 ## Download and Install
 
-**[Download the Windows installer (1.9.1, x64)](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.9.1/OrangeSchedule-Setup-1.9.1.exe)** · [All releases and checksums](https://github.com/OrangeCatzhang/orange-schedule/releases)
+**Download 1.10.0**　**[Mac · Apple silicon](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.10.0/OrangeSchedule-1.10.0-mac-arm64.dmg)**　·　**[Mac · Intel](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.10.0/OrangeSchedule-1.10.0-mac-x64.dmg)**　·　**[Windows 10 / 11 x64](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.10.0/OrangeSchedule-Setup-1.10.0.exe)**
+
+### macOS
+
+In **Apple menu → About This Mac**, look for **Chip** (Apple silicon) or **Processor** (Intel). Open the matching DMG, drag 橙子日程 to Applications and open it from there. The app uses your system language on first launch and supports English and Simplified Chinese.
+
+Requires macOS 13 or later. The Mac apps are ad hoc signed and have not been notarized by Apple. macOS may block the first launch. Check the source and checksum before following [Apple’s guidance](https://support.apple.com/guide/mac-help/mh40616/mac). System notifications and login items may require permission. You can also enable the app’s own reminder window.
+
+Use ⌘J for the assistant, ⌘K for search, ⌘N for a new task and ⌘, for settings. Closing the calendar keeps reminders active. Use the menu bar or Dock to reopen it, and ⌘Q to quit. To move from Windows, export a JSON backup and import it in **Settings & backup**. This is a one-time transfer. Configure AI keys separately.
+
+### Windows
 
 The source code is hosted on GitHub. Windows installers are distributed publicly through GitHub Releases and are not stored in the source repository.
 
 Run the downloaded installer, choose **English** or **简体中文**, then choose an installation location when prompted. End users do not need Node.js or build tools. The installer can create desktop and Start menu shortcuts, and the installed app can be configured to start with Windows.
 
-The current stable version is **1.9.1**. This installer is unsigned. Windows may show an unknown publisher warning. Check the source and [SHA-256 checksum](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.9.1/SHA256SUMS.txt).
+The current stable version is **1.10.0**. This installer is unsigned. Windows may show an unknown publisher warning. Check the source and [SHA-256 checksum](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.10.0/SHA256SUMS.txt).
+
+## New in 1.10.0
+
+Both Apple silicon and Intel builds are available. The app selects updates for the current operating system and architecture.
 
 ## New in 1.9.1
 
@@ -29,7 +43,7 @@ Each review starts with just the week’s dates and totals. Your selections and 
 Check for updates under **Settings & backup**. Before upgrading, save your edits, quit from the tray and install in the same location.
 
 - **Important dates and desktop countdowns** help you track deadlines, milestones, birthdays and anniversaries. Choose multiple reminder days. The widget follows the system date unless you pin a date.
-- **Assistant** opens with **Ctrl+J**. Try “Schedule English class tomorrow at 3 pm”, then “Move it to 4 pm”. Review the draft before saving. Search across tasks and notes, reschedule, or explicitly select and confirm a batch of tasks to complete or delete.
+- **Assistant** opens with **⌘J / Ctrl+J**. Try “Schedule English class tomorrow at 3 pm”, then “Move it to 4 pm”. Review the draft before saving. Search across tasks and notes, reschedule, or explicitly select and confirm a batch of tasks to complete or delete.
 - **Weekly review** shows due tasks, progress, estimates and manually logged time. Reschedule unfinished tasks, save a report to your notebook or export Markdown.
 - **Poetry and quotations** are available under **Reminders**. Choose **Another quote** to read on without sending a notification or opening another window.
 
@@ -43,7 +57,7 @@ These features work offline. For **AI scheduling and weekly summaries**, go to *
 - **To-do and completed lists:** organize tasks by their scheduled date, mark them complete or incomplete, and filter by status.
 - **Daily and weekly desktop sticky notes:** view today's or this week's tasks in a separate desktop window, add tasks quickly and keep changes synchronized with the main calendar.
 - **Bottom placement by default, with an always-on-top option:** the sticky note returns below ordinary windows when opened, unpinned or unfocused. Use the pin button to keep it on top; text input and task checkboxes remain available.
-- **Categories, search and rescheduling:** organize tasks into work, study and life categories, search titles and notes with Ctrl+K, and drag calendar tasks to change their date or time slot.
+- **Categories, search and rescheduling:** organize tasks into work, study and life categories, search titles and notes with ⌘K / Ctrl+K, and drag calendar tasks to change their date or time slot.
 - **Daily, weekday and weekly recurring tasks:** repeat daily or on weekdays (Monday–Friday) through a chosen end date, or repeat weekly for 4, 8 or 12 weeks. Edit each occurrence separately, or mark the selected occurrence and subsequent ones complete, restore them to the to-do list or delete them together.
 - **Scheduled reminders:** get reminders at the scheduled time or in advance through system notifications and a separate reminder window, with a 10-minute snooze and catch-up reminders after resuming.
 - **366 classical quotations and verses:** Chinese classics on nature, friendship, learning and reflection, in a non-repeating rotation that resumes after a restart.
@@ -69,7 +83,7 @@ To revisit a note, schedule a review or a follow-up task from its detail pane. C
 
 ## Getting Started with the Calendar and Desktop To-Do List
 
-Click **New task** or press **N**. Click a date to view its plans, double-click an empty date area to create a plan, or click an existing plan to edit it. Use **Ctrl+K** to search titles and notes.
+Click **New task** or press **N**. Click a date to view its plans, double-click an empty date area to create a plan, or click an existing plan to edit it. Use **⌘K / Ctrl+K** to search titles and notes.
 
 ### View a Calendar Month
 
@@ -117,7 +131,7 @@ The app displays release notes. **Download installer** opens the Windows EXE for
 
 Since 1.1.11, update checks first read a public version file in the repository and make one fallback attempt through the GitHub Releases API only if that fails. This reduces reliance on the shared anonymous API quota. The public file is still subject to network and access restrictions. If both sources fail, Settings shows the reason and keeps **Open official downloads** available. Plans and reminders continue to work, and failed checks do not modify local plans.
 
-**Versions 1.1.8 and earlier do not have update checks and require a manual installation of the current version. If 1.1.9 or 1.1.10 reports a GitHub rate limit, download from this page and manually upgrade to 1.9.1 once to use the public version file.**
+**Versions 1.1.8 and earlier do not have update checks and require a manual installation of the current version. If 1.1.9 or 1.1.10 reports a GitHub rate limit, download from this page and manually upgrade to 1.10.0 once to use the public version file.**
 
 ### Classical Quotations in Reminders
 
@@ -171,7 +185,7 @@ Version 1.1.12 uses consistent window and taskbar icons and separates developmen
 
 ### Is the downloaded EXE an installer or a standalone program?
 
-Run `OrangeSchedule-Setup-1.9.1.exe` to install Orange Schedule, then launch it from the desktop or Start menu. No separate Node.js installation is needed. If you build the unpacked version from source, keep the entire `win-unpacked` folder together. The executable depends on the other files in that folder.
+Run `OrangeSchedule-Setup-1.10.0.exe` to install Orange Schedule, then launch it from the desktop or Start menu. No separate Node.js installation is needed. If you build the unpacked version from source, keep the entire `win-unpacked` folder together. The executable depends on the other files in that folder.
 
 ## Data and Privacy
 
@@ -190,6 +204,8 @@ Use the `WEEKLIGHT_DATA_DIR` environment variable to select another directory. T
 The app has no account service, cloud sync or telemetry. Automatic and manual update checks request only the repository's public version file or GitHub's public release information; they do not upload plans, notes or backups. Automatic checks can be disabled in Settings. Source code and public installers do not include personal plans, backups, browser caches or local verification reports.
 
 ## Run from Source
+
+On a Mac, install Node.js 24 and npm, then run `npm ci`, `npm start` or `npm run dist:mac` from the repository root. The DMG targets the host architecture. Run `bash scripts/verify-mac.sh` to verify it on the same Mac. The steps below cover Windows.
 
 Requirements: **Windows x64, Node.js 22.12 or later, and npm**. The project has been verified with Node.js 24. The native window-layer helper is built with the system's .NET Framework C# compiler, using the .NET Framework 4.x environment on Windows 10 / 11.
 
@@ -225,7 +241,7 @@ npm run test:review
 npm run test:ui
 ```
 
-Routine Windows UI tests use isolated profiles, keep the main window, widget and alerts hidden, and check for unexpected window displays or focus changes. The current source builds to `outputs/weeklight-1.9.1/`. Run `OrangeSchedule-Setup-1.9.1.exe` to install the app or start `win-unpacked/橙子日程.exe` directly with the entire `win-unpacked` folder in place.
+Routine Windows UI tests use isolated profiles, keep the main window, widget and alerts hidden, and check for unexpected window displays or focus changes. The current source builds to `outputs/weeklight-1.10.0/`. Run `OrangeSchedule-Setup-1.10.0.exe` to install the app or start `win-unpacked/橙子日程.exe` directly with the entire `win-unpacked` folder in place.
 
 Native window layering, taskbar branding and startup tests require an interactive Windows desktop and may show windows. To opt in, set `$env:WEEKLIGHT_VISIBLE_TESTS='1'` in a separate PowerShell session and run `npm run test:layer`, `npm run test:branding` or `npm run test:startup`. Close that session to restore the default.
 

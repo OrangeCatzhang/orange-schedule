@@ -1,15 +1,27 @@
 {
-  "tag_name": "v1.9.1",
+  "tag_name": "v1.10.0",
   "draft": false,
   "prerelease": false,
-  "published_at": "2026-12-24T01:25:25.000Z",
-  "body": "## 橙子日程 1.9.1\n\n新建或编辑计划时，在「预计投入时间」里可以直接选 **45 分钟**。选项位于「30 分钟」和「1 小时」之间。新计划仍默认 1 小时，已有计划的时长和提醒设置保持不变。\n\n**Windows 10 / 11 x64**　下载 **OrangeSchedule-Setup-1.9.1.exe**。升级前请保存编辑内容，从系统托盘退出旧版，再安装到原位置。安装包未签名，Windows 可能提示“未知发布者”。可用 SHA256SUMS.txt 核对安装包。\n\n## Orange Schedule 1.9.1\n\nWhen creating or editing a task, you can now choose **45 minutes** under **Estimated effort**, between 30 minutes and 1 hour. New tasks still default to 1 hour. Existing task durations and reminders stay the same.\n\nDownload **OrangeSchedule-Setup-1.9.1.exe** for Windows 10 or 11 x64. Save your edits, quit the app from the system tray and install in the same location. The installer is unsigned. Windows may show an unknown publisher warning. Use SHA256SUMS.txt to verify the download.",
+  "published_at": "2026-12-25T06:25:53.000Z",
+  "body": "## 橙子日程 1.10.0\n\n橙子日程现已支持 Mac。日历、桌面便签、项目与笔记、小橙 AI 助手和 AI 周报在两个平台上都可以使用。应用会按系统和架构选择后续更新包。\n\n- **Apple 芯片 Mac**（M 系列）下载 `OrangeSchedule-1.10.0-mac-arm64.dmg`。\n- **Intel Mac** 下载 `OrangeSchedule-1.10.0-mac-x64.dmg`。\n- **Windows 10 / 11 x64** 下载 `OrangeSchedule-Setup-1.10.0.exe`。\n\nMac 版需要 macOS 13 或更高版本。打开 DMG，将「橙子日程」拖入「应用程序」。按 ⌘J 打开助手、⌘N 新建计划、⌘K 搜索、⌘, 打开设置。关闭主窗口后仍可通过菜单栏或 Dock 打开。\n\nMac 版使用本地临时签名，未经 Apple 开发者 ID 签名和公证。macOS 可能阻止首次打开，登录项与系统通知也可能受限。Windows 安装包未签名。请核对来源和 `SHA256SUMS.txt`。跨平台迁移请在「设置与备份」导出并导入 JSON，模型密钥需另行配置。\n\n## Orange Schedule 1.10.0\n\nOrange Schedule now runs on macOS as well as Windows. Use the calendar, desktop widget, projects, notes, AI assistant and weekly reviews on either platform.\n\nChoose **arm64.dmg** for Apple silicon, **x64.dmg** for Intel Macs or **.exe** for Windows 10 / 11 x64. On macOS 13 or later, drag the app to Applications. Press ⌘J for the assistant, ⌘N for a new task, ⌘K to search and ⌘, for settings.\n\nThe Mac apps are ad hoc signed without Apple Developer ID or notarization. macOS may block first launch or restrict login items and notifications. The Windows installer is unsigned. Check the download against `SHA256SUMS.txt`. To move your data, export and import a JSON backup in Settings & backup. Set up model keys separately.",
   "assets": [
     {
-      "name": "OrangeSchedule-Setup-1.9.1.exe",
+      "name": "OrangeSchedule-Setup-1.10.0.exe",
       "state": "uploaded",
-      "size": 111971936,
-      "browser_download_url": "https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.9.1/OrangeSchedule-Setup-1.9.1.exe"
+      "size": 111973376,
+      "browser_download_url": "https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.10.0/OrangeSchedule-Setup-1.10.0.exe"
+    },
+    {
+      "name": "OrangeSchedule-1.10.0-mac-arm64.dmg",
+      "state": "uploaded",
+      "size": 131509726,
+      "browser_download_url": "https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.10.0/OrangeSchedule-1.10.0-mac-arm64.dmg"
+    },
+    {
+      "name": "OrangeSchedule-1.10.0-mac-x64.dmg",
+      "state": "uploaded",
+      "size": 138240717,
+      "browser_download_url": "https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.10.0/OrangeSchedule-1.10.0-mac-x64.dmg"
     }
   ]
 }
