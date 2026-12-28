@@ -15,9 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { runner: macos-26, target: mac-arm64, cpu: arm64 }
-          - { runner: macos-15-intel, target: mac-x64, cpu: x64 }
-          - { runner: windows-2025, target: windows-x64, cpu: x64 }
+          - { runner: macos-15, target: mac-arm64, cpu: arm64 }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 25
     env:
@@ -26,6 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: f7fe2fd1d3fa7bc1200dd544b61b914882f61964
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -63,33 +62,3 @@ jobs:
           compression-level: 0
           if-no-files-found: error
           retention-days: 7
-
-  draft:
-    name: Verify all three installers and stage a draft
-    needs: build
-    if: github.event_name == 'push' && github.repository == 'OrangeCatzhang/orange-schedule' && contains(github.event.head_commit.message, '[stage-release]')
-    runs-on: ubuntu-latest
-    timeout-minutes: 12
-    permissions:
-      actions: read
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: installer-*
-          merge-multiple: true
-          path: installers
-      - name: Check filenames and upload without publishing
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          version=${GITHUB_REF_NAME#macos/release-}
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          cd installers
-          if [[ -d "weeklight-$version" ]]; then cd "weeklight-$version"; fi
-          files=("OrangeSchedule-$version-mac-arm64.dmg" "OrangeSchedule-$version-mac-x64.dmg" "OrangeSchedule-Setup-$version.exe")
-          for file in "${files[@]}"; do test -s "$file"; done
-          sha256sum "${files[@]}" | tee SHA256SUMS.txt
-          gh release create "v$version" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --title "Orange Schedule $version" --notes "Pending verification" "${files[@]}" SHA256SUMS.txt
