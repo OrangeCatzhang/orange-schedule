@@ -1,0 +1,42 @@
+(function (root, factory) {
+  const dictionary = factory();
+  if (typeof module === 'object' && module.exports) module.exports = dictionary;
+  else root.WeeklightI18n.register(dictionary);
+})(globalThis, () => ({
+  '日程':'Schedule', '记录':'Personal', '工作与回顾':'Work & review',
+  '日记':'Journal', '学习记录':'Study log', '我的日记':'My journal', '写今日日记':'Write today',
+  '搜索日记':'Search journal', '选择日记日期':'Select journal date', '日记正文':'Journal entry',
+  '写下今天想记住的一件事。':'What would you like to remember about today?',
+  '重新载入':'Reload', '删除日记':'Delete entry', '查看当天安排':'View day', '写好了':'Done',
+  '前一天':'Previous day', '后一天':'Next day', '选择学习日期':'Select study date',
+  '实际用时（分钟）':'Actual time (minutes)', '新建学习计划':'Plan a study session',
+  '保存后将计入实际用时，计划自动标为已完成。':'Saving logs the time and marks this study session as completed.',
+  '记学习用时':'Log study time', '当天学习记录':'Study sessions', '搜索当天学习计划':'Search this day',
+  '只统计填写过的实际用时。跨天学习计划计入结束日。':'Only logged minutes count. Multi-day tasks count on their end date.',
+  '{n} 小时':'{n} h', '已学 {time}':'Studied {time}', '今日安排':'Today’s tasks', '当天安排':'Day plan',
+  '查看学习记录':'View study log', '详情':'Details', '今日日记':'Today’s journal', '{day}的日记':'Journal · {day}',
+  '换插图':'Cover', '继续写':'Continue', '写日记':'Write', '选择日记插图':'Choose a journal cover',
+  '按日期自动轮换':'Daily rotation', '已为这一天指定插图':'Custom cover', '只更改这一天的插图。':'Applies to this date only.',
+  '恢复自动轮换':'Restore daily rotation', '已恢复未保存的草稿，请检查后保存。':'Draft recovered. Review it before saving.',
+  '日记中有未保存的草稿。':'There are unsaved journal drafts.', '正在保存日记…':'Saving…', '尚未保存':'Unsaved',
+  '已保存在本机':'Saved locally', '日记仅保存在本机':'Stored on this device',
+  '有日记未能保存。请返回日记页查看。':'Check your journal for unsaved drafts.',
+  '草稿':'Draft', '带日记标签的笔记':'Notes tagged as journals', '显示更多日记':'Show more entries',
+  '删除这篇日记？':'Delete this entry?', '放弃草稿并重新载入？':'Discard your draft and reload?',
+  '此操作无法撤销。':'This cannot be undone.', '放弃草稿':'Discard draft',
+  '全部学习笔记':'All study notes', '分钟':'min', '近 7 天共 {time}':'Last 7 days · {time}', '写学习笔记':'Write a study note',
+  '记下今天学到的内容，之后可以安排复习。':'Write down what you learned and schedule a review.',
+  '这一天还没有学习计划。可以直接记录学习用时。':'No study sessions yet. Log your first session above.',
+  '已保存学习用时':'Study time saved', '填写':'Enter', '{title} 的实际用时（分钟）':'Actual minutes for {title}',
+  '计划 {count} 分钟':'{count} min planned',
+  '湖畔落日':'Sunset lake', '樱花溪桥':'Cherry blossom bridge', '海角灯塔':'Coastal lighthouse',
+  '秋日麦田':'Golden fields', '初雪木屋':'First snowfall', '星河露营':'Camp under the stars', '竹影青山':'Bamboo hills',
+  '日记的日期、内容或插图无效':'Invalid journal date, text or cover',
+  '日记备份无效':'Invalid journal backup',
+  '这篇日记已在别处更新。请先复制草稿，再重新载入。':'Entry changed. Copy your draft before reloading.',
+  '如需清空已有日记，请使用删除日记。':'Use Delete entry to clear a saved entry.',
+  '请先选择冲突日记的版本':'Choose which journal entries to keep.',
+  '这项学习计划已被删除或修改':'This study task was deleted or changed.',
+  '实际用时已更改，请重新载入。':'Actual minutes changed. Please reload.',
+  '备份另含 {count} 篇日记。':'The backup also contains {count} journal entries.'
+}));

@@ -137,7 +137,8 @@
   '将在浏览器下载安装包。下载完成后，退出旧版并安装到原位置。': 'The installer will download in your browser. Once downloaded, quit the old version and install to the same location.',
   '版本 {version} · 更新说明': 'Version {version} · Release notes',
   '此版本未提供更新说明。': 'No release notes were provided for this version.',
-  '橙子日程 {version} 可更新': 'Orange Schedule {version} is available',
+  '新版系统通知': 'System notifications for updates',
+  '每个稳定版只静默提醒一次，点击通知查看更新说明。': 'Get one silent alert per stable release. Click it to read the release notes.',
   '已在浏览器打开官方下载页。': 'Official downloads opened in your browser.',
   '已在浏览器打开安装包下载。': 'Installer download opened in your browser.'
 }));

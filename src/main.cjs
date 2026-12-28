@@ -4,6 +4,7 @@ const {isDeepStrictEqual}=require('node:util');
 const {cleanTask,dueTasks,makeSeries,validateState,at,serializeState,MAX_BACKUP_BYTES,mergeBackup}=require('./core.cjs');
 const {saveNote,saveProject,setItemProjects,linkSavedTasks,pruneTaskLinks,deleteNote,deleteProject,knowledgeConflicts}=require('./knowledge-model.cjs');
 const {saveDate,deleteDate,pruneDateLinks,datesDue,recordAlerts,dateConflicts}=require('./important-store.cjs');
+const {writeDiary,diaryConflicts,saveStudyTime}=require('./diary-model.cjs');
 const {recordChanges}=require('./task-activity.cjs');
 const {createAIService}=require('./ai-service.cjs');
 const {keyPage}=require('./ai-providers.js');
@@ -22,13 +23,15 @@ const windowBranding=createWindowBranding({app});
 const {createLoginSettings}=require('./login-settings.cjs');
 const loginSettings=createLoginSettings({app,loginItemName:APP_ID});
 const {resolveDataPath}=require('./data-path.cjs');
-const {createUpdateController}=require('./update-controller.cjs');
+const {createUpdateController,AUTO_CHECK_INTERVAL_MS}=require('./update-controller.cjs');
+const {createUpdateNotice}=require('./update-notice.cjs');
 const {REPOSITORY_URL}=require('./update-checker.cjs');
 const i18n=require('./i18n.js');
 i18n.register(require('./locale-core.js'));
 i18n.register(require('./locale-dates.js'));
 i18n.register(require('./locale-assistant.js'));
 i18n.register(require('./locale-weekly.js'));
+i18n.register(require('./locale-journal.js'));
 i18n.register({'文件':'File','编辑':'Edit','窗口':'Window','设置与备份':'Settings & backup','桌面便签':'Desktop note','新建计划':'New task','取消':'Cancel'});
 const {readInstallerLanguage,resolveInitialLanguage}=require('./installation-language.cjs');
 const dataDir=resolveDataPath(app.getPath('userData'),process.env.WEEKLIGHT_DATA_DIR);
@@ -40,16 +43,34 @@ if(backgroundTest && (!process.argv.includes('--hidden') || !process.env.WEEKLIG
 fs.mkdirSync(dataDir,{recursive:true});app.setPath('userData',dataDir);
 if(process.platform==='win32')app.setAppUserModelId(resolveAppId(app));
 const dataFile=path.join(dataDir,'plans.json');
-let state={version:1,tasks:[],notes:[],projects:[],importantDates:[],taskEvents:[],weeklyReviews:[],settings:{language:'zh-CN',sound:true,popup:true,checkUpdates:true,widget:normalizePrefs(),reminderRotation:normalizeRotation()},history:[]};
+let state={version:1,tasks:[],notes:[],diaries:[],projects:[],importantDates:[],taskEvents:[],weeklyReviews:[],settings:{language:'zh-CN',sound:true,popup:true,checkUpdates:true,updateNotifications:true,widget:normalizePrefs(),reminderRotation:normalizeRotation()},history:[]};
 let savedLanguage;const hasExistingData=fs.existsSync(dataFile);
 let startupError='',startupPreferenceError='';let win,tray,popup,widgetController,quitting=false;const notifications=new Set();
-const updateController=createUpdateController({platform:process.platform,arch:process.arch,currentVersion:app.getVersion(),fetchImpl:(url,options)=>net.fetch(url,options),onChange:()=>broadcast()});
+const t=(key,values)=>i18n.t(key,values,state.settings.language);
+const updateNoticesEnabled=()=>!quitting&&!startupError&&state.settings.checkUpdates&&state.settings.updateNotifications;
+const updateNotice=createUpdateNotice({
+ dataDir,currentVersion:app.getVersion(),Notification,icon:windowBranding.iconPath,
+ enabled:updateNoticesEnabled,t,
+ open:version=>{
+  if(!win||win.isDestroyed()||updateController.snapshot().release?.version!==version)return;
+  showMain();
+  win.webContents.send('open-update');
+ }
+});
+const updateController=createUpdateController({
+ platform:process.platform,arch:process.arch,currentVersion:app.getVersion(),
+ fetchImpl:(url,options)=>net.fetch(url,options),
+ onChange:update=>{
+  if(update.phase==='current')updateNotice.clear();
+  broadcast();
+ },
+ onAutoUpdate:version=>updateNotice.announce(version)
+});
 try{if(hasExistingData){const raw=JSON.parse(fs.readFileSync(dataFile,'utf8'));state=validateState(raw);
  // Until 1.4, merely browsing the widget persisted the viewed date indefinitely.
  if(!state.settings.widget.datePinned)state.settings.widget.anchor=null;
  savedLanguage=raw.settings?.language;}}
 catch(e){startupError=e.message;fs.copyFileSync(dataFile,path.join(dataDir,'plans-recovery-'+Date.now()+'.json'));}
-const t=(key,values)=>i18n.t(key,values,state.settings.language);
 const errorText=error=>i18n.translateError(error,state.settings.language);
 function persist(next){const temp=dataFile+'.tmp';fs.writeFileSync(temp,serializeState(next),'utf8');if(fs.existsSync(dataFile))fs.copyFileSync(dataFile,dataFile+'.bak');fs.renameSync(temp,dataFile);state=next;}
 function startupStatus(){try{return {autostart:loginSettings.getOpenAtLogin(),autostartError:''};}catch(e){return {autostart:false,autostartError:t(isMac?'无法读取 macOS 登录项状态：{error}':'无法读取 Windows 开机启动状态：{error}',{error:errorText(e)})};}}
@@ -74,7 +95,7 @@ function refreshShellLanguage(){
   const settings=()=>{showMain();win.webContents.send('open-settings');};
   Menu.setApplicationMenu(Menu.buildFromTemplate(macMenu({t,showMain,newTask,openWidget,settings})));
  }
- if(!tray)return;
+ // Build the same localized menu in background tests without creating a visible tray.
  tray?.setToolTip(t('橙子日程 · 提醒在后台运行'));
  const menu=Menu.buildFromTemplate([{label:t('打开橙子日程'),click:showMain},{label:t('桌面便签'),click:openWidget},{label:t('新建计划'),click:newTask},{type:'separator'},{label:t('退出橙子日程（停止提醒）'),click:()=>{quitting=true;app.quit();}}]);
  tray?.setContextMenu(menu);
@@ -203,6 +224,8 @@ app.whenReady().then(()=>{
   if(id!==null&&!state.importantDates.some(item=>item.id===id))throw Error('这项重要日期已被删除');
   showMain();win.webContents.send('open-important-date',id);
  });
+ handle('save-diary',entry=>change(s=>writeDiary(s,entry)),{mainOnly:true});
+ handle('save-study-time',(id,minutes,previous)=>changeTasks(s=>saveStudyTime(s,id,minutes,previous)),{mainOnly:true});
  handle('save-note',(note,projectIds)=>change(s=>saveNote(s,note,projectIds)),{mainOnly:true});
  handle('save-project',project=>change(s=>saveProject(s,project)),{mainOnly:true});
  handle('set-item-projects',(kind,id,projectIds)=>change(s=>setItemProjects(s,kind,id,projectIds)),{mainOnly:true});
@@ -214,11 +237,23 @@ app.whenReady().then(()=>{
  handle('delete-task',id=>changeTasks(s=>{s.tasks=s.tasks.filter(t=>t.id!==id);s.history=s.history.filter(h=>h.taskId!==id);pruneTaskLinks(s);}));
  handle('move-task',(id,date,time)=>{const old=state.tasks.find(x=>x.id===id);if(!old)throw new Error('计划不存在');const t=cleanTask({...old,...shiftTaskDates(old,date),time:time||old.time},old);return changeTasks(s=>{s.tasks=s.tasks.map(x=>x.id===id?t:x);s.history.forEach(h=>{if(h.taskId===id)h.dismissed=true;});});});
  handle('reminder-action',(id,action)=>changeTasks(s=>{const t=s.tasks.find(x=>x.id===id);if(!t)return;if(action==='snooze'){t.snoozeUntil=Date.now()+600000;}else if(action==='done'){t.done=true;t.snoozeUntil=null;}else if(action!=='dismiss')throw new Error('操作无效');s.history.forEach(h=>{if(h.taskId===id)h.dismissed=true;});}));
- handle('settings',settings=>{if('language' in settings&&!['zh-CN','en'].includes(settings.language))throw new Error('不支持的界面语言');if(typeof settings.autostart==='boolean')loginSettings.setOpenAtLogin(settings.autostart);const result=change(s=>{if(settings.language)s.settings.language=settings.language;if(typeof settings.sound==='boolean')s.settings.sound=settings.sound;if(typeof settings.popup==='boolean')s.settings.popup=settings.popup;if(typeof settings.checkUpdates==='boolean')s.settings.checkUpdates=settings.checkUpdates;});if(settings.language)refreshShellLanguage();return result;});
+ handle('settings',settings=>{
+  if('language' in settings&&!['zh-CN','en'].includes(settings.language))throw new Error('不支持的界面语言');
+  if(typeof settings.autostart==='boolean')loginSettings.setOpenAtLogin(settings.autostart);
+  const result=change(s=>{
+   if(settings.language)s.settings.language=settings.language;
+   for(const key of ['sound','popup','checkUpdates','updateNotifications']){
+    if(typeof settings[key]==='boolean')s.settings[key]=settings[key];
+   }
+  });
+  if(!updateNoticesEnabled())updateNotice.clear();
+  if(settings.language)refreshShellLanguage();
+  return result;
+ });
  handle('check-updates',async()=>{await updateController.check({manual:true});return updateSnapshot();});
- handle('dismiss-update',()=>{updateController.dismiss();return updateSnapshot();});
+ handle('dismiss-update',()=>{const u=updateController.dismiss();updateNotice.acknowledge(u.release?.version);return updateSnapshot();});
  handle('open-update-page',async()=>{await shell.openExternal(REPOSITORY_URL+'/releases/latest');return true;});
- handle('download-update',async()=>{const release=updateController.snapshot().release;if(!release)throw new Error('请先检查是否有可用更新');await shell.openExternal(release.url);return true;});
+ handle('download-update',async()=>{const release=updateController.snapshot().release;if(!release)throw new Error('请先检查是否有可用更新');await shell.openExternal(release.url);updateNotice.acknowledge(release.version);return true;});
  handle('test-reminder',()=>{change(nextReminderMessage);notify(t('橙子日程提醒已准备好'),t('这是一条测试通知。')+'\n'+notificationEncouragement());showReminder();return true;});
  handle('next-reminder-message',()=>change(next=>{
   next.settings.reminderRotation=nextFromPreview(next.settings.reminderRotation).rotation;
@@ -235,13 +270,14 @@ app.whenReady().then(()=>{
    ?t('导入 {tasks} 项计划、{notes} 篇笔记和 {projects} 个项目？',{tasks:incoming.tasks.length,notes:incoming.notes.length,projects:incoming.projects.length})
    :t('导入 {count} 项计划？',{count:incoming.tasks.length});
   const confirm=await dialog.showMessageBox(win,{type:'question',buttons:[t('取消'),t('导入并合并')],defaultId:0,cancelId:0,message,
-   detail:t('相同 ID 的计划将使用备份中的内容，其余现有计划保留。导入前会自动保存完整备份。')});
+   detail:(incoming.diaries.length?t('备份另含 {count} 篇日记。',{count:incoming.diaries.length})+'\n':'')+t('相同 ID 的计划将使用备份中的内容，其余现有计划保留。导入前会自动保存完整备份。')});
   if(confirm.response!==1)return null;
-  const findConflicts=()=>[...knowledgeConflicts(state,incoming),...dateConflicts(state,incoming)];
+  const findConflicts=()=>[...knowledgeConflicts(state,incoming),...dateConflicts(state,incoming),...diaryConflicts(state,incoming)];
   const conflicts=findConflicts();
   let choice;
   if(conflicts.length){
-   const examples=conflicts.slice(0,5).map(({local,incoming:item})=>{
+   const examples=conflicts.slice(0,5).map(({local,incoming:item,kind})=>{
+    if(kind==='diary')return t('日记')+' · '+local.date;
     const title=local.title??local.name, other=item.title??item.name;
     return title===other?title:title+' / '+other;
    });
@@ -267,13 +303,15 @@ app.whenReady().then(()=>{
  handle('edit-task',id=>{if(!state.tasks.some(t=>t.id===id))throw new Error('该计划已被删除');showMain();win.webContents.send('edit-task',id);});
  if(process.argv.includes('--widget'))widgetController.open();else widgetController.restore();
  handle('quit',()=>{quitting=true;app.quit();});
- const automaticUpdateCheck=()=>{if(state.settings.checkUpdates)updateController.check({manual:false});};
- setTimeout(()=>{automaticUpdateCheck();setInterval(automaticUpdateCheck,6*60*60*1000).unref();},7000).unref();
+ const automaticUpdateCheck=()=>{if(!quitting&&!startupError&&state.settings.checkUpdates)updateController.check({manual:false});};
+ setTimeout(()=>{automaticUpdateCheck();setInterval(automaticUpdateCheck,AUTO_CHECK_INTERVAL_MS).unref();},7000).unref();
  setTimeout(tick,3000);setInterval(tick,5000);powerMonitor.on('resume',()=>{
   refreshWeekly();
   const widget=widgetController?.getWindow();
   if(widget&&!widget.isDestroyed())widget.webContents.send('refresh-date');
   setTimeout(tick,1500);
+  // Allow connectivity to resume. The controller coalesces checks within six hours.
+  setTimeout(automaticUpdateCheck,10000).unref();
  });
 });
 app.on('before-quit',()=>{quitting=true;try{widgetController?.shutdown();}catch(e){console.error('Widget bounds not saved:',e.message);}});

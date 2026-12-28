@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 340" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#fff7e8"/><stop offset=".48" stop-color="#ffebce"/><stop offset=".81" stop-color="#fdd4ac"/><stop offset="1" stop-color="#eff1e6"/></linearGradient>
+ <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffa74e"/><stop offset="1" stop-color="#f47539"/></linearGradient>
+ <linearGradient id="water" x1="0" y1="0" x2=".1" y2="1"><stop stop-color="#fbe6bc"/><stop offset=".4" stop-color="#f1dec1"/><stop offset="1" stop-color="#94bdb1"/></linearGradient>
+ <linearGradient id="reflection"><stop stop-color="#ffc785" stop-opacity="0"/><stop offset=".6" stop-color="#ffbf68" stop-opacity=".8"/><stop offset="1" stop-color="#ffbf68" stop-opacity="0"/></linearGradient>
+ <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3" stitchTiles="stitch"/></filter>
+ <g id="cedar"><path d="M0 0 -1 -46 -4 -19 -3 -21 -7 -10 -4 -13 -9 -2 -6 -4 -11 5 0 2 10 5 6 -5 8 -3 4 -13 6 -12 2 -23 4 -21 -1 -46"/><path d="M-1 -14V10" fill="none" stroke="currentColor" stroke-width="2"/></g>
+</defs>
+<g fill="none" stroke="#614c39" stroke-width="1.8" stroke-linecap="round">
+<path d="M318 140q9 0 12 6 2-9 14-12M292 158q6 0 9 4 3-6 9-6M356 163q6 0 8 4 1-5 8-7"/></g>
+<path fill="#ffe7c9" opacity=".64" d="M455 150h85v5h-121zM377 169h74l-16 2H350z"/>
+<path fill="#edc69d" d="M0 258v-49l45-9 44 2 30-9 22 4 24-9 19 3 12-4 35 8 23-10 19-4 34 15 32-9 32 8 58-8 43-19 31-7 33 5 4-5v97z"/>
+<path fill="#c2be9c" d="M0 213l64-5 51 7 46-11 33 11 70-8 41-8 19 5 32 5 25-6 21-3 22-9 28 1 19-9 26-7 24-13 19-5v112H0z"/>
+<path fill="#96ad98" d="M0 193l37 2 28 9 35 5 44 7 26-6 22 3 38 12 54-4 42-9 18 4 65-12 18 1 31-7 20-10 46-8 16-9v100H0z"/>
+<path fill="#81a18e" d="M0 191l48 11 43 13 59 5 48 11 55 2 45 6 93-19 22-8 20 3 40-8 30-12 37-14v84H0z"/>
+<path fill="url(#water)" d="M0 235h540v105H0z"/>
+<path fill="url(#reflection)" d="M278 235h210v105H270z"/>
+<g fill="#6c9587"><path d="M0 203q45 3 93 20l69 7 44 12 41 4H0M540 202l-32 11-50 5-23 8-57 6-56 4h218"/></g>
+<g stroke-linecap="round" fill="none">
+<path stroke="#fff4d5" stroke-width="2" d="M378 238h60m-46 4h43m-69 3h36m-17 6h49m-78 6h58m-22 4h48m-57 7h28m-13 6h57m-141 11h107m-61 15h68m-29 7h72m-89 14h30"/>
+<path stroke="#fff5cc" d="M226 257h73m-31-9h65m-15 13h66m-33 11h72m-52 3h-89m-40 20h93m-36-5h-94m85 24h153m-21-13h80"/>
+<path stroke="#71998a" stroke-opacity=".6" d="M0 267h210m-43 7h92m12 8h49m-114 29h140m-67 11h60m96-37h80m-47-27h84m-58 6h-47"/>
+</g>
+<path fill="#598579" d="M0 210l66 7 41 16 26 2 37 14 57 9 36 4H0zM540 213l-18 6-18 7-18 10-49 8h103z"/>
+<g fill="#508171" color="#508171"><use href="#cedar" transform="translate(115 240) scale(.5 .65)"/><use href="#cedar" transform="translate(126 241) scale(.45 .43)"/><use href="#cedar" transform="translate(138 245) scale(.65 .78)"/><use href="#cedar" transform="translate(150 247) scale(.35 .55)"/><use href="#cedar" transform="translate(160 251) scale(.5 .42)"/><use href="#cedar" transform="translate(477 238) scale(.5 .4)"/><use href="#cedar" transform="translate(492 234) scale(.5 .66)"/><use href="#cedar" transform="translate(506 230) scale(.65 .76)"/></g>
+<g fill="#37695c" color="#37695c"><path d="M0 243l41 3 17 7 37 8 49 5 53 16 51 9 31 8H0zM540 222l-17 7-14 17-36 6-28 7h95z"/>
+<use href="#cedar" transform="translate(14 242) scale(1.7 1.6)"/><use href="#cedar" transform="translate(34 253) scale(1.2 1.4)"/><use href="#cedar" transform="translate(61 254) scale(1.5 1.8)"/><use href="#cedar" transform="translate(78 257) scale(.9 1.15)"/><use href="#cedar" transform="translate(87 264) scale(1.1 1.45)"/><use href="#cedar" transform="translate(102 270) scale(.83 1)"/><use href="#cedar" transform="translate(121 266) scale(.6 .8)"/><use href="#cedar" transform="translate(135 270) scale(1 .65)"/><use href="#cedar" transform="translate(149 276) scale(.7 .78)"/><use href="#cedar" transform="translate(176 284) scale(.62 .84)"/><use href="#cedar" transform="translate(193 283) scale(.45 .64)"/><use href="#cedar" transform="translate(533 242) scale(1 1.34)"/><use href="#cedar" transform="translate(515 244) scale(.72 1.05)"/><use href="#cedar" transform="translate(503 247) scale(.52 .57)"/></g>
+<path d="M270 274q21 3 42-1l-6 6h-28z" fill="#654735"/><path d="M291 247l-13 24h13z" fill="#fff9eb"/><path d="M293 250l11 20h-11z" fill="#fffdf8"/><path d="M292 246v28" stroke="#56432c"/>
+<g fill="#234e45" color="#234e45"><path d="M0 249l35 11 39 17 41 8 29 9 45 6 41 14 40 9 55 7 34 10H0zM540 289l-29 18-31 9-29 15-26 9h115z"/>
+<use href="#cedar" transform="translate(8 290) scale(2.8 3.3)"/><use href="#cedar" transform="translate(39 293) scale(2.3 2.75)"/><use href="#cedar" transform="translate(65 302) scale(2.15 2.05)"/><use href="#cedar" transform="translate(102 298) scale(1.5 1.72)"/><use href="#cedar" transform="translate(122 304) scale(1.1 1.4)"/><use href="#cedar" transform="translate(140 309) scale(.92 1.1)"/><use href="#cedar" transform="translate(164 313) scale(1.16 1.42)"/><use href="#cedar" transform="translate(188 315) scale(.7 .75)"/><use href="#cedar" transform="translate(205 317) scale(.6 .7)"/><use href="#cedar" transform="translate(219 322) scale(.6 .8)"/><use href="#cedar" transform="translate(240 325) scale(.85 .61)"/><use href="#cedar" transform="translate(502 320) scale(1.1 .95)"/><use href="#cedar" transform="translate(522 329) scale(1.6 1.6)"/><use href="#cedar" transform="translate(539 324) scale(1.6 1.92)"/></g>
+<path fill="#526456" filter="url(#paper)" opacity=".089" d="M0 0H540V340H0z"/>
+</svg>

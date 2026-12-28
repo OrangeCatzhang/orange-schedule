@@ -26,4 +26,5 @@ export WEEKLIGHT_EXECUTABLE="$bundle/Contents/MacOS/$exe"
 test "$(lipo -archs "$WEEKLIGHT_EXECUTABLE")" = "$(uname -m)"
 node scripts/verify-package-source.cjs "$bundle/Contents/Resources/app.asar"
 npm run test:mac
+npm run test:journal
 npm run test:updates

@@ -2,7 +2,7 @@ const { checkForUpdate } = require('./update-checker.cjs');
 
 const AUTO_CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000;
 
-function createUpdateController({ currentVersion, platform, arch, fetchImpl, onChange = () => {}, now = Date.now } = {}) {
+function createUpdateController({ currentVersion, platform, arch, fetchImpl, onChange = () => {}, onAutoUpdate, now = Date.now } = {}) {
   let state = {
     phase: 'idle',
     currentVersion,
@@ -65,6 +65,13 @@ function createUpdateController({ currentVersion, platform, arch, fetchImpl, onC
       })
       .then(() => {
         publish();
+        // A user-initiated check (including one joining an automatic check)
+        // already has its own UI. Never notify for stale data retained on error.
+        if (!flight.manual && state.phase === 'available' && !state.dismissed) {
+          try { onAutoUpdate?.(state.release.version); } catch {
+            // Desktop notification services are optional. Keep the in-app banner.
+          }
+        }
         return snapshot();
       })
       .finally(() => {

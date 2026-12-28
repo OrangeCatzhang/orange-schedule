@@ -4,6 +4,8 @@
   else root.WeeklightI18n.register(entries);
 })(globalThis,()=>({
   '橙子日程':'Orange Schedule',
+  '橙子日程 {version} 可更新':'Orange Schedule {version} is available',
+  '点击查看更新说明，选择是否下载。':'Click to read the release notes and decide whether to download.',
   '橙子日程 · 计划你的每一周':'Orange Schedule · Plan your weeks',
   '橙子日程 · 桌面便签':'Orange Schedule · Desktop note',
   '橙子日程 · 提醒':'Orange Schedule · Reminder',

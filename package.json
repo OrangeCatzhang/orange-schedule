@@ -1,6 +1,6 @@
 {
   "name": "weeklight",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "description": "橙子日程 · Windows 与 macOS 日程管理和 AI 助手",
   "main": "src/main.cjs",
   "author": "OrangeCatzhang",
@@ -29,6 +29,7 @@
     "test:updates": "node tests/update-desktop.cjs",
     "test:branding": "node tests/window-branding-desktop.cjs",
     "test:language": "node tests/language-desktop.cjs && node tests/language-backend.cjs",
+    "test:journal": "node tests/journal-desktop.cjs",
     "test:knowledge": "node tests/knowledge-desktop.cjs && node tests/knowledge-backend.cjs",
     "test:review": "node tests/review-desktop.cjs && node tests/review-sharing-desktop.cjs",
     "test:assistant": "node tests/assistant-desktop.cjs",
@@ -43,7 +44,7 @@
     "appId": "local.weeklight.planner",
     "productName": "橙子日程",
     "directories": {
-      "output": "outputs/weeklight-1.10.0"
+      "output": "outputs/weeklight-1.11.0"
     },
     "files": [
       "src/**/*",

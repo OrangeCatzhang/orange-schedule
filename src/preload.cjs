@@ -13,6 +13,8 @@ contextBridge.exposeInMainWorld('weeklight',{
  dismissDateAlert:id=>ipcRenderer.invoke('dismiss-date-alert',id),
  openImportantDate:id=>ipcRenderer.invoke('open-important-date',id),
  onOpenImportantDate:fn=>ipcRenderer.on('open-important-date',(_,id)=>fn(id)),
+ saveDiary:entry=>ipcRenderer.invoke('save-diary',entry),
+ saveStudyTime:(id,minutes,previous)=>ipcRenderer.invoke('save-study-time',id,minutes,previous),
  saveNote:(note,projectIds)=>ipcRenderer.invoke('save-note',note,projectIds),
  saveProject:project=>ipcRenderer.invoke('save-project',project),
  setItemProjects:(kind,id,projectIds)=>ipcRenderer.invoke('set-item-projects',kind,id,projectIds),
@@ -31,6 +33,7 @@ contextBridge.exposeInMainWorld('weeklight',{
  showMain:()=>ipcRenderer.invoke('show-main'),quit:()=>ipcRenderer.invoke('quit'),
  onState:fn=>{ipcRenderer.on('state',(_,s)=>fn(s));},
  onNew:fn=>{ipcRenderer.on('new-task',(_,date)=>fn(date));},
+ onOpenUpdate:fn=>{ipcRenderer.on('open-update',()=>fn());},
  onOpenSettings:fn=>{ipcRenderer.on('open-settings',()=>fn());},
  onError:fn=>{ipcRenderer.on('app-error',(_,message)=>fn(message));}
 });

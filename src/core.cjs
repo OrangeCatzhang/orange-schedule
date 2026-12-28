@@ -76,6 +76,7 @@ function makeSeries(task, repeat=1) {
   }
   return result;
 }
+const { readDiaries, mergeDiaries } = require('./diary-model.cjs');
 function validateState(raw) {
   if (raw?.version!==1||!Array.isArray(raw.tasks)||raw.tasks.length>10000) throw new Error('不是有效的橙子日程备份（最多 10000 项）');
   const ids=new Set();
@@ -96,7 +97,7 @@ function validateState(raw) {
     if(entry.importantDateId===undefined)return typeof entry.taskId==='string';
     return dateIds.has(entry.importantDateId)&&isDateKey(entry.occurrence)&&entry.taskId===undefined;
   }).slice(-300):[];
-  return {version:1,tasks,...knowledge,importantDates,taskEvents:readEvents(raw.taskEvents),weeklyReviews:readArchives(raw.weeklyReviews),settings:{language:normalizeLanguage(raw.settings?.language),sound:raw.settings?.sound!==false,popup:raw.settings?.popup!==false,checkUpdates:raw.settings?.checkUpdates!==false,widget:normalizePrefs(raw.settings?.widget),reminderRotation:normalizeRotation(raw.settings?.reminderRotation)},history};
+  return {version:1,tasks,...knowledge,diaries:readDiaries(raw.diaries),importantDates,taskEvents:readEvents(raw.taskEvents),weeklyReviews:readArchives(raw.weeklyReviews),settings:{language:normalizeLanguage(raw.settings?.language),sound:raw.settings?.sound!==false,popup:raw.settings?.popup!==false,checkUpdates:raw.settings?.checkUpdates!==false,updateNotifications:raw.settings?.updateNotifications!==false,widget:normalizePrefs(raw.settings?.widget),reminderRotation:normalizeRotation(raw.settings?.reminderRotation)},history};
 }
 function serializeState(state) {
   const json=JSON.stringify(state,null,2);
@@ -118,6 +119,6 @@ function mergeBackup(state,incoming,choice) {
   const existingDates=new Map(state.importantDates.map(item=>[item.id,item]));
   const changed=new Set(importantDates.filter(item=>existingDates.has(item.id)&&!sameSchedule(item,existingDates.get(item.id))).map(item=>item.id));
   const history=state.history.filter(entry=>!changed.has(entry.importantDateId));
-  return {...state,tasks,...knowledge,importantDates,history,taskEvents:mergeEvents(state.taskEvents,incoming.taskEvents),weeklyReviews:mergeArchives(state.weeklyReviews,incoming.weeklyReviews)};
+  return {...state,tasks,...knowledge,diaries:mergeDiaries(state,incoming,choice),importantDates,history,taskEvents:mergeEvents(state.taskEvents,incoming.taskEvents),weeklyReviews:mergeArchives(state.weeklyReviews,incoming.weeklyReviews)};
 }
 module.exports={dateKey,at,cleanTask,dueTasks,makeSeries,validateState,MAX_BACKUP_BYTES,serializeState,mergeBackup};

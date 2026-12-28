@@ -100,7 +100,14 @@
     layout.append(index, detail);
     host.append(layout);
   }
+  function syncNavigation() {
+    if (view!=='notebook') return;
+    for (const name of ['study-notes','notebook']) {
+      document.querySelector('nav [data-view="'+name+'"]').classList.toggle('active', (name==='study-notes') === (typeFilter==='study'));
+    }
+  }
   function updateContent() {
+    syncNavigation();
     const notebook = view === 'notebook';
     const query = filters[view].trim().toLocaleLowerCase();
     const source = notebook ? notes().slice().sort((a, b) => b.updated - a.updated) : projects();
@@ -430,7 +437,7 @@
       openProject(selected);
     }, name);
   }
-  function editNote(id, { task, projectId } = {}) {
+  function editNote(id, { task, projectId, initialType } = {}) {
     const note = id ? requireItem(notes(), id) : {};
     const dialog = modal(id ? '编辑记录' : '写记录', '保存');
     const title = textField(dialog.content, '记录标题', 'title', note.title || task?.title);
@@ -443,7 +450,7 @@
       option.value = value;
       type.append(option);
     }
-    type.value = note.type || (task?.category === 'study' || (!task && !projectId && typeFilter === 'study') ? 'study' : 'work');
+    type.value = note.type || initialType || (task?.category === 'study' || (!task && !projectId && typeFilter === 'study') ? 'study' : 'work');
     field(dialog.content, '记录类型', type);
     const body = textField(dialog.content, '正文', 'body', note.body, true);
     body.maxLength = 20000;
@@ -494,7 +501,14 @@
     host = document.querySelector('#knowledge-content');
     host.addEventListener('click', event => event.stopPropagation());
   }
-  window.WeeklightKnowledge = Object.freeze({ init, render, readNote, openProject, chooseProjects,
+  window.WeeklightKnowledge = Object.freeze({ init, render, readNote, openProject, chooseProjects, syncNavigation,
+    writeStudyNote() { editNote(null, { initialType: 'study' }); },
+    selectNotes(filter) {
+      typeFilter = filter;
+      filters.notebook = '';
+      if (view === 'notebook' && search) search.value = '';
+      lastState = null;
+    },
     capture(taskId) { editNote(null, { task: requireItem(tasks(), taskId) }); },
     focusSearch() { search?.focus(); }
   });

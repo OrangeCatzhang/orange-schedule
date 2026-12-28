@@ -1,7 +1,12 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],api=window.weeklight;
 const i18n=window.WeeklightI18n,tr=(text,values)=>i18n.t(text,values);
 const dates=window.WeeklightDates;
-const paths={chart:'M4 4v16h16M8 16v-4M13 16V6M18 16V9',spark:'M10 4c1 6 2 7 8 8-6 1-7 2-8 8-1-6-2-7-8-8 6-1 7-2 8-8zm9-2v6m-3-3h6',flag:'M5 22V4c6-4 8 4 15 0v11c-7 4-9-4-15 0',folder:'M3 7V5h6l2 2h10v12H3z',book:'M4 4h6c1 0 2 1 2 2 1-1 2-2 4-2h4v14h-5c-2 0-3 1-3 2 0-1-1-2-3-2H4zM12 6v14',widget:'M4 4h16v16H4zM4 9h16M9 9v11M12 13h5M12 16h4',plus:'M12 5v14M5 12h14',calendar:'M4 5h16v16H4zM7 3v4M17 3v4M4 10h16M8 14h2M14 14h2M8 17h2',sun:'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0',bell:'M18 8a6 6 0 0 0-12 0c0 7-2 7-2 9h16c0-2-2-2-2-9M10 21h4',check:'m5 12 4 4L19 6',settings:'m9 3-1 3-3 1 1 3-2 2 2 2-1 3 3 1 1 3h6l1-3 3-1-1-3 2-2-2-2 1-3-3-1-1-3zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',search:'M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0m-2 4 6 6',left:'m14 6-6 6 6 6',right:'m9 6 6 6-6 6',shield:'m12 3 8 3v6c0 4-8 9-8 9s-8-5-8-9V6zM8 12l3 3 5-6',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2',leaf:'M20 4C7 2 2 8 6 16s16 3 14-12ZM5 21l10-12',arrow:'M7 17 17 7M7 7h10v10'};
+const paths={
+ journal:'M5 4h14v16H5zM8 4v16M11 4v8l2-2 2 2V4M5 17h14',
+ bars:'M4 3v17h17M8 16v-4m5 4V5m5 11V9',
+ pen:'m15 5 4 4m-14 6 12-12 4 4-12 12-6 2zM12 20h8',
+ picture:'M3 4h18v16H3zM3 16l5-5 5 5 3-3 5 5M16 8h.1',
+ chart:'M4 4v16h16M8 16v-4M13 16V6M18 16V9',spark:'M10 4c1 6 2 7 8 8-6 1-7 2-8 8-1-6-2-7-8-8 6-1 7-2 8-8zm9-2v6m-3-3h6',flag:'M5 22V4c6-4 8 4 15 0v11c-7 4-9-4-15 0',folder:'M3 7V5h6l2 2h10v12H3z',book:'M4 4h6c1 0 2 1 2 2 1-1 2-2 4-2h4v14h-5c-2 0-3 1-3 2 0-1-1-2-3-2H4zM12 6v14',widget:'M4 4h16v16H4zM4 9h16M9 9v11M12 13h5M12 16h4',plus:'M12 5v14M5 12h14',calendar:'M4 5h16v16H4zM7 3v4M17 3v4M4 10h16M8 14h2M14 14h2M8 17h2',sun:'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0',bell:'M18 8a6 6 0 0 0-12 0c0 7-2 7-2 9h16c0-2-2-2-2-9M10 21h4',check:'m5 12 4 4L19 6',settings:'m9 3-1 3-3 1 1 3-2 2 2 2-1 3 3 1 1 3h6l1-3 3-1-1-3 2-2-2-2 1-3-3-1-1-3zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',search:'M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0m-2 4 6 6',left:'m14 6-6 6 6 6',right:'m9 6 6 6-6 6',shield:'m12 3 8 3v6c0 4-8 9-8 9s-8-5-8-9V6zM8 12l3 3 5-6',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2',leaf:'M20 4C7 2 2 8 6 16s16 3 14-12ZM5 21l10-12',arrow:'M7 17 17 7M7 7h10v10'};
 const icon=name=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(paths[name]||paths.calendar)+'"/></svg>';
 $$('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -15,9 +20,12 @@ let anchor=mode==='month'?monthStart(new Date()):monday(new Date());
 const anchorFor=d=>mode==='month'?monthStart(d):monday(d);
 let dragId=null,dragOffset=0,dragCandidate=false,deferredRender=false,repeatEndAuto=true,editorSpanDays=1,editorSpanSource='end';
 const knowledge=window.WeeklightKnowledge;
+const journal=window.WeeklightJournal;
+const isJournalView=()=>view==='diary'||view==='study';
+let lastToday=today();
 const dateView=window.WeeklightDateView,important=window.ImportantDates;
 const isKnowledgeView=()=>view==='notebook'||view==='projects';
-let sourceNote=null,editorSnapshot='';
+let sourceNote=null,editorSnapshot='',recordingStudy=false;
 function currentFormValues(){
  return JSON.stringify([...new FormData($('#task-form')).entries()]);
 }
@@ -49,7 +57,8 @@ function applyLanguage(){
   $('#settings-button').title=tr('设置与备份')+' (⌘,)';
  }
  for(const selector of ['#form-error','#settings-error','#toast']){const node=$(selector);if(node.textContent)node.textContent=i18n.translateError(node.textContent);}
- $('#editor-title').textContent=tr(editing?'编辑计划':'新建计划');
+ $('#editor-title').textContent=tr(recordingStudy?'记学习用时':editing?'编辑计划':'新建计划');
+ if(recordingStudy)$('#actual-field span').textContent=tr('实际用时（分钟）');
  const duration=$('#task-form').elements.duration;
  [...duration.options].filter(o=>!o.dataset.i18n).forEach(o=>{o.textContent=tr('{count} 分钟',{count:o.value});});
  if($('#editor').open){syncRepeatOptions(false);syncTaskSpan('language');}
@@ -66,6 +75,13 @@ function render(){
  // Keep native drag sources attached while cross-window state updates arrive.
  if(dragId||dragCandidate){deferredRender=true;return;}
  deferredRender=false;
+ const now=today();
+ if(now!==lastToday){
+  if(view==='today'&&selected===lastToday){selected=now;mini=parse(now);anchor=anchorFor(mini);}
+  journal.newDay(lastToday,now);
+  lastToday=now;
+ }
+ $('.workspace').dataset.page=view;
  $$('.nav-item[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
  $('#today-count').textContent=state.tasks.filter(t=>t.date<=today()&&!t.done).length;
  $('#today-count').title=tr('今天及之前尚未完成的计划');
@@ -76,24 +92,29 @@ function render(){
  const summaryTasks=state.tasks.filter(t=>inRange(t,monday(new Date()),28)),done=summaryTasks.filter(t=>t.done).length;
  const hours=summaryTasks.filter(t=>!t.done).reduce((a,t)=>a+t.duration,0)/60;
  $('#summary').innerHTML=[['calendar','未来四周',summaryTasks.length,'项计划',''],['check','已完成',done,'项计划',summaryTasks.length?Math.round(done/summaryTasks.length*100)+tr('% 完成率'):''],['clock','待办预计用时',Number(hours.toFixed(1)),'小时','']].map(a=>'<div class="stat-card"><div class="stat-icon">'+icon(a[0])+'</div><div class="stat-copy"><span>'+tr(a[1])+'</span><div class="stat-number">'+a[2]+'<small>'+tr(a[3])+'</small></div></div><div class="stat-caption">'+a[4]+'</div></div>').join('');
- $('#page-title').textContent=tr({calendar:'计划日历',today:'今天',inbox:'提醒中心',done:'已完成',projects:'项目',notebook:'知识记录本',weekly:'每周回顾',dates:'重要日期'}[view]);
- $('#page-subtitle').textContent=tr({calendar:'安排未来几周，也掌握今天要做的事。',today:'今天的安排与此前未完成的计划，一起查看。',inbox:'处理到时提醒，或选择稍后再次提醒。',done:'查看已经完成的计划，回顾每天的进展。',projects:'汇总一个项目的计划和笔记。',notebook:'整理项目经验和学习笔记，安排下一次复习。',weekly:'回顾本周进展，安排接下来的计划。',dates:'查看倒计时、生日、纪念日和项目节点。'}[view]);
+ $('#page-title').textContent=tr({diary:'日记',study:'学习记录',calendar:'计划日历',today:selected===today()?'今天':'当天安排',inbox:'提醒中心',done:'已完成',projects:'项目',notebook:'知识记录本',weekly:'每周回顾',dates:'重要日期'}[view]);
+ $('#page-subtitle').textContent=tr({diary:'',study:'',calendar:'安排未来几周，也掌握今天要做的事。',today:i18n.formatDate(selected,{year:'numeric',month:'long',day:'numeric',weekday:'long'}).replace('日星期','日　星期'),inbox:'处理到时提醒，或选择稍后再次提醒。',done:'查看已经完成的计划，回顾每天的进展。',projects:'汇总一个项目的计划和笔记。',notebook:'整理项目经验和学习笔记，安排下一次复习。',weekly:'回顾本周进展，安排接下来的计划。',dates:'查看倒计时、生日、纪念日和项目节点。'}[view]);
  const searchButton=$('#search-button');
- const searchLabel=view==='weekly'?'搜索所选周的计划':view==='dates'?'搜索日期、项目或计划':view==='projects'?'搜索项目名称或说明':view==='notebook'?'搜索标题、正文或标签':'搜索计划';
+ const searchLabel=view==='diary'?'搜索日记':view==='study'?'搜索当天学习计划':view==='weekly'?'搜索所选周的计划':view==='dates'?'搜索日期、项目或计划':view==='projects'?'搜索项目名称或说明':view==='notebook'?'搜索标题、正文或标签':'搜索计划';
  searchButton.setAttribute('aria-label',tr(searchLabel));
  const mac=state.platform==='darwin';
- searchButton.title=isKnowledgeView()||view==='dates'||view==='weekly'
+ searchButton.title=isJournalView()||isKnowledgeView()||view==='dates'||view==='weekly'
   ? tr(searchLabel)+(mac?' (⌘K)':' (Ctrl+K)')
   : tr(mac?'搜索计划 ⌘K':'搜索计划 Ctrl+K');
  $('#knowledge-content').hidden=!isKnowledgeView();
  $('#dates-content').hidden=view!=='dates';
  $('#weekly-content').hidden=view!=='weekly';
- $('#summary').hidden=isKnowledgeView()||view==='dates'||view==='weekly';
- $('.content-layout').hidden=isKnowledgeView()||view==='dates'||view==='weekly';
+ $('#journal-content').hidden=view!=='diary';
+ $('#study-content').hidden=view!=='study';
+ const showPlanner=!isJournalView()&&!isKnowledgeView()&&view!=='dates'&&view!=='weekly';
+ $('#summary').hidden=!showPlanner||view==='today';
+ $('.content-layout').hidden=!showPlanner;
+ $('#today-strip').hidden=$('#agenda-title').hidden=view!=='today';
  window.WeeklightReview.badge();
+ if(isJournalView()){renderMini();journal.render(view);return;}
  if(view==='weekly'){renderMini();window.WeeklightReview.render();return;}
  if(view==='dates'){renderMini();dateView.render();return;}
- if(isKnowledgeView()){renderMini();knowledge.render(view);return;}
+ if(isKnowledgeView()){renderMini();knowledge.render(view);knowledge.syncNavigation();return;}
  $('#filter-label').textContent=tr(filter?cats[filter].name:'全部计划')+(query?tr(' · 搜索结果'):'');
  $('.segmented').hidden=view!=='calendar';
  $('#previous').disabled=view!=='calendar';$('#next').disabled=view!=='calendar';
@@ -107,7 +128,7 @@ function render(){
  $('#show-completed').checked=showCompleted;
  $('.view-options').hidden=view==='inbox';
  $$('#list-filter button').forEach(b=>{b.classList.toggle('active',b.dataset.status===listStatus);b.setAttribute('aria-pressed',String(b.dataset.status===listStatus));});
- let visible=filtered().filter(t=>view==='today'?(dates.occursOn(t,today())||isOverdue(t)):view==='done'?t.done:inRange(t));
+ let visible=filtered().filter(t=>view==='today'?(dates.occursOn(t,selected)||(selected===today()&&isOverdue(t))):view==='done'?t.done:inRange(t));
  if(isList)visible=visible.filter(matchesStatus);
  else if(view==='calendar'&&!showCompleted)visible=visible.filter(t=>!t.done);
  $('#view-count').textContent=tr('{todo} 待办 · {done} 已办',{todo:visible.filter(t=>!t.done).length,done:visible.filter(t=>t.done).length});
@@ -118,7 +139,9 @@ function render(){
  else if(view==='calendar'&&mode==='week')renderWeek();
  else renderList(pending);
  if($('.week-scroll'))$('.week-scroll').scrollTop=scroll??8*72;
- renderMini();renderPanel();
+ renderMini();
+ if(view==='today')journal.renderToday(selected,filtered(),importantMarks(selected));
+ else renderPanel();
 }
 function event(t,extra='',className=''){
  const spanning=dates.spanDays(t)>1;
@@ -210,14 +233,16 @@ function renderList(pending){
   const alertRows=alerts.map(({entry,item})=>'<div class="reminder-row"><h3>'+esc(item.title)+'</h3><p>'+tr('重要日期')+' · '+esc(entry.occurrence)+'</p><div class="actions"><button class="small-button" data-important-id="'+esc(item.id)+'">'+tr('查看日期')+'</button><button class="text-button" data-dismiss-date="'+esc(entry.id)+'">'+tr('知道了')+'</button></div></div>').join('');
   $('#calendar').innerHTML='<div class="list-view">'+inboxQuote()+alertRows+(hs.length||alerts.length?hs.map(h=>{const t=state.tasks.find(t=>t.id===h.taskId);return '<div class="reminder-row"><h3>'+esc(t.title)+'</h3><p>'+t.date+' '+t.time+' · '+tr(cats[t.category].name)+'</p><div class="actions"><button class="small-button" data-reminder="'+t.id+'" data-action="done">'+tr('✓ 完成')+'</button><button class="small-button" data-reminder="'+t.id+'" data-action="snooze">'+tr('10 分钟后提醒')+'</button><button class="text-button" data-reminder="'+t.id+'" data-action="dismiss">'+tr('知道了')+'</button></div></div>';}).join(''):empty('暂时没有待处理提醒','计划到达提醒时间后，会出现在这里。'))+'</div>';return;
  }
- let ts=filtered().filter(t=>view==='today'?(dates.occursOn(t,today())||isOverdue(t)):view==='done'?t.done:inRange(t));
+ let ts=filtered().filter(t=>view==='today'?(dates.occursOn(t,selected)||(selected===today()&&isOverdue(t))):view==='done'?t.done:inRange(t));
  if(view!=='done')ts=ts.filter(matchesStatus);
  const groups=[...new Set(ts.map(t=>t.date))];
  let content='';
  if(view==='today'){
-  const overdue=ts.filter(isOverdue),current=ts.filter(t=>dates.occursOn(t,today()));
-  if(overdue.length)content+='<section class="today-group overdue-group"><h3 class="list-group-title">'+tr('逾期未完成')+' <span>'+overdue.length+'</span></h3><p class="group-description">'+tr('可以完成这些计划，或点击修改日期。')+'</p>'+overdue.map(task=>row(task,true)).join('')+'</section>';
-  if(current.length)content+='<section class="today-group"><h3 class="list-group-title">'+tr('今天')+' <span>'+current.length+'</span></h3>'+current.map(task=>row(task,true)).join('')+'</section>';
+  const overdue=selected===today()?ts.filter(isOverdue):[];
+  const current=ts.filter(t=>dates.occursOn(t,selected)).sort((a,b)=>a.time.localeCompare(b.time));
+  if(overdue.length)content+='<section class="today-group overdue-group"><h3 class="list-group-title">'+tr('逾期未完成')+' <span>'+overdue.length+'</span></h3><p class="group-description">'+tr('可以完成这些计划，或点击修改日期。')+'</p>'+overdue.map(task=>journal.agendaRow(task,taskLinks(task,true))).join('')+'</section>';
+  if(current.length)content+='<section class="today-group">'+current.map(task=>journal.agendaRow(task,taskLinks(task,true))).join('')+'</section>';
+  if(content)content+='<button class="agenda-add" data-new-date="'+selected+'">'+icon('plus')+tr('添加计划')+'</button>';
  }else content=groups.map(d=>'<section class="list-day-group" data-list-date="'+d+'"><h3 class="list-group-title">'+fmt(parse(d))+' · '+weekday(parse(d))+'<span>'+ts.filter(t=>t.date===d).length+'</span>'+(view==='calendar'?'<button type="button" class="list-day-add" data-new-date="'+d+'" aria-label="'+esc(tr('{date} 添加计划',{date:d}))+'">'+icon('plus')+tr('添加计划')+'</button>':'')+'</h3>'+ts.filter(t=>t.date===d).map(row).join('')+'</section>').join('');
  const emptyTitle=view==='done'||listStatus==='done'?'还没有已完成的计划':listStatus==='todo'?'当前没有待办计划':'这段时间还没有计划';
  $('#calendar').innerHTML='<div class="list-view">'+(content||empty(query?'没有找到匹配的计划':emptyTitle,query?'试试其他关键词，或清除搜索。':listStatus!=='all'?'可以切换清单状态，或添加新的计划。':'点击「新建计划」，安排下一步。'))+'</div>';
@@ -230,9 +255,18 @@ function renderMini(){
 }
 function renderPanel(){
  const d=parse(selected),ts=dayTasks(selected),week=state.tasks.filter(t=>inRange(t,monday(d),7)),done=week.filter(t=>t.done).length,pct=week.length?Math.round(done/week.length*100):0;
- $('#day-panel').innerHTML='<div class="day-panel-inner"><div class="panel-heading"><div><div class="panel-eyebrow">'+tr(selected===today()?'今天':'所选日期')+'</div><h2 class="panel-title">'+fmt(d)+'</h2><div class="panel-subtitle">'+weekday(d)+' · '+tr('{count} 项计划',{count:ts.length})+'</div></div>'+icon('sun')+'</div>'+importantMarks(selected)+'<div class="panel-list">'+(ts.length?ts.map(row).join(''):'<div class="empty-panel"><div class="empty-icon">'+icon('leaf')+'</div><p>'+tr('这一天还没有计划')+'</p><small>'+tr('点击下方按钮添加')+'</small></div>')+'</div><button class="panel-add" data-new-date="'+selected+'">'+tr('＋ 为这天添加计划')+'</button></div><div class="week-focus"><h3>'+icon('leaf')+' '+tr('这一周的进展')+'</h3><p><strong>'+pct+'<span style="font-size:11px">%</span></strong><span style="float:right;margin-top:10px">'+tr('{done} / {total} 已完成',{done,total:week.length})+'</span></p><div class="progress-track"><i style="width:'+pct+'%"></i></div></div>';
+ $('#day-panel').innerHTML='<div class="day-panel-inner"><div class="panel-heading"><div><div class="panel-eyebrow">'+tr(selected===today()?'今天':'所选日期')+'</div><h2 class="panel-title">'+fmt(d)+'</h2><div class="panel-subtitle">'+weekday(d)+' · '+tr('{count} 项计划',{count:ts.length})+'</div></div><button class="icon-button" data-agenda="'+selected+'" title="'+tr('查看当天安排')+'" aria-label="'+tr('查看当天安排')+'">'+icon('sun')+'</button></div>'+importantMarks(selected)+'<div class="panel-list">'+(ts.length?ts.map(row).join(''):'<div class="empty-panel"><div class="empty-icon">'+icon('leaf')+'</div><p>'+tr('这一天还没有计划')+'</p><small>'+tr('点击下方按钮添加')+'</small></div>')+'</div><button class="panel-add" data-new-date="'+selected+'">'+tr('＋ 为这天添加计划')+'</button></div><div class="week-focus"><h3>'+icon('leaf')+' '+tr('这一周的进展')+'</h3><p><strong>'+pct+'<span style="font-size:11px">%</span></strong><span style="float:right;margin-top:10px">'+tr('{done} / {total} 已完成',{done,total:week.length})+'</span></p><div class="progress-track"><i style="width:'+pct+'%"></i></div></div>';
 }
-function setView(v){view=v;if(v==='today')selected=today();render();}
+function openAgenda(day){
+ selected=day;mini=parse(day);anchor=anchorFor(mini);view='today';$('.workspace').scrollTop=0;render();
+}
+function setView(v){
+ $('.workspace').scrollTop=0;
+ if(v==='today'){openAgenda(today());return;}
+ if(v==='diary'||v==='study')journal.go(v,today());
+ if(v==='calendar'&&view==='today')anchor=anchorFor(parse(selected));
+ view=v;render();
+}
 function syncTaskSpan(source){
  source=source==='language'?editorSpanSource:(editorSpanSource=source);
  const f=$('#task-form'),start=f.elements.date.value,end=f.elements.endDate,days=f.elements.spanDays;
@@ -258,7 +292,8 @@ function syncRepeatOptions(updateEnd=true){
  const f=$('#task-form'),frequency=f.elements.repeat.value,weekdays=frequency==='weekdays',weekly=frequency==='weekly',ranged=!editing&&['daily','weekdays','weekly'].includes(frequency),until=f.elements.repeatUntil,start=f.elements.date.value;
  $('#repeat-until-field').hidden=!ranged;until.disabled=!ranged;until.required=ranged;until.min=start;
  if(updateEnd&&ranged&&start&&repeatEndAuto)until.value=key(add(parse(start),29));
- if(editing)$('#form-hint').textContent=tr('修改仅影响当前这项计划。');
+ if(recordingStudy)$('#form-hint').textContent=tr('保存后将计入实际用时，计划自动标为已完成。');
+ else if(editing)$('#form-hint').textContent=tr('修改仅影响当前这项计划。');
  else if(ranged){
   const days=start&&until.value?(Date.parse(until.value+'T00:00:00Z')-Date.parse(start+'T00:00:00Z'))/86400000+1:0;
   let count=weekly?Math.ceil(days/7):days;
@@ -312,11 +347,15 @@ function renderEditorRelations(task){
  }
 }
 function openEditor(t=null,date=selected,time='09:00',fromNote=null){
- sourceNote=fromNote;
+ sourceNote=fromNote;recordingStudy=false;
  editing=t;repeatEndAuto=true;const f=$('#task-form');f.reset();
  f.elements.id.value=t?.id||'';f.elements.title.value=t?.title||'';f.elements.date.value=t?.date||date;f.elements.time.value=t?.time||time;
  editorSpanDays=t?dates.spanDays(t):1;f.elements.endDate.value=t?dates.taskEndDate(t):date;f.elements.spanDays.value=editorSpanDays;syncTaskSpan('end');
  for(const n of ['duration','category','reminder','notes'])if(t){if(n==='duration'&&![...f.elements.duration.options].some(o=>o.value===String(t.duration)))f.elements.duration.add(new Option(tr('{count} 分钟',{count:t.duration}),t.duration));f.elements[n].value=t[n];}
+ f.elements.actualMinutes.required=false;
+ f.elements.category.disabled=f.elements.reminder.disabled=false;
+ f.elements.date.max=f.elements.endDate.max='9999-12-31';
+ $('#actual-field span').textContent=tr('实际用时（分钟，选填）');
  $('#actual-field').hidden=!t;
  f.elements.actualMinutes.disabled=!t;
  f.elements.actualMinutes.value=t?.actualMinutes??'';
@@ -368,10 +407,14 @@ document.addEventListener('click',async e=>{
  if(b.dataset.task){const t=state.tasks.find(t=>t.id===b.dataset.task);if(t)openEditor(t);return;}
  if(b.dataset.toggle){const t=state.tasks.find(t=>t.id===b.dataset.toggle);if(t)await run(()=>window.WeeklightTaskActions.act(t.id,t.done?'reopen':'complete'));return;}
  if(b.dataset.newDate){selected=b.dataset.newDate;openEditor(null,selected);return;}
- if(b.dataset.view){setView(b.dataset.view);return;}
+ if(b.dataset.view){
+  if(b.dataset.view==='study-notes'){knowledge.selectNotes('study');setView('notebook');return;}
+  if(b.dataset.view==='notebook')knowledge.selectNotes('all');
+  setView(b.dataset.view);return;
+ }
  if(b.dataset.mode){mode=b.dataset.mode;localStorage.setItem('weeklight.calendarMode',mode);anchor=anchorFor(parse(selected));render();return;}
  if(b.dataset.status){listStatus=b.dataset.status;render();return;}
- if(b.dataset.category){if(isKnowledgeView()||view==='dates'||view==='weekly')view='calendar';filter=filter===b.dataset.category?null:b.dataset.category;render();return;}
+ if(b.dataset.category){if(isJournalView()||isKnowledgeView()||view==='dates'||view==='weekly')view='calendar';filter=filter===b.dataset.category?null:b.dataset.category;render();return;}
  if(b.dataset.mini){selected=b.dataset.mini;anchor=anchorFor(parse(selected));mini=parse(selected);view='calendar';render();return;}
  if(b.dataset.select){selected=b.dataset.select;mini=parse(selected);render();return;}
  if(b.dataset.action==='new'){openEditor();return;}if(b.dataset.action==='inbox'){setView('inbox');return;}
@@ -381,7 +424,7 @@ document.addEventListener('click',async e=>{
 document.addEventListener('dblclick',e=>{const cell=e.target.closest('.day-cell');if(cell&&!e.target.closest('button'))openEditor(null,cell.dataset.date);});
 document.addEventListener('keydown',e=>{
  if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button][data-task]')){e.preventDefault();e.target.click();}
- if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(document.querySelector('dialog[open]'))return;if(view==='weekly'){window.WeeklightReview.search();return;}if(view==='dates'){dateView.focusSearch();return;}if(isKnowledgeView()){knowledge.focusSearch();return;}$('#search-row').hidden=false;$('#search').focus();}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(document.querySelector('dialog[open]'))return;if(isJournalView()){journal.focusSearch(view);return;}if(view==='weekly'){window.WeeklightReview.search();return;}if(view==='dates'){dateView.focusSearch();return;}if(isKnowledgeView()){knowledge.focusSearch();return;}$('#search-row').hidden=false;$('#search').focus();}
  if(!document.querySelector('dialog[open]')&&!['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)&&!e.ctrlKey&&!e.metaKey&&e.key.toLowerCase()==='n'){e.preventDefault();openEditor();}
 });
 function moveRange(days){anchor=mode==='month'?new Date(anchor.getFullYear(),anchor.getMonth()+Math.sign(days),1,12):add(anchor,days);selected=key(anchor);mini=parse(selected);render();}
@@ -394,7 +437,7 @@ $('#reset-filter').onclick=()=>{filter=null;render();};
 $('#open-widget').onclick=()=>run(()=>api.openWidget());
 $('#show-completed').onchange=e=>{showCompleted=e.target.checked;localStorage.setItem('weeklight.showCompleted',String(showCompleted));render();};
 $('#jump-date').onchange=e=>{if(!dates.isDateKey(e.target.value))return;selected=e.target.value;mini=parse(selected);anchor=anchorFor(mini);render();};
-$('#search-button').onclick=()=>{if(view==='weekly'){window.WeeklightReview.search();return;}if(view==='dates'){dateView.focusSearch();return;}if(isKnowledgeView()){knowledge.focusSearch();return;}$('#search-row').hidden=!$('#search-row').hidden;if(!$('#search-row').hidden)$('#search').focus();};
+$('#search-button').onclick=()=>{if(isJournalView()){journal.focusSearch(view);return;}if(view==='weekly'){window.WeeklightReview.search();return;}if(view==='dates'){dateView.focusSearch();return;}if(isKnowledgeView()){knowledge.focusSearch();return;}$('#search-row').hidden=!$('#search-row').hidden;if(!$('#search-row').hidden)$('#search').focus();};
 $('#search').oninput=e=>{query=e.target.value.trim();render();};
 $('#clear-search').onclick=()=>{query='';$('#search').value='';render();};
 $('#task-form').onsubmit=async e=>{
@@ -403,8 +446,9 @@ $('#task-form').onsubmit=async e=>{
  const data=Object.fromEntries(form);delete data.projectIds;
  const options={projectIds:form.getAll('projectIds')};
  if(sourceNote)options.sourceNoteId=sourceNote.id;
- data.priority=e.target.elements.priority.checked?'high':'normal';data.done=editing?.done||false;
- try{state=await api.saveTask(data,editing?1:['daily','weekdays','weekly'].includes(data.repeat)?{frequency:data.repeat,until:data.repeatUntil}:Number(data.repeat),options);$('#editor').close();selected=data.date;if(!editing&&data.repeat==='weekdays'){while([0,6].includes(parse(selected).getDay()))selected=key(add(parse(selected),1));}mini=parse(selected);if(!inRange({date:selected}))anchor=anchorFor(mini);if(view==='inbox'||view==='done')view='calendar';render();toast(editing?'计划已更新':'计划已保存');}
+ data.priority=e.target.elements.priority.checked?'high':'normal';data.done=recordingStudy||editing?.done||false;
+ if(recordingStudy){data.category='study';data.reminder=-1;data.repeat='1';}
+ try{state=await api.saveTask(data,editing?1:['daily','weekdays','weekly'].includes(data.repeat)?{frequency:data.repeat,until:data.repeatUntil}:Number(data.repeat),options);$('#editor').close();selected=data.date;if(view==='study')journal.go('study',data.endDate||data.date);if(!editing&&data.repeat==='weekdays'){while([0,6].includes(parse(selected).getDay()))selected=key(add(parse(selected),1));}mini=parse(selected);if(!inRange({date:selected}))anchor=anchorFor(mini);if(view==='inbox'||view==='done')view='calendar';render();toast(editing?'计划已更新':'计划已保存');}
  catch(e){$('#form-error').textContent=i18n.translateError(e);}
  finally{busy=false;submit.disabled=false;}
 };
@@ -450,8 +494,8 @@ for(const [id,k] of [['sound','sound'],['popup','popup'],['startup','autostart']
  finally{settingsBusy=false;syncSettings();}
 };
 $('#test-reminder').onclick=()=>run(()=>api.testReminder(),'测试提醒已发送');
-$('#export-data').onclick=()=>run(()=>api.exportData(),'备份已导出');
-$('#import-data').onclick=()=>run(()=>api.importData(),'备份已合并');
+$('#export-data').onclick=async()=>{if(await journal.flush())run(()=>api.exportData(),'备份已导出');};
+$('#import-data').onclick=async()=>{if(await journal.flush())run(()=>api.importData(),'备份已合并');};
 $('#open-data').onclick=()=>run(()=>api.openData());
 $('#quit').onclick=()=>api.quit();
 $('#load-samples').onclick=async()=>{
@@ -476,6 +520,28 @@ function openPlanDraft(task,draft={}){
  }
  syncTaskSpan('end');syncRepeatOptions(false);
 }
+journal.init({
+ getState:()=>state, currentView:()=>view, showView:v=>{view=v;$('.workspace').scrollTop=0;render();},
+ openAgenda, notify:toast, esc, icon, cats, weekday, fmt, today, taskSpanLabel,
+ planFromNote:note=>openEditor(null,key(add(new Date(),1)),'09:00',note),
+ recordStudy:date=>{
+  openPlanDraft(null,{date,category:'study',reminder:-1,duration:30});
+  if(date>today())return;
+  recordingStudy=true;
+  const fields=$('#task-form').elements;
+  fields.date.max=fields.endDate.max=today();
+  fields.category.disabled=fields.reminder.disabled=true;
+  $('#repeat-field').hidden=true;
+  $('#actual-field').hidden=false;
+  $('#actual-field span').textContent=tr('实际用时（分钟）');
+  fields.actualMinutes.disabled=false;
+  fields.actualMinutes.required=true;
+  fields.actualMinutes.value=30;
+  $('#editor-title').textContent=tr('记学习用时');
+  syncRepeatOptions();
+  editorSnapshot=currentFormValues();
+ }
+});
 window.WeeklightReview.init({
  getState:()=>state,applyState:s=>{state=s;render();},openPlanDraft,openNote:knowledge.readNote,openProject:knowledge.openProject,
  showNotebook:()=>setView('notebook'),notify:toast
@@ -502,5 +568,5 @@ api.onNew(date=>{
 api.onOpenSettings?.(()=>{if(canOpenFromMenu())$('#settings-button').click();});
 api.onError(toast);
 api.onEditTask?.(async id=>{try{state=await api.get();const task=state.tasks.find(t=>t.id===id);if(!task){toast('这项计划已被删除');return;}selected=task.date;anchor=anchorFor(parse(selected));mini=parse(selected);view='calendar';render();openEditor(task);}catch(e){toast(tr('无法打开计划：{error}',{error:e.message}));}});
-api.get().then(s=>{state=s;render();if(s.startupError)toast(s.startupError);}).catch(e=>toast(tr('无法读取数据：{error}',{error:e.message})));
+api.get().then(s=>{state=s;journal.restoreUnsaved();render();if(s.startupError)toast(s.startupError);}).catch(e=>toast(tr('无法读取数据：{error}',{error:e.message})));
 setInterval(()=>{if(!document.querySelector('dialog[open]'))render();},60000);

@@ -30,12 +30,12 @@ const mockState = instance => instance.evaluate(() => {
   const test = globalThis.__weeklightUpdateTest;
   return {
     mode: test.mode, currentVersion: test.currentVersion, nextVersion: test.nextVersion,
-    calls: test.calls, opens: test.opens, unexpected: test.unexpected, updateIntervals: test.updateIntervals
+    calls: test.calls, opens: test.opens, alerts: test.alerts, unexpected: test.unexpected, updateIntervals: test.updateIntervals
   };
 });
 
 async function installMocks(instance, mode) {
-  return instance.evaluate(({ app, net, shell }, config) => {
+  return instance.evaluate(({ app, net, shell, Notification }, config) => {
     const currentVersion = app.getVersion();
     if (!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(currentVersion)) throw new Error('Test requires a stable current version');
     const parts = currentVersion.split('.').map(Number);
@@ -43,9 +43,17 @@ async function installMocks(instance, mode) {
     const nextVersion = parts[0] + '.' + parts[1] + '.' + (parts[2] + 1);
     const test = {
       mode: config.mode, currentVersion, nextVersion, notes: config.notes,
-      calls: [], opens: [], unexpected: [], updateIntervals: []
+      calls: [], opens: [], alerts: [], unexpected: [], updateIntervals: []
     };
     globalThis.__weeklightUpdateTest = test;
+    // Capture the real application's notification options without invoking the OS.
+    Notification.isSupported = () => true;
+    Notification.prototype.show = function () {
+      test.alerts.push({ title: this.title, body: this.body, silent: this.silent });
+      test.notice = this;
+      this.emit('show');
+    };
+    Notification.prototype.close = function () { this.emit('close'); };
     const originalSetInterval = globalThis.setInterval;
     globalThis.setInterval = (callback, delay, ...args) => {
       if (delay === 6 * 60 * 60 * 1000) test.updateIntervals.push({ delay, registeredAtUptimeMs: process.uptime() * 1000 });
@@ -62,7 +70,8 @@ async function installMocks(instance, mode) {
       if (['api-limited', 'both-fail'].includes(modeAtStart) && String(url) === config.apiUrl) {
         return { status: 403, headers: { get: name => name === 'x-ratelimit-remaining' ? '0' : null } };
       }
-      const version = modeAtStart === 'current' ? currentVersion : nextVersion;
+      const version = modeAtStart === 'current' ? currentVersion
+        : modeAtStart === 'notify' ? [parts[0],parts[1],parts[2]+2].join('.') : nextVersion;
       const filenames = [
         'OrangeSchedule-Setup-' + version + '.exe',
         'OrangeSchedule-' + version + '-mac-arm64.dmg',
@@ -207,6 +216,7 @@ async function cleanup() {
     assert.equal((await mockState(instance)).calls.length, 0);
     await openSettings(main);
     assert.equal(await main.locator('#setting-updates').isChecked(), false);
+    assert.equal(await main.locator('#setting-update-notifications').isDisabled(), true);
     assert((await main.locator('#update-current').innerText()).includes(metadata.version));
     checks.push('isolated data disables automatic checks and shows the actual application version');
 
@@ -367,6 +377,52 @@ async function cleanup() {
     assert.deepEqual(native.opens, [repositoryUrl + '/releases/latest']);
     checks.push('the official page remains available with no validated update and malformed metadata never triggers an API fallback');
     sessions.push(native);
+    assert(sessions.every(session => session.alerts.length === 0));
+    await setAutomaticUpdates(main, true);
+    const toggle = main.locator('#setting-update-notifications');
+    assert.equal(await toggle.isChecked(), true);
+    await toggle.uncheck();
+    await main.waitForFunction(async () => !(await window.weeklight.get()).settings.updateNotifications);
+    await instance.close();
+    instance = null;
+
+    // Check the exact same release with system alerts off, on and after restart.
+    for (const step of ['banner-only','notify','already-notified']) {
+      instance = await launch();
+      const startup = await installMocks(instance, 'notify');
+      assert(startup.patchedAtUptimeMs < 7000);
+      await blockRendererNetwork(instance);
+      main = await getMainPage(instance);
+      await main.locator('#update-banner').waitFor({state:'visible',timeout:13000});
+      const snapshot = await readState(main);
+      assert.equal(snapshot.update.phase, 'available');
+      assert.equal(snapshot.settings.updateNotifications, step !== 'banner-only');
+      native = await mockState(instance);
+      assert.deepEqual(native.opens, []);
+      assert.equal(native.alerts.length, step === 'notify' ? 1 : 0);
+      if (step === 'banner-only') {
+        await openSettings(main);
+        await main.locator('#setting-update-notifications').check();
+        await main.waitForFunction(async () => (await window.weeklight.get()).settings.updateNotifications);
+        await main.evaluate(() => window.weeklight.settings({language:'en'}));
+        checks.push('system notices can be disabled without hiding the update banner or stopping checks');
+      } else if (step === 'notify') {
+        assert.deepEqual(native.alerts[0], {
+          title:'Orange Schedule '+snapshot.update.release.version+' is available',
+          body:'Click to read the release notes and decide whether to download.', silent:true
+        });
+        assert.equal(await main.locator('#settings-dialog').isVisible(), false);
+        await instance.evaluate(() => globalThis.__weeklightUpdateTest.notice.emit('click'));
+        await main.waitForSelector('#settings-dialog[open] #update-details[open]');
+        assert.deepEqual((await mockState(instance)).opens, []);
+        checks.push('the silent update notice opens release details only on click, without downloading');
+      } else {
+        checks.push('after restart the same update is still available without another system alert');
+      }
+      sessions.push(native);
+      await instance.close();
+      instance = null;
+    }
     assert(sessions.flatMap(session => session.calls).every(call => [manifestUrl, apiUrl].includes(call.url) && call.method === 'GET'));
     assert(sessions.every(session => session.unexpected.length === 0));
     assert(sessions.flatMap(session => session.opens).every(url => [expectedUrl, repositoryUrl + '/releases/latest'].includes(url)));
