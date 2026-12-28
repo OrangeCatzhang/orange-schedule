@@ -6,7 +6,7 @@
 
 ## 下载与安装
 
-**下载 1.10.0**　**[Mac · Apple 芯片](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.10.0/OrangeSchedule-1.10.0-mac-arm64.dmg)**　·　**[Mac · Intel](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.10.0/OrangeSchedule-1.10.0-mac-x64.dmg)**　·　**[Windows 10 / 11 x64](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.10.0/OrangeSchedule-Setup-1.10.0.exe)**
+**下载 1.11.0**　**[Mac · Apple 芯片](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.11.0/OrangeSchedule-1.11.0-mac-arm64.dmg)**　·　**[Mac · Intel](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.11.0/OrangeSchedule-1.11.0-mac-x64.dmg)**　·　**[Windows 10 / 11 x64](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.11.0/OrangeSchedule-Setup-1.11.0.exe)**
 
 ### macOS
 
@@ -22,7 +22,14 @@
 
 下载安装包后直接运行，先选择「简体中文」或「English」，再按提示选择安装位置。终端用户无需安装 Node.js 或编译工具。安装版可创建桌面与开始菜单快捷方式，并可在设置中启用开机启动。
 
-当前稳定版为 **1.10.0**。安装包未签名，Windows 可能显示“未知发布者”。请核对下载来源和[安装包的 SHA-256](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.10.0/SHA256SUMS.txt)。
+当前稳定版为 **1.11.0**。安装包未签名，Windows 可能显示“未知发布者”。请核对下载来源和[安装包的 SHA-256](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.11.0/SHA256SUMS.txt)。
+
+## 1.11.0 新增功能
+
+- **今天**　切换日期查看时间表、计划备注和完成进度。日记、学习记录和最近的学习笔记放在同一页。
+- **日记**　按日期自动保存，内置七幅轮换插图。可以给某一天指定插图，也能恢复自动轮换。[查看日记用法](planning.md#写日记和选择插图)
+- **学习记录**　查看近七天的实际用时，补录已完成的学习，或从笔记安排复习。[记录学习与安排复习](planning.md#记录学习时长与安排复习)
+- **升级提醒**　自动检查到适用于当前电脑的新版时，可在系统里静默提醒一次。通知只打开说明，下载和安装由你决定。
 
 ## 1.10.0 新增功能
 
@@ -127,11 +134,15 @@
 
 启用「设置与备份 → 自动检查更新」后，应用在启动后检查一次，持续运行时每 6 小时检查一次。发现新稳定版会在日历顶部提示；也可点击「检查更新」手动检查，或选择「稍后」暂时隐藏提示。
 
-应用会显示更新说明。点击「下载安装包」将在浏览器打开该仓库对应版本的 Windows EXE；下载后从托盘退出旧版，再安装到原位置。此功能负责提示和下载入口，不会静默安装。
+点击「查看更新」可以阅读更新说明。只有点击「下载安装包」后，浏览器才会下载对应的 Windows EXE 或 Mac DMG。请退出旧版，再将新版安装到原位置。应用不会自动安装。
+
+**新版系统通知**　开启自动检查后，可以在「设置与备份」单独开关「新版系统通知」。发现适用于本机的新稳定版时，应用会请求系统静默提醒一次。点击通知可以查看更新说明。关闭系统通知后，应用内仍会显示更新横幅。手动检查不会发出系统通知。
+
+通知需要应用在前台或后台运行、能获取版本信息，且系统允许通知。橙子日程仅在本机记录已提醒的版本号，不收集安装者名单。1.10.0 用户会通过应用内横幅看到本次更新。安装 1.11.0 后，后续更新才支持系统通知。
 
 从 1.1.11 起，检查优先读取仓库的公开版本文件，读取失败时才尝试一次 GitHub Releases API，减少对匿名 API 共享配额的依赖。公开文件仍可能受网络或访问限制影响；如果两个来源都失败，设置页会显示原因，并始终保留「打开官方下载页」入口。计划与提醒继续工作，检查失败不会改动本地计划。
 
-**1.1.8 及更早版本没有升级检查功能，需要手动安装当前版本。1.1.9 / 1.1.10 若提示 GitHub 检查次数受限，也请从本页下载并手动升级至 1.10.0 一次，新版才会使用公开版本文件。**
+**1.1.8 及更早版本没有升级检查功能，需要手动安装当前版本。1.1.9 / 1.1.10 若提示 GitHub 检查次数受限，也请从本页下载并手动升级至 1.11.0 一次，新版才会使用公开版本文件。**
 
 ### 名言警句与诗词提醒
 
@@ -169,7 +180,11 @@
 
 ### 离线日程管理是否需要注册
 
-无需注册，计划、项目、知识笔记、提醒状态和设置都保存在本机。日常安排与任务管理可以离线使用；跨电脑迁移可导出和导入 JSON 备份。
+无需注册。计划、项目、日记、学习记录、知识笔记、提醒状态和设置都保存在本机。跨电脑迁移可导出和导入 JSON 备份。
+
+日记和插图选择会随备份导出。导入时，同一天的日记有差异会要求选择保留本机版或备份版。备份是可读的 JSON 文件，请妥善保管。跨设备迁移日记时，两台电脑均应使用 1.11.0 或更高版本。
+
+日记页新写的正文不参与 AI 周报。知识记录本里带有「日记」标签的旧笔记仍按普通笔记处理，分享明细前请检查预览。
 
 ### 开机自动启动勾选后又取消
 
@@ -187,7 +202,7 @@ GitHub 提供匿名访问，但其 REST API 通常按公网 IP 共享每小时 6
 
 ### 下载的 EXE 是安装包还是单文件程序
 
-运行 `OrangeSchedule-Setup-1.10.0.exe` 完成安装后，即可从桌面或开始菜单启动橙子日程，无需额外安装 Node.js。从源码构建免安装版时，请保留整个 `win-unpacked` 文件夹，单独复制其中的 EXE 无法运行。
+运行 `OrangeSchedule-Setup-1.11.0.exe` 完成安装后，即可从桌面或开始菜单启动橙子日程，无需额外安装 Node.js。从源码构建免安装版时，请保留整个 `win-unpacked` 文件夹，单独复制其中的 EXE 无法运行。
 
 ## 数据与隐私
 
@@ -236,6 +251,7 @@ npm run test:updates
 npm run test:language
 npm run test:month
 npm run test:knowledge
+npm run test:journal
 npm run test:dates
 npm run test:assistant
 npm run test:models
@@ -243,7 +259,7 @@ npm run test:review
 npm run test:ui
 ```
 
-常规桌面测试在 Windows 上使用独立测试数据，默认不显示主窗口、便签和提醒窗口。测试会检查是否有窗口显示或取得焦点。当前源码构建结果在 `outputs/weeklight-1.10.0/`。运行 `OrangeSchedule-Setup-1.10.0.exe` 即可安装，也可直接运行 `win-unpacked/橙子日程.exe`，需保留整个 `win-unpacked` 文件夹。
+常规桌面测试在 Windows 上使用独立测试数据，默认不显示主窗口、便签和提醒窗口。测试会检查是否有窗口显示或取得焦点。当前源码构建结果在 `outputs/weeklight-1.11.0/`。运行 `OrangeSchedule-Setup-1.11.0.exe` 即可安装，也可直接运行 `win-unpacked/橙子日程.exe`，需保留整个 `win-unpacked` 文件夹。
 
 原生窗口层级、任务栏图标和开机启动测试需要交互式 Windows 桌面，可能显示窗口。仅在准备进行这些测试时，在单独的 PowerShell 会话中设置 `$env:WEEKLIGHT_VISIBLE_TESTS='1'`，再运行 `npm run test:layer`、`npm run test:branding` 或 `npm run test:startup`。完成后关闭该会话即可恢复默认行为。
 
@@ -251,6 +267,7 @@ npm run test:ui
 
 ## 项目结构
 
+- `src/journal*` 和 `src/diary-model.cjs` 分别处理当日界面、学习统计和日记存储。`src/assets/diary/` 包含本地插图。
 - `src/ai-providers.js`、`src/model-settings.js`、`src/ai-service.cjs` 管理服务商预设、模型选择、密钥和连接测试。
 - `src/assistant*`、`src/important-*`、`src/weekly-*` 分别提供小橙助手、重要日期和每周回顾。
 - `src/main.cjs`：桌面窗口、托盘、数据与提醒。

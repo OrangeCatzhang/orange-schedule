@@ -6,7 +6,7 @@
 
 ## Download and Install
 
-**Download 1.10.0**　**[Mac · Apple silicon](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.10.0/OrangeSchedule-1.10.0-mac-arm64.dmg)**　·　**[Mac · Intel](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.10.0/OrangeSchedule-1.10.0-mac-x64.dmg)**　·　**[Windows 10 / 11 x64](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.10.0/OrangeSchedule-Setup-1.10.0.exe)**
+**Download 1.11.0**　**[Mac · Apple silicon](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.11.0/OrangeSchedule-1.11.0-mac-arm64.dmg)**　·　**[Mac · Intel](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.11.0/OrangeSchedule-1.11.0-mac-x64.dmg)**　·　**[Windows 10 / 11 x64](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.11.0/OrangeSchedule-Setup-1.11.0.exe)**
 
 ### macOS
 
@@ -22,7 +22,14 @@ The source code is hosted on GitHub. Windows installers are distributed publicly
 
 Run the downloaded installer, choose **English** or **简体中文**, then choose an installation location when prompted. End users do not need Node.js or build tools. The installer can create desktop and Start menu shortcuts, and the installed app can be configured to start with Windows.
 
-The current stable version is **1.10.0**. This installer is unsigned. Windows may show an unknown publisher warning. Check the source and [SHA-256 checksum](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.10.0/SHA256SUMS.txt).
+The current stable version is **1.11.0**. This installer is unsigned. Windows may show an unknown publisher warning. Check the source and [SHA-256 checksum](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.11.0/SHA256SUMS.txt).
+
+## New in 1.11.0
+
+- **Today** brings your agenda, remarks, progress, journal and latest study note together.
+- **Journal** saves by date and rotates seven illustrations offline. Choose a cover for a single date or restore daily rotation. [Journal guide](planning.en.md#write-in-your-journal)
+- **Study log** shows the last seven days of actual study time. Log past sessions or schedule a review from a note. [Study guide](planning.en.md#log-study-time-and-schedule-a-review)
+- **Updates** can send one silent system notification for each new stable version. Select it to read the notes and decide whether to download.
 
 ## New in 1.10.0
 
@@ -127,11 +134,15 @@ If another window changes a task while you are confirming a batch action, the op
 
 Enable **Settings & backup → Automatically check for updates** to check once after startup and every six hours while the app remains open. A notice appears above the calendar when a new stable release is available. You can also click **Check for updates** manually or **Later** to temporarily hide the notice.
 
-The app displays release notes. **Download installer** opens the Windows EXE for the corresponding repository release in your browser. After downloading, quit the old version from the tray and install to the same location. This feature provides update notices and a download link; it does not install updates silently.
+Choose **View update** to read the release notes. Choosing **Download installer** opens the Windows EXE or the appropriate Mac DMG in your browser. Quit the old version before installing in the same location. The app never installs an update automatically.
+
+**System notifications for updates**　With automatic checks enabled, turn this option on or off in **Settings & backup**. A new stable release for your device triggers one silent system notification. Click it to read the notes. The in-app banner remains available if you turn off system notifications. Manual checks do not trigger a system notification.
+
+The app needs to be running, including in the background, with access to the release information and permission to show notifications. The last notified version number stays on your device. There is no list of installations. Version 1.10.0 announces this release in the app. Installing 1.11.0 enables native notifications for subsequent releases.
 
 Since 1.1.11, update checks first read a public version file in the repository and make one fallback attempt through the GitHub Releases API only if that fails. This reduces reliance on the shared anonymous API quota. The public file is still subject to network and access restrictions. If both sources fail, Settings shows the reason and keeps **Open official downloads** available. Plans and reminders continue to work, and failed checks do not modify local plans.
 
-**Versions 1.1.8 and earlier do not have update checks and require a manual installation of the current version. If 1.1.9 or 1.1.10 reports a GitHub rate limit, download from this page and manually upgrade to 1.10.0 once to use the public version file.**
+**Versions 1.1.8 and earlier do not have update checks and require a manual installation of the current version. If 1.1.9 or 1.1.10 reports a GitHub rate limit, download from this page and manually upgrade to 1.11.0 once to use the public version file.**
 
 ### Classical Quotations in Reminders
 
@@ -167,7 +178,11 @@ Sticky notes show the same plan data for the selected day or week. Completing, r
 
 ### Do I need an account to plan offline?
 
-No account is required. Plans, reminder status and settings stay on your computer. Everyday scheduling and task management work offline; export and import JSON backups to move data between computers.
+No account is required. Tasks, projects, journal entries, study time, notebook content, reminders and settings stay on your device. Use a JSON backup to move your data to another computer.
+
+Backups include journal entries and cover choices. If entries differ for one date, choose whether to keep local entries or use the backup for conflicts. Protect the backup file because JSON is readable text. Use 1.11.0 or later on both devices when moving journals.
+
+AI reports exclude text written in Journal. Earlier notes tagged as journals remain ordinary notebook records. Check the preview before sharing details.
 
 ### Why does the “Start with Windows” checkbox clear itself?
 
@@ -185,7 +200,7 @@ Version 1.1.12 uses consistent window and taskbar icons and separates developmen
 
 ### Is the downloaded EXE an installer or a standalone program?
 
-Run `OrangeSchedule-Setup-1.10.0.exe` to install Orange Schedule, then launch it from the desktop or Start menu. No separate Node.js installation is needed. If you build the unpacked version from source, keep the entire `win-unpacked` folder together. The executable depends on the other files in that folder.
+Run `OrangeSchedule-Setup-1.11.0.exe` to install Orange Schedule, then launch it from the desktop or Start menu. No separate Node.js installation is needed. If you build the unpacked version from source, keep the entire `win-unpacked` folder together. The executable depends on the other files in that folder.
 
 ## Data and Privacy
 
@@ -234,6 +249,7 @@ npm run test:updates
 npm run test:language
 npm run test:month
 npm run test:knowledge
+npm run test:journal
 npm run test:dates
 npm run test:assistant
 npm run test:models
@@ -241,7 +257,7 @@ npm run test:review
 npm run test:ui
 ```
 
-Routine Windows UI tests use isolated profiles, keep the main window, widget and alerts hidden, and check for unexpected window displays or focus changes. The current source builds to `outputs/weeklight-1.10.0/`. Run `OrangeSchedule-Setup-1.10.0.exe` to install the app or start `win-unpacked/橙子日程.exe` directly with the entire `win-unpacked` folder in place.
+Routine Windows UI tests use isolated profiles, keep the main window, widget and alerts hidden, and check for unexpected window displays or focus changes. The current source builds to `outputs/weeklight-1.11.0/`. Run `OrangeSchedule-Setup-1.11.0.exe` to install the app or start `win-unpacked/橙子日程.exe` directly with the entire `win-unpacked` folder in place.
 
 Native window layering, taskbar branding and startup tests require an interactive Windows desktop and may show windows. To opt in, set `$env:WEEKLIGHT_VISIBLE_TESTS='1'` in a separate PowerShell session and run `npm run test:layer`, `npm run test:branding` or `npm run test:startup`. Close that session to restore the default.
 
@@ -249,6 +265,7 @@ The optional `scripts/prepare-runtime.cjs` prepares Electron for offline use and
 
 ## Project Structure
 
+- `src/journal*` and `src/diary-model.cjs` handle the daily view, study totals and journal storage. Illustrations are bundled in `src/assets/diary/`.
 - `src/ai-providers.js`, `src/model-settings.js`, `src/ai-service.cjs` handle provider presets, model selection, local credentials and connection tests.
 - `src/assistant*`, `src/important-*`, `src/weekly-*` implement the assistant, important dates and weekly reviews.
 - `src/main.cjs`: desktop windows, tray, data and reminders.

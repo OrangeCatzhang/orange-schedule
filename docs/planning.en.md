@@ -1,8 +1,36 @@
 [Project home](../README.en.md) · [简体中文](planning.md)
 
-# Orange Schedule 1.10.0 guide
+# Orange Schedule 1.11.0 guide
 
 Use **Important dates** for countdowns and recurring dates. **Weekly review** brings task progress and logged time together. **Assistant** opens from the top right or with **⌘J** on Mac or **Ctrl+J** on Windows. All three features work offline.
+
+## See your day
+
+Open **Today**. Select a day in the strip or use the arrows to change weeks. A task shows its remarks and linked notes. Select the circle to mark it complete or the title to edit it. On the right, write a journal entry, check seven days of study time or schedule a review of your latest study note.
+
+![Tasks, journal and study time in Today](images/today-en.png)
+
+## Write in your journal
+
+Select the journal card in **Today** or open **Journal**. Pick a date to write an entry for that day. Each date has one entry. Text saves locally when you pause typing or leave the editor. Choose **Done** to return to that day. Search by text or date. Deleting an entry requires confirmation.
+
+![Search and edit journal entries](images/journal-en.png)
+
+Seven illustrations rotate by local calendar date and work offline. Select **Cover** to pick a picture for one day, or **Restore daily rotation** to undo your choice.
+
+![Seven journal covers](images/covers-en.png)
+
+Notes tagged “Journal”, “Diary” or “日记” remain in the notebook, with their task and project links intact. You can also open them from **Journal**. Journal entries are excluded from AI reports. Tagged notebook entries still follow your note sharing choices, so check the preview before sending.
+
+## Log study time and schedule a review
+
+Open **Study log** and choose a date. Enter actual minutes for a study task that ends on that day, then select **Save**. To clear a value, empty the field and save. The seven-day chart uses only recorded minutes. Each multi-day task counts once, on its end date.
+
+Use **Log study time** to add an unplanned session to your calendar as a completed study task. Choose a future date to plan a session instead.
+
+![Study time and recent notes](images/study-en.png)
+
+In **Today**, hover over a task and select **Add a note**. Save it as a study note or open **Study notes** from the sidebar. From a note select **Schedule a review**, choose a date, time and reminder, and save. The task links back to the note.
 
 ## Plan a 45-minute task
 
@@ -61,7 +89,7 @@ Weeks run Monday through Sunday. On Monday or the next launch, the app archives 
 
 - **Completion rate** uses tasks due in the selected week. A task running from Friday to the following Tuesday counts once in the second week. A shared task may appear under multiple projects but counts only once in totals.
 - **Completions** counts unique tasks marked complete during the week. Future tasks completed in bulk and older tasks without completion timestamps are reported separately.
-- **Time logged** comes from the actual minutes entered when editing an existing task. Empty entries are excluded. An explicit zero is preserved.
+- **Time logged** comes from actual minutes entered in the task editor or the study log. Empty entries are excluded. An explicit zero is preserved.
 - **Plan for next week** opens a draft starting next Monday, relative to today. The original duration and multi-day span are preserved. Review or change the date before saving.
 - **Recalculate with current status** leaves the original archive intact. The archive keeps totals and task IDs. Deleted tasks appear only in totals. Project progress uses current project links.
 - **Save to notebook** creates one linked work note for that week. Selecting it again opens the saved note so your edits are preserved. **Export review** saves the current report as Markdown.
