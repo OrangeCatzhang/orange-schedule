@@ -1,26 +1,18 @@
-name: Desktop installers
+name: Apple silicon release verification
 on:
   push:
-    branches: ['macos/release-*']
-    paths-ignore: ['**/*.md', 'docs/updates/**']
-  workflow_dispatch:
-
+    branches: ['macos/release-1.11.0-apple']
 permissions:
   contents: read
-
 jobs:
-  build:
-    name: Build and test ${{ matrix.target }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { runner: macos-15, target: mac-arm64, cpu: arm64 }
-    runs-on: ${{ matrix.runner }}
-    timeout-minutes: 25
+  package:
+    name: Build Apple silicon DMG on an Intel Mac
+    runs-on: macos-15-intel
+    timeout-minutes: 20
     env:
-      WEEKLIGHT_VISIBLE_TESTS: "0"
-      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      WEEKLIGHT_VISIBLE_TESTS: '0'
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      ELECTRON_INSTALL_ARCH: arm64
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,35 +22,38 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: node -e "require('node:assert').equal(process.arch, '${{ matrix.cpu }}')"
       - run: npm ci
       - run: npm test
-      - name: Package and verify macOS disk image
-        if: runner.os == 'macOS'
+      - name: Create and verify disk image, contents and code signature
         run: |
-          npm run dist:mac
-          bash scripts/verify-mac.sh
-      - name: Package and test Windows installer payload
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          npm run dist -- --publish never
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          node scripts/verify-package-source.cjs
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          $version = node -p "require('./package.json').version"
-          $env:WEEKLIGHT_EXECUTABLE = (Resolve-Path "outputs/weeklight-$version/win-unpacked/橙子日程.exe").Path
-          npm run test:updates
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          npm run test:journal
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          npm run test:list
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "f7fe2fd1d3fa7bc1200dd544b61b914882f61964"
+          npm run dist:mac -- --arm64
+          test "$(lipo -archs node_modules/electron/dist/Electron.app/Contents/MacOS/Electron)" = arm64
+          dmg=outputs/weeklight-1.11.0/OrangeSchedule-1.11.0-mac-arm64.dmg
+          hdiutil verify "$dmg"
+          mkdir -p _work
+          mount=$(mktemp -d "$PWD/_work/_verify_disk.XXXXXX")
+          hdiutil attach -readonly -nobrowse -noautoopen -mountpoint "$mount" "$dmg"
+          trap 'hdiutil detach "$mount"' EXIT
+          bundle="$mount/橙子日程.app"
+          plist="$bundle/Contents/Info.plist"
+          exe=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$plist")
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$plist")" = '1.11.0'
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$plist")" = 'local.weeklight.planner'
+          test ! -e "$bundle/Contents/Resources/native/WeeklightLayer.exe"
+          test -L "$mount/Applications"
+          /usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$plist"
+          codesign --verify --deep --strict --verbose=2 "$bundle"
+          codesign -dv "$bundle"
+          test "$(lipo -archs "$bundle/Contents/MacOS/$exe")" = arm64
+          test "$(lipo -archs "$bundle/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework")" = arm64
+          node scripts/verify-package-source.cjs "$bundle/Contents/Resources/app.asar"
+          shasum -a 256 "$dmg"
       - uses: actions/upload-artifact@v4
         with:
-          name: installer-${{ matrix.target }}
-          path: |
-            outputs/weeklight-*/OrangeSchedule-*.dmg
-            outputs/weeklight-*/OrangeSchedule-*.exe
+          name: installer-mac-arm64
+          path: outputs/weeklight-1.11.0/OrangeSchedule-1.11.0-mac-arm64.dmg
           compression-level: 0
           if-no-files-found: error
           retention-days: 7
