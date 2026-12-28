@@ -133,8 +133,18 @@ async function checkViaUi(instance, page, phase) {
   const before = (await mockState(instance)).calls.length;
   await page.locator('#check-updates').click();
   await waitForCalls(instance, before + 1);
-  await page.waitForFunction(async expected => (await window.weeklight.get()).update.phase === expected, phase);
-  await page.waitForFunction(() => !document.querySelector('#check-updates').disabled);
+  // The main process can finish before its checking and result messages
+  // have both reached the renderer. Wait for the displayed result as well.
+  await page.waitForFunction(async expected => {
+    const { update } = await window.weeklight.get();
+    if (update.phase !== expected || document.querySelector('#check-updates').disabled) return false;
+    const status = document.querySelector('#update-status').textContent;
+    if (expected === 'current') return status.includes('已是最新稳定版');
+    if (expected === 'available') return status.includes(update.release.version) &&
+      !document.querySelector('#update-details').hidden && !document.querySelector('#update-banner').hidden;
+    if (expected === 'error') return !!update.error && status === update.error;
+    return false;
+  }, phase, { timeout: 12000 });
   return (await readState(page)).update;
 }
 
