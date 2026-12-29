@@ -168,9 +168,9 @@ The same installer includes both languages. On first installation, the app uses 
 
 Switching language preserves your plans, notes, backups and quotation rotation. To keep existing installations and Windows startup entries compatible, the executable and shortcut names remain **橙子日程**, and the data directory remains `weeklight`.
 
-### What is included in the free, open-source version?
+### Which uses are free?
 
-This repository contains the complete application source under the MIT license, and Releases provides free Windows installers. The calendar, to-do lists, desktop sticky notes and reminders are all included.
+The calendar, to-do lists, desktop sticky notes and reminders are free for personal, educational and other noncommercial uses.
 
 ### Do desktop sticky notes stay in sync with the calendar?
 
@@ -285,7 +285,9 @@ The optional `scripts/prepare-runtime.cjs` prepares Electron for offline use and
 
 ## License and Feedback
 
-The project source is available under the [MIT license](../LICENSE). Electron, Chromium and other dependencies have their own licenses; binary releases retain the accompanying third-party license files.
+This repository is offered under the [Orange Schedule Noncommercial License](../LICENSE) from this license change onward. Noncommercial use, study, modification and free redistribution are subject to its terms. Paid distribution, commercial integration, internal business use by for-profit companies and commercial hosting require prior written permission.
+
+[v1.11.0 and material previously provided under MIT](https://github.com/OrangeCatzhang/orange-schedule/blob/v1.11.0/LICENSE) retain the original permissions, including commercial use. Third-party components retain their own licenses.
 
 Report problems through [Issues](https://github.com/OrangeCatzhang/orange-schedule/issues). Remove personal plan details before sharing screenshots or logs.
 

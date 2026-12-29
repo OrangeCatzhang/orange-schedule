@@ -4,7 +4,7 @@
 
 告诉小橙 AI 助手你想做什么，它会起草日程和提醒。在「今天」查看待办、写日记、记学习时长。周末选出计划和笔记，生成 AI 周报，安排下一周。
 
-Windows / macOS · 免费开源 · 无需注册 · 日历、提醒和笔记可离线使用 · 中英文界面
+Windows / macOS · [非商业使用免费](LICENSE) · 无需注册 · 日历、提醒和笔记可离线使用 · 中英文界面
 
 **下载 1.11.0**　**[Mac · Apple 芯片](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.11.0/OrangeSchedule-1.11.0-mac-arm64.dmg)**　·　**[Mac · Intel](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.11.0/OrangeSchedule-1.11.0-mac-x64.dmg)**　·　**[Windows 10 / 11 x64](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.11.0/OrangeSchedule-Setup-1.11.0.exe)**
 
@@ -67,4 +67,10 @@ Mac 版需要 macOS 13 或更高版本，采用临时签名，未经 Apple 公�
 
 Windows 安装包未签名，系统可能提示“未知发布者”。[校验安装包](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.11.0/SHA256SUMS.txt) · [常见问题](docs/handbook.md#常见问题)
 
-[从源码运行](docs/handbook.md#从源码运行) · [反馈问题](https://github.com/OrangeCatzhang/orange-schedule/issues) · [MIT 许可证](LICENSE)
+[从源码运行](docs/handbook.md#从源码运行) · [反馈问题](https://github.com/OrangeCatzhang/orange-schedule/issues)
+
+## 使用许可
+
+本仓库自本次许可变更起采用[橙子日程非商业许可](LICENSE)。非商业使用、学习、修改和免费再分发须遵守许可条款。未经权利人事先书面许可，禁止收费分发、商业集成、营利企业内部业务使用及商业托管。
+
+[v1.11.0 及此前按 MIT 提供的内容](https://github.com/OrangeCatzhang/orange-schedule/blob/v1.11.0/LICENSE)保留原有授权，包括商用权。第三方组件遵循各自许可。

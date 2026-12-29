@@ -1,3 +1,69 @@
+橙子日程非商业许可 / Orange Schedule Noncommercial License
+第 1 版 / Version 1.0
+Copyright (c) 2026 OrangeCatzhang and Weeklight contributors
+
+一、许可范围
+从本次许可变更的提交起，权利人按本许可提供本仓库中有权授权的橙子日程源码、
+文档、自有素材及其编译产物（下称“许可内容”）。第三方组件遵循各自的许可。
+
+二、允许的用途
+你可以出于个人、教育、公益等非商业目的免费使用、学习、复制、修改许可内容，
+也可以出于非商业目的免费再分发原版或修改版。再分发时须保留本许可、版权声明
+和其他适用的许可声明，注明所做的修改，并使接收者继续享有本许可下的权利。
+
+三、商业使用限制
+未经相关权利人事先书面许可，禁止商业使用许可内容，包括收费分发或销售原版
+或修改版、集成到商业产品或服务、用于营利企业的内部业务，以及商业托管或
+向客户提供服务。即使最终用户无需付费，上述商业用途也须取得书面许可。
+
+四、既有权利
+此前按 MIT 许可提供的版本及内容（包括 v1.11.0）仍可按原许可使用，包括商用。
+本许可不撤销已授予的权利。原 MIT 声明见文末附录。
+你对日程、笔记和日记等用户内容的权利归你所有。
+自愿支持本项目不换取功能或商业使用权。
+
+五、免责声明
+在适用法律允许的范围内，许可内容按现状提供，权利人不作任何明示或默示担保，
+也不对使用或无法使用许可内容产生的损失承担责任。
+
+1. Scope
+From the commit introducing this license, the rights holders offer the Orange
+Schedule source code, documentation, original assets and compiled software in
+this repository under these terms to the extent they are entitled to do so
+(the “Covered Material”). Third-party components retain their own licenses.
+
+2. Permitted use
+You may use, study, copy and modify the Covered Material free of charge for
+noncommercial purposes, including personal, educational and public benefit use.
+You may redistribute the original or modified material without charge for
+noncommercial purposes. Keep this license, all copyright notices and applicable
+license notices, identify your changes and preserve recipients' rights under
+this license.
+
+3. Commercial use
+Commercial use requires prior written permission from the relevant rights
+holders. This includes selling or charging for distribution of originals or
+modifications, integrating the Covered Material into a commercial product or
+service, use in a for-profit business's internal operations, and commercial
+hosting or service provision to clients. Permission is required for these
+commercial uses even if end users do not pay.
+
+4. Existing rights
+Versions and material previously offered under MIT, including v1.11.0, retain
+their original permissions, including commercial use. This license does not
+revoke existing grants. The original MIT notice is reproduced below.
+You retain your rights in your plans, notes, journal entries and other user
+content. Voluntary support grants no additional features or commercial rights.
+
+5. Disclaimer
+To the extent permitted by applicable law, the Covered Material is provided
+as is, without express or implied warranties. The rights holders are not
+liable for losses arising from the use of or inability to use the material.
+
+------------------------------------------------------------------------
+附录：仅适用于此前按 MIT 许可提供的内容
+Appendix — original notice for previously MIT-licensed material only
+
 MIT License
 
 Copyright (c) 2026 OrangeCatzhang and Weeklight contributors

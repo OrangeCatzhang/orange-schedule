@@ -6,7 +6,7 @@
 
 Ask the AI assistant to plan your day and set reminders. Log your study time, take notes and schedule a review right from a note. Keep a daily journal and choose which tasks and notes to include in your AI weekly report.
 
-Free and open source · No account needed · Calendar, reminders and notes work offline · English and Chinese
+[Free for noncommercial use](LICENSE) · No account needed · Calendar, reminders and notes work offline · English and Chinese
 
 **Download 1.11.0**　**[Mac · Apple silicon](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.11.0/OrangeSchedule-1.11.0-mac-arm64.dmg)**　·　**[Mac · Intel](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.11.0/OrangeSchedule-1.11.0-mac-x64.dmg)**　·　**[Windows 10 / 11 x64](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.11.0/OrangeSchedule-Setup-1.11.0.exe)**
 
@@ -69,4 +69,10 @@ Check for updates in **Settings & backup**. From 1.11.0, enable automatic checks
 
 The Windows installer is unsigned. Windows may show an unknown publisher warning. [Verify download](https://github.com/OrangeCatzhang/orange-schedule/releases/download/v1.11.0/SHA256SUMS.txt) · [FAQ](docs/handbook.en.md#frequently-asked-questions)
 
-[Run from source](docs/handbook.en.md#run-from-source) · [Report an issue](https://github.com/OrangeCatzhang/orange-schedule/issues) · [MIT license](LICENSE)
+[Run from source](docs/handbook.en.md#run-from-source) · [Report an issue](https://github.com/OrangeCatzhang/orange-schedule/issues)
+
+## License
+
+This repository is offered under the [Orange Schedule Noncommercial License](LICENSE) from this license change onward. Noncommercial use, study, modification and free redistribution are subject to its terms. Paid distribution, commercial integration, internal business use by for-profit companies and commercial hosting require prior written permission.
+
+[v1.11.0 and material previously provided under MIT](https://github.com/OrangeCatzhang/orange-schedule/blob/v1.11.0/LICENSE) retain the original permissions, including commercial use. Third-party components retain their own licenses.

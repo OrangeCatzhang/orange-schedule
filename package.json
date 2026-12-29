@@ -4,7 +4,7 @@
   "description": "橙子日程 · Windows 与 macOS 日程管理和 AI 助手",
   "main": "src/main.cjs",
   "author": "OrangeCatzhang",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "start": "electron .",
     "test": "node --test tests/*.test.cjs",
